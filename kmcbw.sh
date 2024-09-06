@@ -12,4 +12,4 @@
 
 mkdir -p /hb/home/etashi/bwkmc/kmc_temp 
 
-kmc -k21 -t40 -m128 -ci1 -cs10000 /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/m84053_240607_205216_s1.hifi_reads.bc2072.fastq.gz kmc tmp/
+kmc -k21 -t40 -m128 -ci1 -cs10000 /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/m84053_240607_205216_s1.hifi_reads.bc2072.fastq.gz kmc /hb/home/etashi/bwkmc/kmc_temp/
