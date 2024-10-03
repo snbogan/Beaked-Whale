@@ -11,5 +11,5 @@
 #SBATCH --mem=64GB # memory limit of 64 GB
 
 module load jellyfish 
-jellyfish count <(zcat /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/bw2hifi_reads.fastq.gz) -C -m 21 10000000 -t 8 -o bw2jellyfish.histo
+jellyfish count <(zcat /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/bw2hifi_reads.fastq.gz) -C -m 21 -s 10000000 -t 8 -o bw2jellyfish.histo
 #use this script for jellyfish
