@@ -10,4 +10,4 @@
 #SBATCH --cpus-per-task=5 # 5 CPUS per job
 #SBATCH --mem=10GB # memory limit of 10 GB
 
-seqtk seq -a bw2hifi_reads.fastq.gz > bw2_hifi_reads.fasta
+seqtk seq -a /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/bw2hifi_reads.fastq.gzbw2hifi_reads.fastq.gz > /hb/groups/kelley_training/emma/beaked_whale/fastafile/bw2_hifi_reads.fasta
