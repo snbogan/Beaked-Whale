@@ -10,6 +10,6 @@
 #SBATCH --cpus-per-task=3 # 3 CPUS per job
 #SBATCH --mem=12GB # memory limit of 12 GB
 
-module load mitohifi
+module load mitohifi/3.2
 
 findMitoReference.py --species "Mesoplodon carlhubbsi" --outfolder /hb/groups/kelley_training/emma/beaked_whale/bwmitohifi --min_lentgh 14000
