@@ -10,6 +10,6 @@
 #SBATCH --cpus-per-task=12 # 12 CPUS per job
 #SBATCH --mem=20GB # memory limit of 20 GB
 
-module load mitohifi
+module load mitohifi/3.2
 
 python mitohifi.py -r /hb/groups/kelley_training/emma/beaked_whale/fastafile/bw2_hifi_reads.fasta -f -g -t 12 -o 2
