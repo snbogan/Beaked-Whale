@@ -10,4 +10,4 @@
 #SBATCH --cpus-per-task=20 # 20 CPUS per job
 #SBATCH --mem=80GB # memory limit of 80 GB
 
-hifiasm -o hifi1.asm -t 20 /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/m84053_240607_205216_s1.hifi_reads.bc2072.fastq.gz 
+hifiasm -o bwhifi.asm -t 20 /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/bw2hifi_reads.fastq.gz
