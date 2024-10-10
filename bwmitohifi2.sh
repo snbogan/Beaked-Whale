@@ -7,9 +7,9 @@
 #SBATCH --error=bwmitohifi2.err # error file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
-#SBATCH --cpus-per-task=3 # 3 CPUS per job
+#SBATCH --cpus-per-task=4 # 4 CPUS per job
 #SBATCH --mem=20GB # memory limit of 20 GB
 
 module load mitohifi
 
-python mitohifi.py -r /hb/groups/kelley_training/emma/beaked_whale/fastafile -f -g -t 20 -o 2
+python mitohifi.py -r /hb/groups/kelley_training/emma/beaked_whale/fastafile -f -g -t 4 -o 2
