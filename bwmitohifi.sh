@@ -12,4 +12,4 @@
 
 module load mitohifi/3.2
 
-findMitoReference.py --species "Mesoplodon carlhubbsi" --outfolder /hb/groups/kelley_training/emma/beaked_whale/bwmitohifi --min_lentgh 14000
+findMitoReference.py --species "Mesoplodon carlhubbsi" --outfolder /hb/groups/kelley_training/emma/beaked_whale/bwmitohifi --min_length 14000
