@@ -12,4 +12,4 @@
 
 module load mitohifi/3.2
 
-python mitohifi.py -r /hb/groups/kelley_training/emma/beaked_whale/fastafile/bw2_hifi_reads.fasta -f OK326893.1.fasta -g OK326893.1.gb -t 12 -o 2
+python /hb/groups/kelley_training/emma/beaked_whale/bwmitohifi/mitoHiFi/src/mitohifi.py -r /hb/groups/kelley_training/emma/beaked_whale/fastafile/bw2_hifi_reads.fasta -f OK326893.1.fasta -g OK326893.1.gb -t 12 -o 2
