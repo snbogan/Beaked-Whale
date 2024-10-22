@@ -12,4 +12,4 @@
 
 module load mitohifi
 
-python mitohifi.py -c MitoHiFi/tests/ilPhaBuce1_contig.fa -f NC_057303.1.fasta -g NC_057303.1.gb -t 4 -o 5 
+python /hb/software/apps/mitohifi/conda3-3.2.2/MitoHiFi/src/mitohifi.py -c /hb/software/apps/mitohifi/conda3-3.2.2/MitoHiFi/tests/ilDeiPorc1.reads.100.fa -f NC_057303.1.fasta -g NC_057303.1.gb -t 4 -o 5 
