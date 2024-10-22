@@ -12,4 +12,4 @@
 
 module load mitohifi
 
-findMitoReference.py --species "Deilephila porcellus" --outfolder /path/to/outputdir --min_length 14000
+findMitoReference.py --species "Deilephila porcellus" --outfolder /hb/groups/kelley_training/emma/beaked_whale/bwmitohifi/mitohifitest --min_length 14000
