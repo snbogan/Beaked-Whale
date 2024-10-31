@@ -8,6 +8,6 @@
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=3 # 3 CPUS per job
-#SBATCH --mem=12GB # memory limit of 12 GB
+#SBATCH --mem=60GB # memory limit of 60 GB
 
 singularity build mitohifi.sif --sandbox docker://ghcr.io/marcelauliano/mitohifi:master 
