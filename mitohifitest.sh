@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=mitohifi # Name the job bwfastqc to the queue 
+#SBATCH --job-name=mitohifi # Name the job bwfastqc to the queue
 #SBATCH --time=0-24:00:00 # Wall clock time limit in Days-Hours:min:seconds
 #SBATCH --mail-user=etashi@ucsc.edu # send updates to my email
 #SBATCH --mail-type=ALL # send all types of updates
