@@ -12,4 +12,4 @@
 
 module load mitohifi
 
-python /hb/software/apps/mitohifi/conda3-3.2.2/MitoHiFi/src/mitohifi.py -r /hb/groups/kelley_training/emma/beaked_whale/fastafile/bw2_hifi_reads.fasta -f OK326893.1.fasta -g OK326893.1.gb -t 4 -o 5 --mitos  
+python /hb/software/apps/mitohifi/conda3-3.2.2/MitoHiFi/src/mitohifi.py -r /hb/groups/kelley_training/emma/beaked_whale/fastafile/bw2_hifi_reads2.fasta -f OK326893.1.fasta -g OK326893.1.gb -t 4 -o 5 --mitos  
