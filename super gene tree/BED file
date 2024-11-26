@@ -9,7 +9,7 @@ def main():
     outf = open('hb/groups/kelley_training/emma/beaked_whale/bwbed/berardius_bairdii', 'w')
     header = """track name=mitoberardius description="b. bairdii mito" itemRgb=On\n"""
     outf.write(header)
-    for recod in SeqIO.parse(open("hb/groups/kelley_training/emma/beaked_whale/bwbed/files/  , "rU"), "genbank") :
+    for recod in SeqIO.parse(open("hb/groups/kelley_training/emma/beaked_whale/bwbed/files/'berardius bairdii'/sequence.gb, "rU"), "genbank") :
         for feature in record.features:
             if feature.type == 'gene':
                 start = feature.location.start.position
