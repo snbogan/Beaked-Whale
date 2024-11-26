@@ -3,22 +3,20 @@
 
 from Bio import SeqIO
 
-import pbd 
-
 def main():
-    outf = open('hb/groups/kelley_training/emma/beaked_whale/bwbed/berardius_bairdii', 'w')
+    outf = open('/hb/groups/kelley_training/emma/beaked_whale/bwbed/berardius_bairdii.bed', 'w')
     header = """track name=mitoberardius description="b. bairdii mito" itemRgb=On\n"""
     outf.write(header)
-    for recod in SeqIO.parse(open("hb/groups/kelley_training/emma/beaked_whale/bwbed/files/'berardius bairdii'/sequence.gb, "rU"), "genbank") :
+    for record in SeqIO.parse(open("/hb/groups/kelley_training/emma/beaked_whale/bwbed/files/berardius bairdii/sequence.gb", "r"), "genbank") :
         for feature in record.features:
             if feature.type == 'gene':
-                start = feature.location.start.position
-                stop = feature.location.end.position
+                start = feature.location.start
+                stop = feature.location.end
                 try:
                     name = feature.qualifiers['gene'][0]
                 except:
                     name = feature.qualifiers['locus_tag'][0]
-                if feature.strand < 0:
+                if feature.location.strand < 0:
                     strand = "-"
                 else:
                     strand = "+"
