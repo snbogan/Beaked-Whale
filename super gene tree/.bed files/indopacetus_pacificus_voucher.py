@@ -5,9 +5,9 @@ from Bio import SeqIO
 
 def main():
     outf = open('/hb/groups/kelley_training/emma/beaked_whale/bwbed/bedfiles/indopacetus_pacificus_voucher/indopacetus_pacificus_voucher.bed', 'w')
-    header = """track name=mitohyperoodon description="h. ampullatus mito" itemRgb=On\n"""
+    header = """track name=mitoindo description="i. pacificus mito" itemRgb=On\n"""
     outf.write(header)
-    for record in SeqIO.parse(open("/hb/groups/kelley_training/emma/beaked_whale/bwbed/files/indopacetus pacificus voucher", "r"), "genbank") :
+    for record in SeqIO.parse(open("/hb/groups/kelley_training/emma/beaked_whale/bwbed/files/indopacetus pacificus voucher/sequence.gb", "r"), "genbank") :
         for feature in record.features:
             if feature.type == 'gene':
                 start = feature.location.start
