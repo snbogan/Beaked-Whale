@@ -4,10 +4,10 @@
 from Bio import SeqIO
 
 def main():
-    outf = open('/hb/groups/kelley_training/emma/beaked_whale/bwbed/bedfiles/mesoplodon_carlhubbsi/carl.bed', 'w')
+    outf = open('/hb/groups/kelley_training/emma/beaked_whale/bwbed/bedfiles/mesoplodon_carlhubbsi/edit.bed', 'w')
     header = """track name=mitomc description="m. carlhubbsi mito" itemRgb=On\n"""
     outf.write(header)
-    for record in SeqIO.parse(open("/hb/groups/kelley_training/emma/beaked_whale/bwbed/files/mesoplodon_carlhubbsi/carl.gb", "r"), "genbank") :
+    for record in SeqIO.parse(open("/hb/groups/kelley_training/emma/beaked_whale/bwbed/files/mesoplodon_carlhubbsi/final_mitogenome_edit.gb", "r"), "genbank") :
         for feature in record.features:
             if feature.type == 'gene':
                 start = feature.location.start
