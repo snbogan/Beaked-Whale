@@ -10,4 +10,6 @@
 #SBATCH --cpus-per-task=2 # 2 CPUS per job
 #SBATCH --mem=4GB # memory limit of 4 GB
 
-bedtools getfasta [OPTIONS] -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/fasta/berarius_bairdii.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/berardius_bairdii.bed
+module load bedtools
+
+bedtools getfasta [OPTIONS] -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/files/berardius bairdii/sequence.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/berardius_bairdii.bed
