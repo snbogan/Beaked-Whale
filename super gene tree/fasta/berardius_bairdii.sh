@@ -12,4 +12,4 @@
 
 module load bedtools
 
-bedtools getfasta [OPTIONS] -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/files/berardius bairdii/sequence.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/berardius_bairdii.bed
+bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/files/berardius bairdii/sequence.fasta/ -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/berardius_bairdii.bed -fo /hb/groups/kelley_training/emma/beaked_whale/bwbed/fasta/berardius_bairdii
