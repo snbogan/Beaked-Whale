@@ -1,0 +1,2 @@
+
+samtools faidx /hb/groups/kelley_training/emma/beaked_whale/bwbed/files/hyperoodon ampullatus/sequence.fasta
