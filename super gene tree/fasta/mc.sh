@@ -12,4 +12,4 @@
 
 module load samtools/1.21
 
-samtools faidx /hb/groups/kelley_training/emma/beaked_whale/bwbed/fasta/mesoplodon_carlhubbsi/sequence.fasta
+samtools faidx /hb/groups/kelley_training/emma/beaked_whale/bwbed/fasta/mesoplodon_carlhubbsi/final_mitogenome.fasta
