@@ -12,4 +12,4 @@
 
 module load bedtools
 
-bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/fasta/mesoplodon_densirostris/sequence.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/mesoplodon_densirostris.bed 
+bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/fasta/mesoplodon_densirostris/sequence.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/mesoplodon_densirostris.bed -fo md.fasta 
