@@ -12,4 +12,4 @@
 
 module load bedtools
 
-bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/fasta/mesoplodon_bidens/final_mitogenome.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/mesoplodon_carlhubbsi.bed -fo mc.fasta
+bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/fasta/mesoplodon_carlhubbsi/final_mitogenome.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/mesoplodon_carlhubbsi.bed -fo mc.fasta
