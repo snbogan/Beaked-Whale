@@ -12,4 +12,4 @@
 
 module load bedtools
 
-bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/files/'hyperoodon ampullatus'/sequence.fasta/ -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/hyperoodon_ampullatus.bed 
+bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/fasta/hyperoodon_ampullatus/sequence.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/hyperoodon_ampullatus.bed -fo ha.fasta
