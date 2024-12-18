@@ -12,4 +12,4 @@
 
 module load samtools/1.21
 
-samtools faidx /hb/groups/kelley_training/emma/beaked_whale/bwbed/files/indopacetus pacificus voucher/sequence.fasta
+samtools faidx /hb/groups/kelley_training/emma/beaked_whale/bwbed/files/'indopacetus pacificus voucher'/sequence.fasta
