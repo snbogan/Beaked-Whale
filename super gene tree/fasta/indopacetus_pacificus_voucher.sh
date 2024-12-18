@@ -12,4 +12,4 @@
 
 module load bedtools
 
-bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/files/'indopacetus_pacificus_voucher'/sequence.fasta/ -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/indopacetus_pacificus_voucher.bed -fo ipv.fasta 
+bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/fasta/indopacetus_pacificus_voucher/sequence.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/newbedfiles/indopacetus_pacificus_voucher.bed -fo ipv.fasta 
