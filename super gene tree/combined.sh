@@ -10,6 +10,6 @@
 #SBATCH --cpus-per-task=2 # 2 CPUS per job
 #SBATCH --mem=2GB # memory limit of 2 GB
 
-module load mafft/7.520
+module load mafft
 
 mafft bbconcat.fasta haconcat.fasta ipvconcat.fasta mbconcat.fasta mcconcat.fasta mdconcat.fasta meconcat.fasta mgconcat.fasta mgrayiconcat.fasta mmconcat.fasta msvconcat.fasta swconcat.fasta zcconcat.fasta > combined.fasta
