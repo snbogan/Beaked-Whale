@@ -12,4 +12,4 @@
 
 module load mafft
 
-mafft --auto bbconcat.fasta haconcat.fasta ipvconcat.fasta mbconcat.fasta mcconcat.fasta mdconcat.fasta meconcat.fasta mgconcat.fasta mgrayiconcat.fasta mmconcat.fasta msvconcat.fasta swconcat.fasta zcconcat.fasta > combined.fasta
+mafft --auto combined.fasta > aligned.fasta
