@@ -10,4 +10,4 @@
 #SBATCH --cpus-per-task=1 # 1 CPUS per job
 #SBATCH --mem=1GB # memory limit of 1 GB
 
-iqtree -s /hb/groups/kelley_training/emma/beaked_whale/bwbed/newfasta/all_concat/combined.fasta -B 10000
+iqtree -s /hb/groups/kelley_training/emma/beaked_whale/bwbed/newfasta/all_concat/aligned.fasta -B 10000
