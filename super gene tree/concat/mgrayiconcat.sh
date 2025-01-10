@@ -11,4 +11,4 @@
 
 module load seqtk
 
-seqtk seq -A mgrayi.fasta | tail -n +2 | tr -d '\n' | awk '{print ">mgrayi_comb_mitogenes\n" $0}' > mgrayiconcat.fasta
+seqtk seq -A mgrayi.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mgrayi_comb_mitogenes\n" $0}' > mgrayiconcat.fasta
