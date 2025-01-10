@@ -12,4 +12,4 @@
 
 module load seqtk
 
-seqtk seq -A zc.fasta | tail -n +2 | tr -d '\n' | awk '{print ">zc_comb_mitogenes\n" $0}' > zcconcat.fasta
+seqtk seq -A zc.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">zc_comb_mitogenes\n" $0}' > zcconcat.fasta
