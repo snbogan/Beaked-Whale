@@ -12,4 +12,4 @@
 
 module load seqtk
 
-seqtk seq -A bb.fasta | tail -n +2 | tr -d '\n' | awk '{print ">bb_comb_mitogenes\n" $0}' > bbconcat.fasta
+seqtk seq -A bb.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">bb_comb_mitogenes\n" $0}' > bbconcat.fasta
