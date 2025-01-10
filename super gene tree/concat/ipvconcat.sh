@@ -12,4 +12,4 @@
 
 module load seqtk
 
-seqtk seq -A ipv.fasta | tail -n +2 | tr -d '\n' | awk '{print ">ipv_comb_mitogenes\n" $0}' > ipvconcat.fasta
+seqtk seq -A ipv.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">ipv_comb_mitogenes\n" $0}' > ipvconcat.fasta
