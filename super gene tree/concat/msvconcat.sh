@@ -12,4 +12,4 @@
 
 module load seqtk
 
-seqtk seq -A msv.fasta | tail -n +2 | tr -d '\n' | awk '{print ">msv_comb_mitogenes\n" $0}' > msvconcat.fasta
+seqtk seq -A msv.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">msv_comb_mitogenes\n" $0}' > msvconcat.fasta
