@@ -12,4 +12,4 @@
 
 module load seqtk
 
-seqtk seq -A ha.fasta | tail -n +2 | tr -d '\n' | awk '{print ">ha_comb_mitogenes\n" $0}' > haconcat.fasta
+seqtk seq -A ha.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">ha_comb_mitogenes\n" $0}' > haconcat.fasta
