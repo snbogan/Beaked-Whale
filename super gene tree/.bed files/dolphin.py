@@ -4,7 +4,7 @@
 from Bio import SeqIO
 
 def main():
-    outf = open('/hb/groups/kelley_training/emma/beaked_whale/bwbed/dolphin/bed', 'w')
+    outf = open('/hb/groups/kelley_training/emma/beaked_whale/bwbed/dolphin/bed/dolphin.bed', 'w')
     header = """track name=bottlenosedolphin description="dolphin mito" itemRgb=On\n"""
     outf.write(header)
     for record in SeqIO.parse(open("/hb/groups/kelley_training/emma/beaked_whale/bwbed/dolphin/files/bottlenose_dolphin/sequence.gb", "r"), "genbank") :
