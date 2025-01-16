@@ -12,4 +12,4 @@
 
 module load bedtools
 
-bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/dolphin/fasta/sequence.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/dolphin/bed/dolphin.bed -fo bd.fasta
+bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwbed/dolphin/fasta/'sequence (1).fasta' -bed /hb/groups/kelley_training/emma/beaked_whale/bwbed/dolphin/bed/dolphin.bed -fo bd.fasta
