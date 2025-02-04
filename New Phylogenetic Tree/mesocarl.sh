@@ -12,4 +12,4 @@
 
 module load bedtools
 
-bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwphlyo/fasta/final_mitogenome.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwphylo/fasta/mc1.bed -fo mc.fasta
+bedtools getfasta -fi /hb/groups/kelley_training/emma/beaked_whale/bwphlyo/fasta/final_mitogenome.fasta -bed /hb/groups/kelley_training/emma/beaked_whale/bwphylo/fasta/mc.bed -fo mc.fasta
