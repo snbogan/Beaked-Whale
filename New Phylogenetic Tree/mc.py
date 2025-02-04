@@ -16,7 +16,7 @@ def main():
         # Iterate through each feature in the GenBank record
         for feature in record.features:
             # Process only features of type 'gene' or 'tRNA' or 'rRNA' or 'CDS'
-            if feature.type in ['tRNA', 'rRNA', 'CDS']:
+            if feature.type in ['CDS']:
                 start = feature.location.start
                 stop = feature.location.end
                 
