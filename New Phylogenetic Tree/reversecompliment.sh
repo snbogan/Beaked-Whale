@@ -10,4 +10,4 @@
 #SBATCH --cpus-per-task=2 # 2 CPUS per job
 #SBATCH --mem=4GB # memory limit of 4 GB
 
-seqtk seq -r mcND6gene.fasta > mcND6rc.fasta
+seqtk seq -r mcND6.fasta > mcND6rc.fasta
