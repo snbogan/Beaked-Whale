@@ -1,0 +1,2 @@
+grep -v "^>" # removed header from fasta file
+  
