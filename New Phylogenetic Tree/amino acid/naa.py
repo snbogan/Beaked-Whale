@@ -9,7 +9,7 @@ with open('nmcgenes.fasta', 'r') as input_handle, open('aa.fasta', 'w') as outpu
     # Iterate through each record in the input file
     for record in SeqIO.parse(input_handle, 'fasta'):
         # Translate the DNA sequence to an amino acid sequence
-        protein = record.seq.translate(to_stop=True)
+        protein = record.seq.translate()
         
         # Create a new SeqRecord for the translated protein sequence
         protein_record = SeqRecord(protein, id=record.id, description="Translated protein")
