@@ -26,6 +26,6 @@ def translate_fasta(input_fasta, output_fasta):
 
 # Example usage
 input_fasta = "mc.fasta"  # Path to your input FASTA file
-output_fasta = "mcaa.fasta"  # Path where the translated output should be saved
+output_fasta = "aa.fasta"  # Path where the translated output should be saved
 
 translate_fasta(input_fasta, output_fasta)
