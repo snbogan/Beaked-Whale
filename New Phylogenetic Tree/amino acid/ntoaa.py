@@ -15,7 +15,7 @@ codonTableID = 1
 # records = list(SeqIO.parse(src_filename, "fasta"))
 
 i = 0
-for seq_record in SeqIO.parse(input_handle, "fasta", alphabet=IUPAC.ambiguous_dna)&nbsp;:
+for seq_record in SeqIO.parse(input_handle, "fasta", alphabet=IUPAC.ambiguous_dna)&nbsp:
     i = i + 1
 
     if i&nbsp;% 100 == 0&nbsp;:
