@@ -15,7 +15,7 @@ def translate_fasta(input_fasta, output_fasta):
             record.id = f"{record.id}_translated" 
             SeqIO.write(record, out_handle, "fasta")
 
-input_fasta = "mccombined.fasta"  
+input_fasta = "mc.fasta"  
 output_fasta = "mcaa.fasta" 
 
 translate_fasta(input_fasta, output_fasta)
