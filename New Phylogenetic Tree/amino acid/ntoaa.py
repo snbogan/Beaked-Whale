@@ -1,5 +1,4 @@
 from Bio import SeqIO
-from Bio.Alphabet import IUPAC
 from Bio.Seq import Seq
 from Bio.Seq import translate
 from Bio.SeqRecord import SeqRecord
@@ -13,13 +12,6 @@ codonTableID = 1
 
 # Could use this to load all records into memory
 # records = list(SeqIO.parse(src_filename, "fasta"))
-
-i = 0
-for seq_record in SeqIO.parse(input_handle, "fasta", alphabet=IUPAC.ambiguous_dna)&nbsp:
-    i = i + 1
-
-    if i&nbsp;% 100 == 0&nbsp;:
-        print("Entry&nbsp;%d:&nbsp;%s"&nbsp;% (i, seq_record.name))
     
     # Use this to see help on the translate method:
     # help (records[0].seq.translate)
@@ -39,7 +31,7 @@ for seq_record in SeqIO.parse(input_handle, "fasta", alphabet=IUPAC.ambiguous_dn
         #   seq_record.seq.translate(cds="false", to_stop="false", table=codonTableID)))
            
     except Exception as inst:
-        print("Error translating&nbsp;%s,&nbsp;%s"&nbsp;% (seq_record.name, inst.args[0]))
+        print("Error translating&nbsp%s,&nbsp%s"&nbsp;% (seq_record.name, inst.args[0]))
 
         proteinRecord = SeqRecord(translate(seq_record.seq, codonTableID), seq_record.name)
         proteinRecord.description = seq_record.description + " (translation warning: " + inst.args[0] + ")"
