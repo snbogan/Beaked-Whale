@@ -2,30 +2,40 @@
 # encoding: utf-8
 
 from Bio import SeqIO
+from Bio.Alphabet import IUPAC
 from Bio.Seq import Seq
+from Bio.Seq import translate
 from Bio.SeqRecord import SeqRecord
 
-# Function to translate nucleotide sequence to protein with IUPAC handling
-def translate_nucleotide_to_amino_acid(nucleotide_sequence):
-    seq = Seq(nucleotide_sequence)
-    protein_sequence = seq.translate(to_stop=True)  # Translate to protein and stop at stop codon
-    return protein_sequence
+src_filename = "mc.fasta"
+faa_filename = "aa.fasta"
+input_handle  = open(src_filename, "r")
+output_handle = open(faa_filename, "w")
 
-# Function to process FASTA file and translate sequences
-def translate_fasta(input_fasta, output_fasta):
-    with open(input_fasta, "r") as in_handle, open(output_fasta, "w") as out_handle:
-        for record in SeqIO.parse(in_handle, "fasta"):
-            # Translate the nucleotide sequence to a protein sequence
-            protein_sequence = translate_nucleotide_to_amino_acid(str(record.seq))
-            
-            # Create a new SeqRecord for the protein sequence
-            protein_record = SeqRecord(protein_sequence, id=f"{record.id}_translated", description="Translated sequence")
-            
-            # Write the translated sequence to the output file
-            SeqIO.write(protein_record, out_handle, "fasta")
+codonTableID = 1
 
-# Example usage
-input_fasta = "mc.fasta"  # Path to your input FASTA file
-output_fasta = "aa.fasta"  # Path where the translated output should be saved
+i = 0
+for seq_record in SeqIO.parse(input_handle, "fasta", alphabet=IUPAC.ambiguous_dna)&nbsp:
+    i = i + 1
 
-translate_fasta(input_fasta, output_fasta)
+    if i&nbsp% 100 == 0&nbsp:
+        print("Entry&nbsp%d:&nbsp%s"&nbsp% (i, seq_record.name))
+   
+    try:
+        proteinRecord = SeqRecord(seq_record.seq.translate(cds="false", to_stop="false", table=codonTableID), seq_record.name)
+        proteinRecord.description = seq_record.description
+        
+        SeqIO.write(proteinRecord, output_handle, "fasta")
+           
+    except Exception as inst:
+        print("Error translating&nbsp%s,&nbsp%s"&nbsp% (seq_record.name, inst.args[0]))
+
+        proteinRecord = SeqRecord(translate(seq_record.seq, codonTableID), seq_record.name)
+        proteinRecord.description = seq_record.description + " (translation warning: " + inst.args[0] + ")"
+        
+        SeqIO.write(proteinRecord, output_handle, "fasta")
+        
+        pass
+
+output_handle.close()
+input_handle.close()
