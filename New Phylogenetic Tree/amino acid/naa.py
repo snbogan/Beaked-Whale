@@ -5,7 +5,7 @@ from Bio import SeqIO
 from Bio.SeqRecord import SeqRecord
 
 # Open the input FASTA file and output FASTA file
-with open('nmccombined.fasta', 'r') as input_handle, open('aa.fasta', 'w') as output_handle:
+with open('nmcgenes.fasta', 'r') as input_handle, open('aa.fasta', 'w') as output_handle:
     # Iterate through each record in the input file
     for record in SeqIO.parse(input_handle, 'fasta'):
         # Translate the DNA sequence to an amino acid sequence
