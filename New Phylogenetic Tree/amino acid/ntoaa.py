@@ -1,44 +1,21 @@
 from Bio import SeqIO
-from Bio.Seq import Seq
-from Bio.Seq import translate
-from Bio.SeqRecord import SeqRecord
 
-src_filename = "mccombined.fasta"
-faa_filename = "mcaa.fasta"
-input_handle  = open(src_filename, "r")
-output_handle = open(faa_filename, "w")
+def nucleotide_to_amino_acid(nucleotide_sequence):
+    from Bio.Seq import Seq
+    seq = Seq(nucleotide_sequence)
+    protein_sequence = seq.translate()
+    return str(protein_sequence)
 
-codonTableID = 1
+input_fasta = "mccombined.fasta"  
+output_fasta = "mcaa.fasta" 
 
-# Could use this to load all records into memory
-# records = list(SeqIO.parse(src_filename, "fasta"))
-    
-    # Use this to see help on the translate method:
-    # help (records[0].seq.translate)
-    # You could specify the translation table like this:
-    # seq_record.seq.translate(table="Bacterial")
-    # Note that using cds="true" instructs the code to verify that each sequence is a true CDS
-   
-    try:
-        proteinRecord = SeqRecord(seq_record.seq.translate(cds="false", to_stop="false", table=codonTableID), seq_record.name)
-        proteinRecord.description = seq_record.description
-        
-        SeqIO.write(proteinRecord, output_handle, "fasta")
-                
-        #output_handle.write("&gt;%s&nbsp;%s\n%s\n"&nbsp;% (
-        #   seq_record.name,
-        #   seq_record.description,
-        #   seq_record.seq.translate(cds="false", to_stop="false", table=codonTableID)))
-           
-    except Exception as inst:
-        print("Error translating&nbsp%s,&nbsp%s"&nbsp;% (seq_record.name, inst.args[0]))
+def translate_fasta(input_fasta, output_fasta):  
+    with open(input_fasta, "r") as in_handle, open(output_fasta, "w") as out_handle:
+        for record in SeqIO.parse(in_handle, "fasta"):
+            protein_sequence = nucleotide_to_amino_acid(str(record.seq))
+            
+            record.seq = protein_sequence  
+            SeqIO.write(record, out_handle, "fasta")
 
-        proteinRecord = SeqRecord(translate(seq_record.seq, codonTableID), seq_record.name)
-        proteinRecord.description = seq_record.description + " (translation warning: " + inst.args[0] + ")"
-        
-        SeqIO.write(proteinRecord, output_handle, "fasta")
-        
-        pass
+translate_fasta(input_fasta, output_fasta)
 
-output_handle.close()
-input_handle.close()
