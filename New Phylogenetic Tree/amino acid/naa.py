@@ -4,10 +4,15 @@
 from Bio import SeqIO
 from Bio.SeqRecord import SeqRecord
 
-with open('aa.fasta', 'w') as output_handle:
-    for record in SeqIO.pars('mc.fasta', 'fasta'):
-        protein1 = record.seq.translate(to_stop=True)
-
-        protein_record = SeqRecord(protein1, id=record.id, description='translated')
-    
-SeqIO.write(protein_record, output_handle, 'fasta')
+# Open the input FASTA file and output FASTA file
+with open('mc.fasta', 'r') as input_handle, open('aa.fasta', 'w') as output_handle:
+    # Iterate through each record in the input file
+    for record in SeqIO.parse(input_handle, 'fasta'):
+        # Translate the DNA sequence to an amino acid sequence
+        protein = record.seq.translate(to_stop=True)
+        
+        # Create a new SeqRecord for the translated protein sequence
+        protein_record = SeqRecord(protein, id=record.id, description="Translated protein")
+        
+        # Write the translated protein sequence to the output file
+        SeqIO.write(protein_record, output_handle, 'fasta')
