@@ -10,4 +10,6 @@
 #SBATCH --cpus-per-task=1 # 1 CPUS per job
 #SBATCH --mem=1GB # memory limit of 1 GB
 
+moduel load seqkit/2.5.1
+
 seqkit translate mc.fasta -T 2
