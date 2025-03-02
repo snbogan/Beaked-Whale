@@ -3,19 +3,23 @@
 
 from Bio import SeqIO
 
-def replace_headers(input_file, output_file, new_header):
+def replace_with_one_header(input_file, output_file, new_header):
     with open(input_file, 'r') as infile, open(output_file, 'w') as outfile:
+        sequences = []
+        
         for line in infile:
-            if line.startswith(">"):
-                # Replace header with the new single header
-                outfile.write(f"{new_header}\n")
-            else:
-                # Write sequence lines as they are
-                outfile.write(line)
+            if not line.startswith(">"):  # Collect sequences (skip headers)
+                sequences.append(line.strip())
+        
+        # Write the new header
+        outfile.write(f"{new_header}\n")
+        
+        # Write all sequences in one block
+        outfile.write("".join(sequences))
 
 # Example usage:
-input_file = 'bbprotein.fasta.txt'   # Input file with original headers
-output_file = 'bb.fasta' # Output file with replaced headers
-new_header = '>bb'   # New header to replace all existing headers
+input_file = 'bbprotein.fasta.txt'  # Input file with original headers
+output_file = 'bb.fasta'  # Output file with a single header
+new_header = '>bb'  # The new header to replace all others
 
-replace_headers(input_file, output_file, new_header)
+replace_with_one_header(input_file, output_file, new_header)
