@@ -18,8 +18,8 @@ def replace_with_one_header(input_file, output_file, new_header):
         outfile.write("".join(sequences))
 
 # Example usage:
-input_file = 'bbprotein.fasta.txt'  # Input file with original headers
-output_file = 'bb.fasta'  # Output file with a single header
-new_header = '>bb'  # The new header to replace all others
+input_file = 'translate.fasta.txt'  # Input file with original headers
+output_file = 'mc.fasta'  # Output file with a single header
+new_header = '>mc'  # The new header to replace all others
 
 replace_with_one_header(input_file, output_file, new_header)
