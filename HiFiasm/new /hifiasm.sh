@@ -10,8 +10,6 @@
 #SBATCH --cpus-per-task=32 # 32 CPUS per job
 #SBATCH --mem=2GB # memory limit of 2 GB
 
-module load hifiasm
-
 hifiasm -o bw.asm -t 32 /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/bw2hifi_reads.fastq.gz
 
 
