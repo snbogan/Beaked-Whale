@@ -11,15 +11,18 @@
 #SBATCH --mem=200GB # memory limit of 200 GB
 #SBATCH --partition=256x44 # request to high memory partition
 
+#gzip decompressed .bz2 file
+gzip -c LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq > R1.fastq.gz
+gzip -c LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq > R2.fastq.gz
+
 # code for loading a module
-module load miniconda3 # First load conda
-conda activate hifiasm # activate hifiasm environment
+module load miniconda3 #load conda
+conda activate hifiasm #activate hifiasm environment
 
-# Make your commands easier to read by defining file paths
-h1=/hb/groups/kelley_training/beaked_whale/Illumina-1444/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq.bz2 # SB - you may have to decompress this .bz2 file type before running
-
-h2=/hb/groups/kelley_training/beaked_whale/Illumina-1444/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq.bz2 # SB - same decompression issue as above
+#Make your commands easier to read by defining file paths
+h1=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/R1.fastq.gz
+h2=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/R2.fastq.gz
 
 hifi=/hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/bw2hifi_reads.fastq.gz
 
-hifiasm -o /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/output/bw.asm -t 32 --h1 $h1 --h2 $h2 /hb/groups/kelley_training/beaked_whale/Illumina-1444/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq.bz2 $hifi 2> /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/output/hifiasm_log.txt 
+hifiasm -o /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/output/bw.asm -t 32 --h1 $h1 --h2 $h2 $hifi 2> /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/output/hifiasm_log.txt 
