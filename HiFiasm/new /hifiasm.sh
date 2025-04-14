@@ -8,7 +8,7 @@
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=32 # 32 CPUS per job
-#SBATCH --mem=200GB # memory limit of 200 GB
+#SBATCH --mem=300GB # memory limit of 300 GB
 #SBATCH --partition=256x44 # request to high memory partition
 
 #gzip decompressed .bz2 file
