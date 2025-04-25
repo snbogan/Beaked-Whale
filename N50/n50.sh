@@ -11,6 +11,6 @@
 #SBATCH --mem=10GB # memory limit of 10 GB
 
 module load miniconda3 
-conda activate summary-stats
+conda activate /hb/home/etashi/envs/assembly-stats
 
 assembly-stats /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa
