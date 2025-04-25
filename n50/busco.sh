@@ -12,4 +12,4 @@
 
 module load busco/5.4.7
 
-busco -i /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa -m genome -o bw.asm.hic.p_ctg-busco -c 2
+busco -i /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa -m genome -o bw.asm.hic.p_ctg-busco -c 4
