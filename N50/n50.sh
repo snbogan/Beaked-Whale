@@ -13,4 +13,4 @@
 module load miniconda3 
 conda activate /hb/home/etashi/envs/assembly-stats
 
-assembly-stats /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa
+assembly-stats /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa -t 
