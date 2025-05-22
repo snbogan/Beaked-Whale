@@ -10,4 +10,6 @@
 #SBATCH --cpus-per-task=4 # 4 CPUS per job
 #SBATCH --mem=10GB # memory limit of 10 GB
 
+module load bwa-mem2/2.2.1 
+
 ./bwa-mem2 mem bw.asm.hic.p_ctg.fa LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq > bw.sam 
