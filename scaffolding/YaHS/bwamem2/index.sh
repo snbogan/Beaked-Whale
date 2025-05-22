@@ -10,4 +10,4 @@
 #SBATCH --cpus-per-task=4 # 4 CPUS per job
 #SBATCH --mem=10GB # memory limit of 10 GB
 
-./bwa-mem2 index .fasta
+./bwa-mem2 index bw.asm.hic.p_ctg.fa
