@@ -12,4 +12,4 @@
 
 module load bwa-mem2/2.2.1 
 
-./bwa-mem2 index bw.asm.hic.p_ctg.fa
+./bwa-mem2 index /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa
