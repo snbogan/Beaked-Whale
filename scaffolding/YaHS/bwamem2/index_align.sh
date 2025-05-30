@@ -10,8 +10,12 @@
 #SBATCH --cpus-per-task=4 # 4 CPUS per job
 #SBATCH --mem=40GB # memory limit of 40 GB
 
-# index 
-bwa-mem2 index /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa
 
+#define file paths 
+h1=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa
+h2=/hb/groups/kelley_training/beaked_whale/Illumina-1444/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq.bz2
+h3=/hb/groups/kelley_training/beaked_whale/Illumina-1444/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq.bz2
+# index 
+bwa-mem2 index $h1
 # align 
-bwa-mem2 mem /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa /hb/groups/kelley_training/beaked_whale/Illumina-1444/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq /hb/groups/kelley_training/beaked_whale/Illumina-1444/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq > /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/samfile/bw.sam 
+bwa-mem2 mem $h1 $h2 $h3 > /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/samfile/bw.sam 
