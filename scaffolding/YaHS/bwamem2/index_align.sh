@@ -13,9 +13,9 @@
 
 #define file paths 
 h1=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa
-h2=/hb/groups/kelley_training/beaked_whale/Illumina-1444/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq.bz2
-h3=/hb/groups/kelley_training/beaked_whale/Illumina-1444/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq.bz2
-# index 
+h2=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq
+h3=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq
+#index
 bwa-mem2 index $h1
 # align 
 bwa-mem2 mem $h1 $h2 $h3 > /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/samfile/bw.sam 
