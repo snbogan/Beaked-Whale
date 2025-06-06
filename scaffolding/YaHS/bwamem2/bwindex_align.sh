@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=index_align # Name the job align to the queue 
+#SBATCH --job-name=bwindex_align # Name the job align to the queue 
 #SBATCH --time=5-00:00:00 # Wall clock time limit in Days-Hours:min:seconds
 #SBATCH --mail-user=etashi@ucsc.edu # send updates to my email
 #SBATCH --mail-type=ALL # send all types of updates
-#SBATCH --error=index_align.err # error file
-#SBATCH --output=index_align.out # out file
+#SBATCH --error=bwindex_align.err # error file
+#SBATCH --output=bwindex_align.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=30 # 30 CPUS per job
