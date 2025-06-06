@@ -19,4 +19,4 @@ h3=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC
 #index
 bwa-mem2 index -p bw $h1
 # align 
-bwa-mem2 mem -t 30 bw $h2 $h3 > /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/samfile/bw2.sam 
+bwa-mem2 mem -t 30 bw $h2 $h3 > /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/samfile2/bw2.sam 
