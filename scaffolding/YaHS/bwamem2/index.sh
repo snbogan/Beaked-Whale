@@ -11,4 +11,4 @@
 #SBATCH --mem=100GB # memory limit of 100 GB
 
 
-bwa-mem2 index /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa
+bwa-mem2 index -p bw /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa
