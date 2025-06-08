@@ -7,8 +7,8 @@
 #SBATCH --output=index.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
-#SBATCH --cpus-per-task=4 # 4 CPUS per job
-#SBATCH --mem=10GB # memory limit of 10 GB
+#SBATCH --cpus-per-task=10 # 10 CPUS per job
+#SBATCH --mem=100GB # memory limit of 100 GB
 
 
 bwa-mem2 index /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa
