@@ -10,4 +10,4 @@
 #SBATCH --cpus-per-task=16 # 16 CPUS per job
 #SBATCH --mem=100GB # memory limit of 100 GB
 
-bwa-mem2 mem -t 16 /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq > /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/samfile/bw.sam 
+bwa-mem2 mem -t 16 bw /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq > /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/samfile/bw.sam 
