@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=index_align # Name the job align to the queue 
-#SBATCH --time=0-24:00:00 # Wall clock time limit in Days-Hours:min:seconds
+#SBATCH --time=5-00:00:00 # Wall clock time limit in Days-Hours:min:seconds
 #SBATCH --mail-user=etashi@ucsc.edu # send updates to my email
 #SBATCH --mail-type=ALL # send all types of updates
 #SBATCH --error=index_align.err # error file
