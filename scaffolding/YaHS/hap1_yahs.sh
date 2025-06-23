@@ -15,4 +15,4 @@ module load miniconda3
 conda activate /hb/home/etashi/envs/yahs
 
 #yahs script
-yahs bw.asm.hic.hap1.p_ctg.fa bwhap1.sam -o /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/results
+yahs bw.asm.hic.hap1.p_ctg.fa bwhap1.sam -o /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/results/results
