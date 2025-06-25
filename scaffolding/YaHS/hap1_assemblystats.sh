@@ -13,4 +13,4 @@
 module load miniconda3 
 conda activate /hb/home/etashi/envs/assembly-stats
 
-assembly-stats /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/results/hap1_results_scaffolds_final.fa  
+assembly-stats /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/results/hap1_scaffolds_final.fa 
