@@ -12,4 +12,4 @@
 
 module load busco/5.4.7
 
-busco -i hap1_results_scaffolds_final.fa -m genome -o bwhap1_scaffold-busco -c 24
+busco -i hap1_scaffolds_final.fa -m genome -o bwhap1_scaffold-busco -c 24
