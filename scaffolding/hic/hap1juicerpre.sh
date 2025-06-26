@@ -13,4 +13,4 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/yahs 
 
-juicer pre -a -o bwhap1_JBAT bwhap1.bin hap1_scaffolds_final.agp hap1_scaffolds_final.fa.fai >bwhap1_JBAT.log 2>&1
+juicer pre -a -o bwhap1_JBAT bwhap1.bam hap1_scaffolds_final.agp hap1_scaffolds_final.fa.fai >bwhap1_JBAT.log 2>&1
