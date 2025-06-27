@@ -14,7 +14,7 @@ module load miniconda3
 conda activate /hb/home/etashi/envs/kraken2
 
 kraken2 \
-  --db contaminants \
+  --db kraken2_contaminants_db \
   --threads 10 \
   --memory-mapping \
   --output kraken2-hap1.stdout.txt \
