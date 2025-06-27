@@ -9,6 +9,7 @@
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=10 # 10 CPUS per job
 #SBATCH --mem=20GB # memory limit of 20 GB
+#SBATCH --partition=256x44 # request to high memory partition
 
 module load miniconda3
 conda activate /hb/home/etashi/envs/bwa-mem2
