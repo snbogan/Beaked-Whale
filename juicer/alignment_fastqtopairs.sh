@@ -18,8 +18,16 @@ conda activate /hb/home/etashi/envs/bwa-mem2
 h1=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq
 h2=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq
 
+#index
+#hap1
+bwa-mem2 index hap1_scaffolds_final.fa
+#hap2
+bwa-mem2 index hap2_results_scaffolds_final.fa
+
 #for hap1
-bwa-mem2 -T0 -t 10 hap1_scaffolds_final.fa $h1 $h2 -o hap1_aligned.sam
+bwa-mem2 mem -t 10 hap1_scaffolds_final.fa $h1 $h2 -o hap1_aligned.sam
 #for hap2
-bwa-mem2 -T0 -t 10 hap2_results_scaffolds_final.fa $h1 $h2 -o hap2_aligned.sam
+bwa-mem2 mem -t 10 hap2_results_scaffolds_final.fa $h1 $h2 -o hap2_aligned.sam
+
+
 
