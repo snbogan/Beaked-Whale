@@ -19,7 +19,7 @@ h1=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC
 h2=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq
 
 #for hap1
-bwa-mem2 -5SP -T0 -t 10 hap1_scaffolds_final.fa $h1 $h2 -o hap1_aligned.sam
+bwa-mem2 -T0 -t 10 hap1_scaffolds_final.fa $h1 $h2 -o hap1_aligned.sam
 #for hap2
-bwa-mem2 -5SP -T0 -t 10 hap2_results_scaffolds_final.fa $h1 $h2 -o hap2_aligned.sam
+bwa-mem2 -T0 -t 10 hap2_results_scaffolds_final.fa $h1 $h2 -o hap2_aligned.sam
 
