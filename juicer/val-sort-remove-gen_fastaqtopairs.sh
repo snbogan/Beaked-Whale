@@ -16,9 +16,9 @@ conda activate /hb/home/etashi/envs/pairtools
 
 #valid ligations
 #hap1
-pairtools parse --min-mapq 40 --walks-policy 5unique --max-inter-align-gap 30 --nproc-in 10 --nproc-out 10 --chroms-path hap1_scaffolds_final.fa hap1_aligned.sam >  hap1_parsed.pairsam
+pairtools parse --min-mapq 40 --walks-policy 5unique --max-inter-align-gap 30 --nproc-in 10 --nproc-out 10 --chroms-path hap1_scaffolds_final.fa bwhap1.sam >  hap1_parsed.pairsam
 #hap2
-pairtools parse --min-mapq 40 --walks-policy 5unique --max-inter-align-gap 30 --nproc-in 10 --nproc-out 10 --chroms-path hap2_results_scaffolds_final.fa hap2_aligned.sam >  hap2_parsed.pairsam
+pairtools parse --min-mapq 40 --walks-policy 5unique --max-inter-align-gap 30 --nproc-in 10 --nproc-out 10 --chroms-path hap2_results_scaffolds_final.fa bwhap2.sam >  hap2_parsed.pairsam
 
 #sorting parisam file 
 #hap1
