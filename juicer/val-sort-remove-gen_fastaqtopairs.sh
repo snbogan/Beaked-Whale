@@ -7,7 +7,7 @@
 #SBATCH --output=val-sort-remove-gen_fastqtopairs.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
-#SBATCH --cpus-per-task=30 # 30 CPUS per job
+#SBATCH --cpus-per-task=33 # 33 CPUS per job
 #SBATCH --mem=200GB # memory limit of 200 GB
 #SBATCH --partition=256x44 # request to high memory partition
 
