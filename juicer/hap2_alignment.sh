@@ -21,4 +21,4 @@ h2=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC
 bwa-mem2 index hap2_results_scaffolds_final.fa  
 
 #align
-bwa-mem2 mem -t 20 hap2_results_scaffolds_final.fa $h1 $h2 -o hap2_aligned1.sh 
+bwa-mem2 mem -t 20 hap2_results_scaffolds_final.fa $h1 $h2 -o hap2_aligned1.sam
