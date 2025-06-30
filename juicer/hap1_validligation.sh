@@ -14,7 +14,7 @@ module load miniconda3
 conda activate /hb/home/etashi/envs/pairtools
 
 #deine paths 
-h1=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/juicebox/hap2_results_scaffolds_final.fa
+h1=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/juicebox/hap1_scaffolds_final.fa
 h2=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/samfile/bwhap1.sam
 
 #valid ligations
