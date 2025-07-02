@@ -12,6 +12,7 @@
 
 module load miniconda3
 conda activate /hb/home/etashi/envs/pairtools
+module load samtools
 
 mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/fastq_to_pairs-bam-file/tempdir
 mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/fastq_to_pairs-bam-file/sorted
