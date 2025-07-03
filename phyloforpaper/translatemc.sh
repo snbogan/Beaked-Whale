@@ -10,4 +10,7 @@
 #SBATCH --cpus-per-task=1 # 1 CPUS per job
 #SBATCH --mem=1GB # memory limit of 1 GB
 
+module load miniconda3
+conda activate /hb/home/etashi/envs/emboss
+
 transeq -sequence /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/fasta -outseq mcaa.fasta -table 2
