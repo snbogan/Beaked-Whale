@@ -13,4 +13,4 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/emboss
 
-transeq -sequence /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/fasta -outseq mcaa.fasta -table 2
+transeq -sequence /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/fasta/themc.fasta -outseq mcaa.fasta -table 2
