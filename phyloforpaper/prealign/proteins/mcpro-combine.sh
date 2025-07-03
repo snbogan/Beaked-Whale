@@ -12,4 +12,4 @@
 
 module load seqtk
 
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/emboss/mcaa.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mc_proteins_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/mc-prealign.fasta
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/emboss/mcaa.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mc_proteins_mitogenes\n" $0}' > mc-prealign.fasta
