@@ -10,6 +10,7 @@
 #SBATCH --cpus-per-task=2 # 2 CPUS per job
 #SBATCH --mem=2GB # memory limit of 2 GB
 
-module load mafft
+module load miniconda3
+conda activate /hb/home/etashi/envs/mafft
 
 mafft --auto combinedncbi.fasta > alignedncbi.fasta
