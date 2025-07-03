@@ -12,4 +12,4 @@
 
 module load seqtk
 
-seqtk seq -A ha.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">bb_comb_mitogenes\n" $0}' > haprealign.fasta
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/fasta/ha.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">bb_comb_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/ha-prealign.fasta
