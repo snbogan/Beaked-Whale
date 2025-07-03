@@ -12,4 +12,4 @@
 
 module load seqtk
 
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/bbpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">bb_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/bb-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/hapro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">ha_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/ha-prealign.sh
