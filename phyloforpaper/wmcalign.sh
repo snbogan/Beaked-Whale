@@ -13,4 +13,4 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/mafft
 
-mafft --auto wmalign.fasta > alignewmc.fasta
+mafft --auto wmc.fasta > alignedwmc.fasta
