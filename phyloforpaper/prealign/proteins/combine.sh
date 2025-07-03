@@ -12,38 +12,41 @@
 
 module load seqtk
 
+#ha
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/hapro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">ha_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/ha-prealign.fasta
+
 #bb
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/bbpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">bb_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/bb-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/bbpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">bb_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/bb-prealign.fasta
 
 #me 
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mepro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">me_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/me-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mepro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">me_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/me-prealign.fasta
 
 #zc
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/zcpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">zc_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/zc-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/zcpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">zc_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/zc-prealign.fasta
 
 #md
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mdpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">md_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/md-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mdpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">md_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/md-prealign.fast
 
 #mgr 
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mgrpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mgr_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/mgr-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mgrpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mgr_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/mgr-prealign.fast
 
 #mgi
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mgipro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mgi_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/mgi-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mgipro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mgi_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/mgi-prealign.fast
 
 #ip
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/ippro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">ip_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/ip-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/ippro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">ip_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/ip-prealign.fasta
 
 #ms
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mspro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">ms_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/ms-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mspro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">ms_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/ms-prealign.fasta
 
 #mm
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mmpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mm_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/mm-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mmpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mm_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/mm-prealign.fasta
 
 #mb
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mbpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mb_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/mb-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mbpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mb_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/mb-prealign.fasta
 
 #mc
-seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mcpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mc_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/mc-prealign.sh
+seqtk seq -A /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/proteinfasta/mcpro.fasta | grep -v '^>' | tr -d '\n' | awk '{print ">mc_protein_mitogenes\n" $0}' > /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/prealignfasta/protein/mc-prealign.fasta
 
 
 
