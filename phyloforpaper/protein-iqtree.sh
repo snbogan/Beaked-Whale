@@ -13,4 +13,4 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/iqtree
 
-iqtree -s /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/protein_align/protein.fasta -B 10000
+iqtree -s /hb/groups/kelley_training/emma/beaked_whale/phyloforpaper/protein_align/alignedprotein.fasta -B 10000
