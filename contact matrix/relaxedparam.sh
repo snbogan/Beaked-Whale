@@ -26,9 +26,9 @@ h6=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/valid_ligation/n
 
 #valid ligations
 #hap1
-pairtools parse --min-mapq 10 --walks-policy 1unique --max-inter-align-gap 100 --nproc-in 10 --nproc-out 10 --chroms-path $h1 $h2 > $h5
+pairtools parse --min-mapq 10 --walks-policy all --max-inter-align-gap 100 --nproc-in 10 --nproc-out 10 --chroms-path $h1 $h2 > $h5
 #hap2
-pairtools parse --min-mapq 10 --walks-policy 1unique --max-inter-align-gap 100 --nproc-in 10 --nproc-out 10 --chroms-path $h3 $h4 > $h6
+pairtools parse --min-mapq 10 --walks-policy all --max-inter-align-gap 100 --nproc-in 10 --nproc-out 10 --chroms-path $h3 $h4 > $h6
 
 
 
