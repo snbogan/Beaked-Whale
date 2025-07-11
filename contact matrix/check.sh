@@ -10,6 +10,8 @@
 #SBATCH --cpus-per-task=1 # 1CPUS per job
 #SBATCH --mem=1GB # memory limit of 1 GB
 
+module load samtools 
+
 h1=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/bw.asm.hic.hap1.p_ctg.fa
 h2=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/samfile/bwhap1.sam
 h3=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/bw.asm.hic.hap2.p_ctg.fa
