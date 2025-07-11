@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=sort_remove_generate # Name the job align to the queue 
+#SBATCH --job-name=relaxedparam # Name the job align to the queue 
 #SBATCH --time=10-00:00:00 # Wall clock time limit in Days-Hours:min:seconds
 #SBATCH --mail-user=etashi@ucsc.edu # send updates to my email
 #SBATCH --mail-type=ALL # send all types of updates
-#SBATCH --error=sort-remove_generate.err # error file
-#SBATCH --output=sort-remove_generate.out # out file
+#SBATCH --error=relaxedparam.err # error file
+#SBATCH --output=relaxedparam.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=8 # 8 CPUS per job
