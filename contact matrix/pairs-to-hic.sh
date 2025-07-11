@@ -13,16 +13,16 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/juicertools
 
-mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/fastq_to_pairs-bam-file/contactmap
+mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/contact_map
 
 #define paths
-h1=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/fastq_to_pairs-bam-file/mapped/hap1mapped.pairs
+h1=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/mapped/hap1mapped.pairs
 h2=/hb/home/etashi/envs/juicertools/juicer_tools_1.22.01.jar
-h3=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/fastq_to_pairs-bam-file/contactmap/hap1_contact-map.hic
-h4=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/results/hap1_scaffolds_final.fa
-h5=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/fastq_to_pairs-bam-file/mapped/hap2mapped.pairs
-h6=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/fastq_to_pairs-bam-file/contactmap/hap2_contact-map.hic
-h7=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/results/hap2_results_scaffolds_final.fa
+h3=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/contact_map/hap1_contact-map.hic
+h4=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/bw.asm.hic.hap1.p_ctg.fa
+h5=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/mapped/hap2mapped.pairs
+h6=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/contact_map/hap2_contact-map.hic
+h7=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/bw.asm.hic.hap2.p_ctg.fa
 
 #hap1
 java -Xmx50m  -Djava.awt.headless=true -jar $h2 pre --threads 16 $h1 $h3 $h4
