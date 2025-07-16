@@ -13,4 +13,4 @@
 module load fastqc/0.12.1
 
 
-fastqc -t 2 -o /hb/groups/kelley_training/emma/bwfastqc_results/bwhic_results /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq
+fastqc -t 2 -o //hb/groups/kelley_training/emma/beaked_whale/bwfastqc/bwhic_results /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq
