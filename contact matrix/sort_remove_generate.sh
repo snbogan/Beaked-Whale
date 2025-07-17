@@ -7,8 +7,8 @@
 #SBATCH --output=sort-remove_generate.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
-#SBATCH --cpus-per-task=8 # 8 CPUS per job
-#SBATCH --mem=5GB # memory limit of 5 GB
+#SBATCH --cpus-per-task=10 # 10 CPUS per job
+#SBATCH --mem=30GB # memory limit of 30 GB
 
 module load miniconda3
 conda activate /hb/home/etashi/envs/pairtools
@@ -36,9 +36,9 @@ h10=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/mapped/hap1mapp
 h11=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/unsorted/hap1unsorted.bam
 h12=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/mapped/hap2mapped.pairs
 h13=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/unsorted/hap2unsorted.bam
-h14=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/bw.asm.hic.hap1.p_ctg.fa
+h14=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/hap1.genome
 h15=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/samfile/bwhap1.sam
-h16=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/bw.asm.hic.hap2.p_ctg.fa
+h16=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/hap2.genome
 h17=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/samfile/bwhap2.sam
 h18=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/valid_ligation/hap1_parsed.pairsam
 h19=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/valid_ligation/hap2_parsed.pairsam
