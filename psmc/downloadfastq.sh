@@ -9,7 +9,7 @@
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=16 # 16 CPUS per job
 #SBATCH --mem=50GB # memory limit of 50 GB
-#SBATCH --array=1-5
+#SBATCH --array=1-4
 
 module load sratoolkit/3.0.0
 
