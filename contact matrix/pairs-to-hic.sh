@@ -7,24 +7,17 @@
 #SBATCH --output=pairs-to-hic.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
-#SBATCH --cpus-per-task=16 # 16 CPUS per job
-#SBATCH --mem=50GB # memory limit of 50 GB
+#SBATCH --cpus-per-task=8 # 8 CPUS per job
+#SBATCH --mem=20GB # memory limit of 20 GB
 
-module load miniconda3
-conda activate /hb/home/etashi/envs/juicertools
-
-mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/contact_map
+module load java/8u151
 
 #define paths
-h1=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/mapped/hap1mapped.pairs
-h2=/hb/home/etashi/envs/juicertools/juicer_tools_1.22.01.jar
-h3=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/contact_map/hap1_contact-map.hic
-h4=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/bw.asm.hic.hap1.p_ctg.fa
-h5=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/mapped/hap2mapped.pairs
-h6=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/contact_map/hap2_contact-map.hic
-h7=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/bw.asm.hic.hap2.p_ctg.fa
+mappedpairs=/hb/groups/kelley_training/emma/beaked_whale/newcontact/split/mapped.pairs
+jar=/hb/home/etashi/envs/juicertools/juicer_tools_1.22.01.jar
+hic=/hb/groups/kelley_training/emma/beaked_whale/newcontact/hic/contact_map.hic
+genome=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/primary.genome
 
-#hap1
-java -Xmx50m  -Djava.awt.headless=true -jar $h2 pre --threads 16 $h1 $h3 $h4
-#hap2
-java -Xmx50m  -Djava.awt.headless=true -jar $h2 pre --threads 16 $h5 $h6 $h7
+#create contact matrix
+java -Xmx48000m  -Djava.awt.headless=true -jar $jar pre --threads 16 $mapped $hic $genome
+
