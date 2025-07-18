@@ -19,5 +19,5 @@ hic=/hb/groups/kelley_training/emma/beaked_whale/newcontact/hic/contact_map.hic
 genome=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/primary.genome
 
 #create contact matrix
-java -Xmx48000m  -Djava.awt.headless=true -jar $jar pre --threads 16 $mapped $hic $genome
+java -Xmx48000m  -Djava.awt.headless=true -jar $jar pre --threads 16 $mapped $hic -g $genome hbw
 
