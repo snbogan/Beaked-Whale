@@ -14,7 +14,11 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/sratools
 
+# Get the SRA ID from the list
 sra_id=$(sed -n "${SLURM_ARRAY_TASK_ID}p" sra-id.txt)
-mkdir -p "$sra_id"
-prefetch --max-size 50G sra-id.txt "$sra_id" --output-directory "$sra_id"
-fastq-dump --split-files --gzip --outdir "$sra_id" "$sra_id/$sra_id"
+
+# output dir
+mkdir -p fastq_files/$sra_id
+
+# Run fasterq-dump
+fasterq-dump "$sra_id" --split-files --threads 8 --temp fastq_files/tmp_$sra_id --outdir fastq_files/$sra_id
