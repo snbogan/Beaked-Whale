@@ -7,8 +7,8 @@
 #SBATCH --output=pairs-to-hic.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
-#SBATCH --cpus-per-task=8 # 8 CPUS per job
-#SBATCH --mem=20GB # memory limit of 20 GB
+#SBATCH --cpus-per-task=16 # 16 CPUS per job
+#SBATCH --mem=48GB # memory limit of 48 GB
 
 module load java/8u151
 
