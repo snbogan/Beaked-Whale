@@ -11,7 +11,8 @@
 #SBATCH --mem=50GB # memory limit of 50 GB
 #SBATCH --array=1-4
 
-module load sratoolkit/3.0.0
+module load miniconda3
+conda activate /hb/home/etashi/envs/sratools
 
 sra_id=$(sed -n "${SLURM_ARRAY_TASK_ID}p" sra-id.txt)
 mkdir -p "$sra_id"
