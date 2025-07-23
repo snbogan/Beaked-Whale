@@ -8,7 +8,7 @@
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=16 # 16 CPUS per job
-#SBATCH --mem=48GB # memory limit of 48 GB
+#SBATCH --mem=100GB # memory limit of 100 GB
 
 module load java/8u151
 
@@ -19,5 +19,5 @@ hic=/hb/groups/kelley_training/emma/beaked_whale/newcontact/hic/contact_map.hic
 genome=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/primary.genome
 
 #create contact matrix
-java -Xmx48000m  -Djava.awt.headless=true -jar $jar pre --threads 16 $mappedpairs $hic -g $genome hbw
+java -Xmx1000000m  -Djava.awt.headless=true -jar $jar pre --threads 16 $mappedpairs $hic -g $genome hbw
 
