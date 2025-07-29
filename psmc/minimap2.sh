@@ -13,9 +13,9 @@
 module load minimap2
 
 #define paths 
-bidenfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Mesoplodon_bidens_genome_data/Mesoplodon_bidens_genome_data/ncbi_dataset/data/GCA_964148845.1/GCA_964148845.1_mMesBid2.hap2.1_genomic.fna
-bidenfq=
-bidensam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/biden.sam
+bidensfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Mesoplodon_bidens_genome_data/Mesoplodon_bidens_genome_data/ncbi_dataset/data/GCA_964148845.1/GCA_964148845.1_mMesBid2.hap2.1_genomic.fna
+bidensfq=
+bidenssam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/biden.sam
 
 mirusfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Mesoplodon_mirus_genome_data/Mesoplodon_mirus_genome_data/ncbi_dataset/data/GCA_964341445.1/GCA_964341445.1_mMesMir1.hap1.1_genomic.fna
 mirusfq=
@@ -30,7 +30,7 @@ truncfq=
 truncsam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/trunc.sam
 
 #bidens
-minimap2 -ax map-hifi $bidenfna $bidenfq > $bidensam
+minimap2 -ax map-hifi $bidensfna $bidensfq > $bidenssam
 
 #mirus
 minimap2 -ax map-hifi $mirusfna $mirusfq > $mirussam
