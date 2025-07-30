@@ -22,7 +22,7 @@ mirusfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/wget/minimap2/ERR136
 mirussam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/mirus.sam
 
 appufna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Hyperoodon_ampullatus_genome_data/Hyperoodon_ampullatus_genome_data/ncbi_dataset/data/GCA_949752795.1/GCA_949752795.1_mHypAmp2.1_genomic.fna
-appufq=
+appufq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/wget/minimap2/ERR10906110.fastq
 appusam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/appu.sam
 
 truncfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Tursiops_truncatus_genome_data/ncbi_dataset/data/GCA_011762595.2/GCA_011762595.2_mTurTru1.mat.Y_genomic.fna
