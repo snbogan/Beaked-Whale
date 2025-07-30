@@ -13,5 +13,4 @@
 #load module from hummingbird 
 module load jellyfish/2.2.7
 
-
 jellyfish histo -t 8 bw2jellyfish19output.jf > bw2jellyfish19output.histo
