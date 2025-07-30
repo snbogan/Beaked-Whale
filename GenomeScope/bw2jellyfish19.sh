@@ -16,4 +16,4 @@ module load jellyfish/2.2.7
 #run jellyfish 
 #use zcat to decompress the .fastq.gz file
 #set kmer length (-m) to 19
-jellyfish count <(zcat /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/bw2hifi_reads.fastq.gz) -C -m 19 -s 10000000 -t 10 -o bw2jellyfish19output
+jellyfish count <(zcat /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/bw2hifi_reads.fastq.gz) -C -m 19 -s 10000000 -t 10 -o bw2jellyfish19output.jf
