@@ -14,11 +14,11 @@ module load minimap2
 
 #define paths 
 bidensfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Mesoplodon_bidens_genome_data/Mesoplodon_bidens_genome_data/ncbi_dataset/data/GCA_964148845.1/GCA_964148845.1_mMesBid2.hap2.1_genomic.fna
-bidensfq=
+bidensfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/wget/minimap2/ERR12736913.fastq
 bidenssam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/biden.sam
 
 mirusfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Mesoplodon_mirus_genome_data/Mesoplodon_mirus_genome_data/ncbi_dataset/data/GCA_964341445.1/GCA_964341445.1_mMesMir1.hap1.1_genomic.fna
-mirusfq=
+mirusfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/wget/minimap2/ERR13605519.fastq
 mirussam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/mirus.sam
 
 appufna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Hyperoodon_ampullatus_genome_data/Hyperoodon_ampullatus_genome_data/ncbi_dataset/data/GCA_949752795.1/GCA_949752795.1_mHypAmp2.1_genomic.fna
@@ -26,7 +26,7 @@ appufq=
 appusam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/appu.sam
 
 truncfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Tursiops_truncatus_genome_data/ncbi_dataset/data/GCA_011762595.2/GCA_011762595.2_mTurTru1.mat.Y_genomic.fna
-truncfq=
+truncfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/wget/minimap2/SRR25750760.fastq
 truncsam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/trunc.sam
 
 #bidens
