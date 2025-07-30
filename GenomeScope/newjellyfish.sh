@@ -12,4 +12,4 @@
 
 module load jellyfish/2.2.7
 
-jellyfish count <(zcat /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/bw2hifi_reads.fastq.gz) -C -m 19 -s 1000000000 -t 10 -o newjellyfishoutput
+jellyfish count <(zcat /hb/groups/kelley_training/beaked_whale/PBmixRevio1579_2_A01_PHGP_30hours_1-121kbExpressCCSv32hrPE_250pM_Mesoplodon_bc2072_CCSExpress/bw2hifi_reads.fastq.gz) -C -m 19 -s 1000000000 -t 10 -o newjellyfishoutput.jf
