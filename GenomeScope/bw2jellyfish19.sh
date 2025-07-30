@@ -10,7 +10,7 @@
 #SBATCH --cpus-per-task=10 # 10 CPUS per job
 #SBATCH --mem=64GB # memory limit of 64 GB
 
-#loaded module from hummingbird
+#load module from hummingbird
 module load jellyfish/2.2.7    
 
 #run jellyfish 
