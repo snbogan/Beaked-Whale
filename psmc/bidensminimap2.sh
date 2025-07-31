@@ -12,7 +12,7 @@
 
 module load minimap2/2.17
 
-mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newsamfiles
+mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newminimap2/newsamfiles
 
 #define paths 
 bidensfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Mesoplodon_bidens_genome_data/Mesoplodon_bidens_genome_data/ncbi_dataset/data/GCA_964148845.1/GCA_964148845.1_mMesBid2.hap2.1_genomic.fna
