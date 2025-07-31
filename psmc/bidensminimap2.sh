@@ -17,7 +17,7 @@ mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newminimap2/newsamf
 #define paths 
 bidensfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Mesoplodon_bidens_genome_data/Mesoplodon_bidens_genome_data/ncbi_dataset/data/GCA_964148845.1/GCA_964148845.1_mMesBid2.hap2.1_genomic.fna
 bidensfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/wget/minimap2/ERR12736913.fastq
-bidenssam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newsamfiles/bidens.sam
+bidenssam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newminimap2/newsamfiles/bidens.sam
 
 #bidens
 minimap2 -t 10 -ax map-hifi $bidensfna $bidensfq > $bidenssam
