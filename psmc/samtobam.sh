@@ -12,15 +12,17 @@
 
 module load samtools
 
+mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles
+
 #define paths 
 bidenss=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/biden.sam
-bidensb=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/samtobam/bidens.bam
+bidensb=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/bidens.bam
 appus=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/appu.sam
-appub=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/samtobam/appu.bam
+appub=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/appu.bam
 miruss=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/mirus.sam
-mirusb=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/samtobam/mirus.bam
+mirusb=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/mirus.bam
 truncs=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/trunc.sam
-truncb=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/samfiles/samtobam/trunc.bam
+truncb=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/trunc.bam
 
 #bidens
 samtools view -b $bidenss > $bidensb
