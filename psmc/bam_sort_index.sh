@@ -12,7 +12,8 @@
 
 module load samtools
 
-mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/sorted/
+mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/sorted
+
 #define paths 
 bidensb=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/bidens.bam
 bidenssorted=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/sorted/bidens.sorted.bam
