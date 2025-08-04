@@ -10,8 +10,8 @@
 #SBATCH --cpus-per-task=2 # 2 CPUS per job
 #SBATCH --mem=10GB # memory limit of 10 GB
 
-awk '/^>/{if(seqlen){print seqlen}; print;seqlen=0;next}{seqlen+=length($0)}END{print seqlen}' hap1_scaffolds_final.fa \
+awk '/^>/{if(seqlen){print seqlen}; print;seqlen=0;next}{seqlen+=length($0)}END{print seqlen}' cleaned.fasta \
 | paste - - \
 | sort -k2,2nr \
 | cut -f1 \
-| awk -f /hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/3dna/3d-dna/utils/generate-sorted-assembly-file-from-fasta.awk > hap1.assembly
+| awk -f /hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/3dna/3d-dna/utils/generate-assembly-file-from-fasta.awk > hap1.assembly
