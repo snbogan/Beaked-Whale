@@ -31,20 +31,20 @@ truncfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/trunc.fq
 
 #bidens 
 bcftools mpileup -Q 30 -q 30 -Ou -f $bidensfna \
-$bidensba, | bcftools call -c -Ov | /hb/software/apps/bcftools/gnu-1.17/bin/vcfutils.pl vcf2fq \
+$bidensba | bcftools call -c -Ov | /hb/software/apps/bcftools/conda3-1.21/bin/vcfutils.pl vcf2fq \
 -d 7 -D 50 -Q 30 > $bidensfq
 
 #mirus
 bcftools mpileup -Q 30 -q 30 -Ou -f $mirusfna \
-$mirusbam, | bcftools call -c -Ov | /hb/software/apps/bcftools/gnu-1.17/bin/vcfutils.pl vcf2fq \
+$mirusbam | bcftools call -c -Ov | /hb/software/apps/bcftools/conda3-1.21/bin/vcfutils.pl vcf2fq \
 -d 7 -D 50 -Q 30 > $mirusfq
 
 #appullatus 
 bcftools mpileup -Q 30 -q 30 -Ou -f $appufna \
-$appubam, | bcftools call -c -Ov | /hb/software/apps/bcftools/gnu-1.17/bin/vcfutils.pl vcf2fq \
+$appubam | bcftools call -c -Ov | /hb/software/apps/bcftools/conda3-1.21/bin/vcfutils.pl vcf2fq \
 -d 7 -D 50 -Q 30 > $appufq
 
 #truncatus
 bcftools mpileup -Q 30 -q 30 -Ou -f $truncfna \
-$truncbam, | bcftools call -c -Ov | /hb/software/apps/bcftools/gnu-1.17/bin/vcfutils.pl vcf2fq \
+$truncbam | bcftools call -c -Ov | /hb/software/apps/bcftools/conda3-1.21/bin/vcfutils.pl vcf2fq \
 -d 7 -D 50 -Q 30 > $truncfq
