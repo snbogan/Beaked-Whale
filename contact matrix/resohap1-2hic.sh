@@ -15,10 +15,10 @@ module load java/8u151
 #define paths
 mappedpairs1=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/mapped/hap1mapped.pairs
 jar=/hb/home/etashi/envs/juicertools/juicer_tools_1.22.01.jar
-hic1=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/contact_map/hap1_contact-map.hic
+hic1=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/contact_map/reso_hap1_contact-map.hic
 genome1=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/hap1.genome
 mappedpairs2=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/mapped/hap2mapped.pairs
-hic2=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/contact_map/hap2_contact-map.hic
+hic2=/hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/contact_map/reso_hap2_contact-map.hic
 genome2=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/hap2.genome
 
 #create contact matrix
