@@ -11,4 +11,4 @@
 #SBATCH --mem=2GB # memory limit of 2 GB
 
 # Run the script with input and output
-python assembly.py /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/results/hap2_results_scaffolds_final.agp /hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/assemblyfile/assembly/bwhap2.asm.hic.assembly
+python assembly.py /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/results/hap2_results_scaffolds_final.cleaned.agp /hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/assemblyfile/assembly/bwhap2.asm.hic.assembly
