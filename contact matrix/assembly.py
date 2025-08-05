@@ -15,6 +15,7 @@ def printUsage():
 def read_from_agp(filename):
     lines = []
     clusters = defaultdict(list)
+    seen_contigs = {}  # track contig names to avoid duplicates
     counter = 0
     order = []
     with open(filename) as agp:
@@ -24,33 +25,20 @@ def read_from_agp(filename):
             fields = line.strip().split("\t")
             if fields[4] != "W":
                 continue
-            counter += 1
-            lines.append(">{0} {1} {2}\n".format(fields[5], counter, fields[7]))
-            if fields[8] == "-":
-                this_contig = -1 * counter
-            else:
-                this_contig = counter
+            contig_name = fields[5]
+            length = fields[7]
+            strand = fields[8]
+
+            if contig_name not in seen_contigs:
+                counter += 1
+                seen_contigs[contig_name] = counter
+                lines.append(f">{contig_name} {counter} {length}\n")
             
+            index = seen_contigs[contig_name]
+            this_contig = -1 * index if strand == "-" else index
+
             if fields[0] not in order:
-            	order.append(fields[0])
-            	
+                order.append(fields[0])
+            
             clusters[fields[0]].append(str(this_contig))
     return lines, clusters, order
-
-def write_assembly(lines, clusters, order, outfilename):
-    with open(outfilename, "w") as outfile:
-        for line in lines:
-            outfile.write(line)
-        for cluster in order:
-            outfile.write(" ".join(clusters[cluster]) + "\n")
-    return 0
-
-def main():
-    if len(sys.argv) != 3:
-        printUsage()
-        sys.exit()
-    lines, clusters, order = read_from_agp(sys.argv[1])
-    write_assembly(lines, clusters, order, sys.argv[2])
-
-if __name__ == "__main__":
-    main()
