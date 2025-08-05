@@ -15,3 +15,8 @@ grep "^>" /hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/assemblyf
 cut -f6 /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/results/hap2_results_scaffolds_final.agp | sort -u > agp_contigs.txt
 
 comm -23 assembly_contigs.txt agp_contigs.txt
+
+cut -f6 /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/results/hap2_results_scaffolds_final.agp | sort -u > agp_contigs.txt
+grep "^>" /hb/groups/kelley_training/emma/beaked_whale/bwcontactmatrix/assemblyfile/assembly/bwhap2.asm.hic.assembly | cut -d' ' -f1 | sed 's/^>//' | sort > assembly_contigs.txt
+
+comm -13 assembly_contigs.txt agp_contigs.txt
