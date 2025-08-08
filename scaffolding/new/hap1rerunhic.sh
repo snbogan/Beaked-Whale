@@ -14,10 +14,10 @@ module load miniconda3
 conda activate /hb/home/etashi/envs/juicertools
 
 # Define input and output files
-agp_file="out_JBAT.FINAL.agp"          # The AGP file containing scaffold information
-hic_output="out_JBAT.FINAL.hic.part"   # Temporary output Hi-C file (before renaming)
-log_file="out_JBAT.log"                # Log file that contains assembly size info
-assembly_size_file="scaffolds_final.chrom.sizes"  # Chromosome size file
+agp_file=out_JBAT.FINAL.agp          # The AGP file containing scaffold information
+hic_output=out_JBAT.FINAL.hic.part   # Temporary output Hi-C file (before renaming)
+log_file=out_JBAT.log                # Log file that contains assembly size info
+assembly_size_file=scaffolds_final.chrom.sizes  # Chromosome size file
 jar=/hb/home/etashi/envs/juicertools/juicer_tools.3.0.0.jar
 
 # Run juicer_tools pre command to generate Hi-C contact map
@@ -26,5 +26,3 @@ java -jar -Xmx32G $jar pre $agp_file $hic_output <(cat $log_file | grep PRE_C_SI
 # Rename the output Hi-C contact map file to the final version
 mv $hic_output hap1.FINAL.hic
 
-# Print completion message
-echo "Juicer pre command completed. Output written to out_JBAT.FINAL.hic"
