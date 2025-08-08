@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=test # Name the job align to the queue 
+#SBATCH --job-name=test # Name the job to the queue 
 #SBATCH --time=0-05:00:00 # Wall clock time limit in Days-Hours:min:seconds
 #SBATCH --mail-user=etashi@ucsc.edu # send updates to my email
 #SBATCH --mail-type=ALL # send all types of updates
