@@ -20,4 +20,4 @@ fasta=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/bw.as
 bam=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/samfile/sort_align/bwhap1.sorted.bam 
 
 #yahs script
-yahs -a -o $results $fasta $bam
+yahs -a -o $results --file-type BAM $fasta $bam
