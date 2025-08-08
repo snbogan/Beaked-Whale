@@ -7,7 +7,7 @@
 #SBATCH --output=psmc.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
-#SBATCH --cpus-per-task=16 # 16 CPUS per job
+#SBATCH --cpus-per-task=4 # 4 CPUS per job
 #SBATCH --mem=10GB # memory limit of 10 GB
 
 module load miniconda3 
@@ -20,11 +20,19 @@ appusplitpsmc=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/split/appu_spl
 appupsmc=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/psmcfile/appu.psmc
 appucombinedpsmc=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/psmcfile/combined/appu_combined.psmc
 
+module load miniconda3
+conda activate /hb/home/etashi/envs/psmc
+
+
 fq2psmcfa -q20 $appufqgz > $appupsmcfa
 
 splitfa $appupsmcfa > $appusplitpsmc
 
 psmc -N25 -t15 -r5 -p "1+1+1+1+25*2+4+6" -o $appupsmc $appupsmcfa
-	seq 100 | xargs -i echo psmc -N25 -t15 -r5 -b -p "1+1+1+1+25*2+4+6" \
-	    -o appu-round-{}.psmc $appusplitpsmc | sh
-    cat appu.psmc appu-round-*.psmc > $appucombinedpsmc
+
+#loop to run PSMC 100 times on split files
+for i in {1..100}; do
+    psmc -N25 -t15 -r5 -b -p "1+1+1+1+25*2+4+6" -o appu-round-${i}.psmc $appusplitpsmc
+done
+
+cat appu.psmc appu-round-*.psmc > $appucombinedpsmc
