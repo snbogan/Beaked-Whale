@@ -13,7 +13,6 @@
 
 module load java/8u151
 
-mkdir /hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/results/hap1
 
 #define 
 jar=/hb/home/etashi/envs/juicertools/juicer_tools_1.22.01.jar
