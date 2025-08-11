@@ -13,11 +13,10 @@
 
 module load java/8u151
 
-
 #define 
 jar=/hb/home/etashi/envs/juicertools/juicer_tools_1.22.01.jar
 bam=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/samfile/sort_align/bwhap1.sorted.bam
-output=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/results/hap1
+output=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/results/hap1/hap1.bin
 
 
 java -jar $jar dump -t 4 -r 10000 -p prefix $bam $output
