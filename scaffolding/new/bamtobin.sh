@@ -16,7 +16,7 @@ module load java/8u151
 mkdir /hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/results/hap1
 
 #define 
-jar=/hb/home/etashi/envs/juicertools/juicer_tools.3.0.0.jar
+jar=/hb/home/etashi/envs/juicertools/juicer_tools_1.22.01.jar
 bam=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/samfile/sort_align/bwhap1.sorted.bam
 output=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/results/hap1
 
