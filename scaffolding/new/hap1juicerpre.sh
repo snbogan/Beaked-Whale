@@ -24,5 +24,5 @@ output_prefix=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/j
 jar=/hb/home/etashi/envs/juicertools/juicer_tools.3.0.0.jar
 
 # Run the Juicer pre command with logging
-java -jar -Xmx32G $jar pre -a -o $output_prefix $hic_file $agp_file $fai_file > $output_prefix.log 2>&1
+java -jar -Xmx32G $jar pre -a $hic_file -o $output_prefix $agp_file $fai_file > $output_prefix.log 2>&1
 
