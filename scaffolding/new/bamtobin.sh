@@ -21,4 +21,4 @@ bam=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/samfile
 output=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/results/hap1
 
 
-java -jar $jar dump -t 4 -r 10000 -p prefix $bam $bin
+java -jar $jar dump -t 4 -r 10000 -p prefix $bam $output
