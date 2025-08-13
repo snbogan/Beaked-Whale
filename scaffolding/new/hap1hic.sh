@@ -8,7 +8,7 @@
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=3 # 3 CPUS per job
-#SBATCH --mem=15GB # memory limit of 15 GB
+#SBATCH --mem=5GB # memory limit of 5 GB
 
 module load java/8u151
 
