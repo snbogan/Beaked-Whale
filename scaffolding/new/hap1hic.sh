@@ -10,15 +10,14 @@
 #SBATCH --cpus-per-task=3 # 3 CPUS per job
 #SBATCH --mem=15GB # memory limit of 15 GB
 
-module load miniconda3
-conda activate /hb/home/etashi/envs/yahs
+module load java/8u151
 
 mkdir -p /hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/hic/out
 
 # Define input and output files
-out_JBAT=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicerpre/out/hap1out_JBAT.txt         # Input alignment file
-output_file=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/hic/out/hap1out_JBAT.hic.part  # Temporary output file
-log_file=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicerpre/out/hap1out_JBAT.log          # Log file
+out_JBAT=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicerpre/out/hap1out_JBAT.txt         
+output_file=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/hic/out/hap1out_JBAT.hic.part  
+log_file=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicerpre/out/hap1out_JBAT.log      
 jar=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicer_tools.jar
 
 # Run the juicer_tools pre command
