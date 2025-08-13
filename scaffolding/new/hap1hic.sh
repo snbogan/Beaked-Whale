@@ -11,16 +11,17 @@
 #SBATCH --mem=15GB # memory limit of 15 GB
 
 module load miniconda3
-conda activate /hb/home/etashi/envs/juicertools
+conda activate /hb/home/etashi/envs/yahs
+
+mkdir -p /hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/hic/out
 
 # Define input and output files
-out_JBAT="out_JBAT.txt"          # Input alignment file
-output_file="out_JBAT.hic.part"  # Temporary output file
-log_file="out_JBAT.log"          # Log file
-assembly_sizes="scaffolds_final.chrom.sizes"  # Chromosome sizes file
-jar=/hb/home/etashi/envs/juicertools/juicer_tools.3.0.0.jar
+out_JBAT=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicerpre/out/hap1out_JBAT.txt         # Input alignment file
+output_file=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/hic/out/hap1out_JBAT.hic.part  # Temporary output file
+log_file=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicerpre/out/hap1out_JBAT.log          # Log file
+jar=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicer_tools.jar
 
 # Run the juicer_tools pre command
-java -jar -Xmx32G $jar pre $out_JBAT $output_file <(cat $log_file | grep PRE_C_SIZE | awk '{print $2" "$3}') && mv $output_file out_JBAT.hic
+java -jar -Xmx32G $jar pre $out_JBAT $output_file <(cat $log_file  | grep PRE_C_SIZE | awk '{print $2" "$3}')) 
 
-mv $output_file hap1_JBAT.hic
+mv $output_file hap1out_JBAT.hic
