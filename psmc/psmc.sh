@@ -11,7 +11,6 @@
 #SBATCH --mem=30GB # memory limit of 30 GB
 #SBATCH --array=1-4
 
-
 git clone https://github.com/ChenHuaLab/Beta-PSMC
 
 cd Beta-PSMC
@@ -20,12 +19,18 @@ make
 
 module load psmc
 
-fq2psmcfa -q20 species.fq.gz > species.psmcfa
+INPUT_LIST=psmc_inputs.txt
 
-splitfa species.psmcfa > species_split.psmcfa
+FASTQ=$(sed -n "${SLURM_ARRAY_TASK_ID}p" $INPUT_LIST)
+
+BASENAME=$(basename "$FASTQ" .fq.gz)
+
+
+fq2psmcfa -q20 "$FASTQ" > "${BASENAME}.psmcfa"
+splitfa "${BASENAME}.psmcfa" > "${BASENAME}_split.psmcfa"
+psmc -N25 -t15 -r5 -p "1+1+1+1+25*2+4+6" -o "${BASENAME}.psmc" "${BASENAME}.psmcfa"
 
 for i in {1..25}; do
-  echo "Running bootstrap $i"
-  /path/to/beta-psmc -N25 -t15 -r5 -b -p "1+1+1+1+25*2+4+6" \
-    -o round-$i.psmc species_split.psmcfa
+    beta-psmc -N25 -t15 -r5 -b -p "1+1+1+1+25*2+4+6" \
+      -o "${BASENAME}_round-${i}.psmc" "${BASENAME}_split.psmcfa"
 done
