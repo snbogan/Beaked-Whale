@@ -12,7 +12,7 @@
 
 
 module load miniconda3
-conda activate /hb/home/etashi/envs/juicertools
+conda activate /hb/home/etashi/envs/yahs
 
 mkdir -p /hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap2/juicerpre/out
 
@@ -21,8 +21,6 @@ hic_file=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/re
 agp_file=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/results/hap2_results_scaffolds_final.agp
 fai_file=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap2/bw.asm.hic.hap2.p_ctg.fa.fai
 output_prefix=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap2/juicerpre/out/hap2out_JBAT
-jar=/hb/home/etashi/envs/juicertools/juicer_tools_1.22.01.jar
 
 # Run the Juicer pre command with logging
-java -jar -Xmx32G $jar pre -a $hic_file -o $output_prefix $agp_file $fai_file > $output_prefix.log 2>&1
-
+juicer pre -a -o $output_prefix $hic_file $agp_file $fai_file > $output_prefix.log 2>&1
