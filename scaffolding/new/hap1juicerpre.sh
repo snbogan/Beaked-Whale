@@ -19,7 +19,7 @@ mkdir -p /hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicer
 # Define input and output files
 hic_file=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/results/results.bin
 agp_file=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/results/results_scaffolds_final.agp
-fai_file=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/results/results_scaffolds_final.fa.fai
+fai_file=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/hap1/bw.asm.hic.hap1.p_ctg.fa.fai
 output_prefix=/hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicerpre/out/hap1out_JBAT
 
 # Run the Juicer pre command with logging
