@@ -15,6 +15,8 @@ git clone https://github.com/ChenHuaLab/Beta-PSMC
 cd Beta-PSMC
 make
 
+module load psmc
+
 #Convert fastq to psmcfa
 fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/appu.fq > appu.psmcfa
 
