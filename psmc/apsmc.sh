@@ -7,8 +7,8 @@
 #SBATCH --output=apsmc.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
-#SBATCH --cpus-per-task=2 # 2 CPUS per job
-#SBATCH --mem=5GB # memory limit of 5 GB
+#SBATCH --cpus-per-task=1 # 1 CPUS per job
+#SBATCH --mem=50GB # memory limit of 50 GB
 
 
 #Clone and build Beta-PSMC
