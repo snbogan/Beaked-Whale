@@ -10,15 +10,16 @@
 #SBATCH --cpus-per-task=1 # 1 CPUS per job
 #SBATCH --mem=50GB # memory limit of 50 GB
 
-#set path to betapsmc
-
-psmc_dir=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newpsmc/Beta-PSMC/utils
+#Clone and build Beta-PSMC 
+git clone https://github.com/ChenHuaLab/Beta-PSMC
+cd Beta-PSMC
+make
 
 #Convert fastq to psmcfa
-$$psmc_dir/fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/appu.fq > appu.psmcfa
+fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/appu.fq > appu.psmcfa
 
 # 4. Split the psmcfa for bootstrapping
-$psmc_dir/splitfa appu.psmcfa > appu_split.psmcfa
+splitfa appu.psmcfa > appu_split.psmcfa
 
 # 6. Run 25 bootstrap replicates using Beta-PSMC
 for i in {1..25}; do
