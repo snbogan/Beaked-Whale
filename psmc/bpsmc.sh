@@ -7,14 +7,17 @@
 #SBATCH --output=bpsmc.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
-#SBATCH --cpus-per-task=2 # 2 CPUS per job
-#SBATCH --mem=5GB # memory limit of 5 GB
+#SBATCH --cpus-per-task=1 # 1 CPUS per job
+#SBATCH --mem=50GB # memory limit of 50 GB
 
 
-#Clone and build Beta-PSMC
-git clone https://github.com/ChenHuaLab/Beta-PSMC
-cd Beta-PSMC
-make
+#Clone and build Beta-PSMC 
+#git clone https://github.com/ChenHuaLab/Beta-PSMC
+#cd Beta-PSMC
+#make
+
+
+#create a speciecs specific directory species split 
 
 #Load psmc module (if your cluster uses modules)
 module load psmc
@@ -26,7 +29,7 @@ fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/b
 splitfa bidens.psmcfa > bidens_split.psmcfa
 
 # 5. Run the main PSMC on the original file
-psmc -N25 -t15 -r5 -p "1+1+1+1+25*2+4+6" -o bidens.psmc bidens.psmcfa
+#psmc -N25 -t15 -r5 -p "1+1+1+1+25*2+4+6" -o bidens.psmc bidens.psmcfa
 
 # 6. Run 25 bootstrap replicates using Beta-PSMC
 for i in {1..25}; do
