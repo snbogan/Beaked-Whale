@@ -12,7 +12,7 @@
 
 #set path to betapsmc
 
-psmc_dir=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newpsmc/Beta-PSMC
+psmc_dir=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newpsmc/Beta-PSMC/utils
 
 #Convert fastq to psmcfa
 $$psmc_dir/fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/appu.fq > appu.psmcfa
