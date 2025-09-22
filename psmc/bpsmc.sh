@@ -12,10 +12,9 @@
 
 
 #Clone and build Beta-PSMC 
-#git clone https://github.com/ChenHuaLab/Beta-PSMC
-#cd Beta-PSMC
-#make
-
+git clone https://github.com/ChenHuaLab/Beta-PSMC
+cd Beta-PSMC
+make
 
 #create a speciecs specific directory species split and regular psmc file as a well together
 
@@ -35,5 +34,5 @@ splitfa bidens.psmcfa > bidens_split.psmcfa
 for i in {1..25}; do
   echo "Running bootstrap $i"
   ./beta-psmc -N25 -t15 -r5 -b -p "1+1+1+1+25*2+4+6" \
-    -o round-$i.psmc bidens_split.psmcfa
+    -o bidens.round-$i.psmc bidens_split.psmcfa
 done
