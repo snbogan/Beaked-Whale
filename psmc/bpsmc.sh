@@ -17,7 +17,7 @@
 #make
 
 
-#create a speciecs specific directory species split 
+#create a speciecs specific directory species split and regular psmc file as a well together
 
 #Load psmc module (if your cluster uses modules)
 module load psmc
