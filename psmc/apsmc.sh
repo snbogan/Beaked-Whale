@@ -11,11 +11,6 @@
 #SBATCH --mem=50GB # memory limit of 50 GB
 
 
-#Clone and build Beta-PSMC
-git clone https://github.com/ChenHuaLab/Beta-PSMC
-cd Beta-PSMC
-make
-
 #Load psmc module (if your cluster uses modules)
 module load psmc
 
@@ -24,9 +19,6 @@ fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/a
 
 # 4. Split the psmcfa for bootstrapping
 splitfa appu.psmcfa > appu_split.psmcfa
-
-# 5. Run the main PSMC on the original file
-psmc -N25 -t15 -r5 -p "1+1+1+1+25*2+4+6" -o appu.psmc appu.psmcfa
 
 # 6. Run 25 bootstrap replicates using Beta-PSMC
 for i in {1..25}; do
