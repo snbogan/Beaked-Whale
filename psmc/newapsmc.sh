@@ -12,7 +12,7 @@
 
 
 #Run 25 bootstrap replicates using Beta-PSMC
-for i in {1..25}; do
+for i in $(seq 1 25); do
   echo "Running bootstrap $i"
   /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newpsmc/Beta-PSMC/beta-psmc -N25 -t15 -r5 -b -p "1+1+1+1+25*2+4+6" \
     -o appu.round-$i.psmc appu_split.psmcfa
