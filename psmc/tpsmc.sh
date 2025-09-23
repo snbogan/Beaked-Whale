@@ -22,6 +22,6 @@ splitfa trunc.psmcfa > trunc_split.psmcfa
 # 6. Run 25 bootstrap replicates using Beta-PSMC
 for i in {1..25}; do
   echo "Running bootstrap $i"
-  /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newpsmc/Beta-PSMC/beta-psmc -N25 -t15 -r5 -b -p "1+1+1+1+25*2+4+6" \
+  /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newpsmc/Beta-PSMC/beta-psmc -N25 -t15 -r5 -p "1+1+1+1+25*2+4+6" \
     -o trunc.round-$i.psmc trunc_split.psmcfa
 done
