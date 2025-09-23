@@ -16,8 +16,8 @@ mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/hubbs/consensusfq/
 
 #define paths 
 hubbsfna=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa
-hubbssbam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/hubbs/bamfiles/sorted/hubbs.sorted.bam
-hubbssfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/hubbs/consensusfq/hubbs.fq
+hubbsbam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/hubbs/bamfiles/sorted/hubbs.sorted.bam
+hubbsfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/hubbs/consensusfq/hubbs.fq
 
 #bidens 
 bcftools mpileup -Q 30 -q 30 -Ou -f $hubbsfna \
