@@ -12,7 +12,7 @@
 
 truncfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Tursiops_truncatus_genome_data/ncbi_dataset/data/GCA_011762595.2/GCA_011762595.2_mTurTru1.mat.Y_genomic.fna
 truncbam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/sorted/trunc.sorted.bam
-truncfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/trunc.fq
+truncfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/newtrunc.fq
 
 #truncatus
 bcftools mpileup -Q 30 -q 30 -Ou -f $truncfna \
