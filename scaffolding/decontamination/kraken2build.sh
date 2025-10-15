@@ -9,6 +9,7 @@
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=20 # 20 CPUS per job
 #SBATCH --mem=250GB # memory limit of 250 GB #get this from kara!!!
+#SBATCH --p 256x44 # requesting high partition node
 
 #download taxonomy
 kraken2-build --download-taxonomy --db contaminants
