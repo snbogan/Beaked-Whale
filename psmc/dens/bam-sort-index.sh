@@ -18,14 +18,8 @@ mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/1psmc/dens/bam/sort
 denssb=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/1psmc/dens/bam/dens.bam
 denssorted=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/1psmc/dens/bam/sorted/dens.sorted.bam
 
-#bidens
+#dens
 #sort 
 samtools sort $denssb -o $denssorted
 #index 
 samtools index $denssorted
-
-
-#sort 
-samtools sort $truncb -o $truncsorted
-#index 
-samtools index $truncsorted 
