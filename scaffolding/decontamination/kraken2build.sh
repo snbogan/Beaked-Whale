@@ -8,7 +8,7 @@
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=20 # 20 CPUS per job
-#SBATCH --mem=250GB # memory limit of 250 GB #get this from kara!!!
+#SBATCH --mem=240GB # memory limit of 240 GB #get this from kara!!!
 #SBATCH --partition=256x44 # requesting high partition node
 
 #download taxonomy
