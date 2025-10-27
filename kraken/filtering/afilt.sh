@@ -14,7 +14,6 @@
 # Load dependencies
 module load blast
 module load fastqc
-module load miniconda3.9
 
 # L dearborni conversion and adapter removal
 bash /hb/groups/kelley_training/emma/beaked_whale/bwgenomescope2.0/otherspecies/hifiadapterfilt.sh \
