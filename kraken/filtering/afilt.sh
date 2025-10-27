@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=hifiadapterfilt # Name the job to the queue 
+#SBATCH --job-name=afilt # Name the job to the queue 
 #SBATCH --time=10-00:00:00 # Wall clock time limit in Days-Hours:min:seconds
 #SBATCH --mail-user=etashi@ucsc.edu # send updates to my email
 #SBATCH --mail-type=ALL # send all types of updates
-#SBATCH --error=hifiadapterfilt.err # error file
-#SBATCH --output=hifiadapterfilt.out # out file
+#SBATCH --error=afilt.err # error file
+#SBATCH --output=afilt.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=8 # 8 CPUS per job
@@ -17,9 +17,9 @@ module load fastqc
 module load miniconda3.9
 
 # L dearborni conversion and adapter removal
-bash /hb/home/snbogan/HiFiAdapterFilt/hifiadapterfilt.sh \
--p m84066_240108_214757_s4.hifi_reads.bc2040 \ # Emma - delete -p and script will run on fastq
--l 44  -m 97 -t 8 Ldearborni_HiFi
+bash /hb/groups/kelley_training/emma/beaked_whale/bwgenomescope2.0/otherspecies/hifiadapterfilt.sh \
+ # Emma - delete -p and script will run on fastq
+-l 44  -m 97 -t 8 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/wget/minimap2/ERR10906110.fastq
 
 ## fastQC
-fastqc Ldearborni_HiFi/Ldearborni_HiFi.filt.fastq.gz -o fastqc_Ldearborni_trimmed
+fastqc ERR10906110.filtered.fastq -o afilt.fastqc_trimmed
