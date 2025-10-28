@@ -12,4 +12,4 @@
 
 module load busco/5.4.7
 
-busco -i /hb/groups/kelley_training/emma/beaked_whale/bwbusco/genomes/GCA_964148845.1_mMesBid2.hap2.1_genomic.fna -m genome -o bidens-busco -c 16
+busco -i /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/dens/dens.fasta/ -m genome -o dens-busco -c 16
