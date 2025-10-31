@@ -16,9 +16,9 @@ moudle load kraken/2.1.3
     --db contaminants \
     --threads 20 \
     --memory-mapping \
-    --output kraken2-hubbs_primiary.txt \
-    --report kraken2-hapA.report.txt \
-    --classified-out hubbsi_primary-contaminants-v1.0.a1.fa \
+    --output /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/kraken2-hubbs_primiary.txt \
+    --report /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/kraken2-hapA.report.txt \
+    --classified-out /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/hubbsi_primary-contaminants-v1.0.a1.fa \
     --use-names \
     /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa 
 
