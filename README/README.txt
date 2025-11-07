@@ -4,7 +4,7 @@ SEQUENCED AT: HudsonAlpha Institute for Biotechnology, Huntsville AL 35806
 SEQUENCING PLATFORM: PacBio Revio Sequencing System
 FILE TYPE: fastq.gz
 NUMBER OF FILES: 2
-DATA TYPE: PacBio HiFi long read WGS, 14271bp SE and 22865bp SE 
+DATA TYPE: PacBio HiFi long read WGS, 14271bp SE and 22865bp SE
 SPECIES: Mesoplodon Carlhubbsi
 TISSUE: Liver
 DESCRIPTION: PacBio HiFi long read whole genome sequencing data generated from m. carlhubbsi for use in a genome assembly.
