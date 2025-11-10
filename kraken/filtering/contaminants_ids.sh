@@ -16,5 +16,5 @@ out_ids=/hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/cont
 mkdir -p logs
 
 # Extract header IDs; keep only token before first whitespace
-grep '^>' "${CONTAM_FASTA}" | sed 's/^>//' | awk '{print $1}' | sort -u > "${OUT_IDS}"
+grep '^>' "${contaminant_fasta}" | sed 's/^>//' | awk '{print $1}' | sort -u > "${out_ids}"
 
