@@ -24,5 +24,5 @@ seqkit grep -n -v -f "$CONTAM_IDS" "$ASM_IN" \
   -o "$ASM_CLEAN"
 
 grep -c '^>' /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa
-grep -c '^>' results2_scaffolds_final.clean.fa
+grep -c '^>' hubbsi_primary-v1.0.a1.clean.fa
 
