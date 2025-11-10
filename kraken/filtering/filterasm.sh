@@ -20,5 +20,9 @@ CONTAM_IDS=/hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/c
 ASM_CLEAN=hubbsi_primary-v1.0.a1.clean.fa # output cleaned assembly
 
 # --- REMOVE CONTAMINANTS ---
-seqkit grep -v -f "$CONTAM_IDS" "$ASM_IN" > "$ASM_CLEAN"
+seqkit grep -n -v -f "$CONTAM_IDS" "$ASM_IN" \
+  -o "$ASM_CLEAN"
+
+grep -c '^>' /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa
+grep -c '^>' results2_scaffolds_final.clean.fa
 
