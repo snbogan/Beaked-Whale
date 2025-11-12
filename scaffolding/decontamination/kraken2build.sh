@@ -17,6 +17,7 @@ kraken2-build --download-taxonomy --db contaminants
 #download library of vertebrate_mammalian 
 kraken2-build --download-library viral --db contaminants 
 kraken2-build --download-library bacteria --db contaminants 
+kraken2-build --download-library nt --db contaminants 
 
 #build database
 kraken2-build --build --db contaminants 
