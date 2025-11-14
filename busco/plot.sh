@@ -10,6 +10,6 @@
 #SBATCH --cpus-per-task=2 # 2 CPUS per job
 #SBATCH --mem=10GB # memory limit of 60 GB
 
-module load busco
+module load busco #this is the old version of busco so i have to use the generate_plot.py 
 
-busco --plot /hb/groups/kelley_training/emma/beaked_whale/bwbusco/results
+generate_plot.py -wd /hb/groups/kelley_training/emma/beaked_whale/bwbusco/results
