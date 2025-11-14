@@ -15,8 +15,10 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/busco_phylogenetics/
 
+mkdir /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics
+
 # Go to working directory with busco outputs for each species (remove ziphius)
-cd /hb/groups/kelley_training/emma/beaked_whale/bwbusco
+cd /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/busco_results
 
 BUSCO_results=/hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/busco_results
 output_busco_phylogenomics=/hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics
