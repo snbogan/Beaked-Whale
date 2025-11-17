@@ -13,7 +13,7 @@
 moudle load kraken/2.1.3
 
   kraken2 \
-    --db /hb/groups/kelley_training/emma/beaked_whale/krakken2/contaminants/contaminants \
+    --db /hb/groups/kelley_training/emma/beaked_whale/krakken2/contaminants \
     --threads 20 \
     --memory-mapping \
     --output /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/newkraken2-hubbs_primiary.txt \
