@@ -16,9 +16,14 @@ moudle load kraken/2.1.3
     --db /hb/groups/kelley_training/emma/beaked_whale/krakken2/contaminants \
     --threads 20 \
     --memory-mapping \
-    --output /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/newkraken2-hubbs_primiary.txt \
-    --report /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/newkraken2-hubbs.report.txt \
-    --classified-out /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/newhubbsi_primary-contaminants-v1.0.a1.fa \
+    --output /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/1newkraken2-hubbs_primiary.txt \
+    --report /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/1newkraken2-hubbs.report.txt \
+    --classified-out /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/hubbs_classified_contaminants.fa \
+    --unclassified-out /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/hubbs_unclassified_clean.fa
     --use-names \
     /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa 
+
+module load kraken/2.1.3
+
+
 
