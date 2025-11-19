@@ -23,9 +23,9 @@ kraken2-build --download-taxonomy --db $DB --threads 20
 kraken2-build --download-library bacteria --db $DB --threads 20
 kraken2-build --download-library viral --db $DB --threads 20
 kraken2-build --download-library archaea --db $DB --threads 20
-kraken2-build --download-library fungi        --db $DB --threads 20
-kraken2-build --download-library plasmid      --db $DB --threads 20
-kraken2-build --download-library UniVec_Core  --db $DB --threads 20
+kraken2-build --download-library fungi --db $DB --threads 20
+kraken2-build --download-library plasmid --db $DB --threads 20
+kraken2-build --download-library UniVec_Core --db $DB --threads 20
 
 #build database
 kraken2-build --build --db contaminants --threads 20
