@@ -27,6 +27,6 @@ grep -c '^>' /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yah
 grep -c '^>' /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/filtasm/newhubbsi_primary-v1.0.a1.clean.fa
 
 module load seqkit
-seqkit grep -n -v -f /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/newcontam_ids.txt /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa \
+seqkit grep -n -v -f /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/newcontam.txt /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa \
   -o /hb/groups/kelley_training/emma/beaked_whale/krakken2/hcontaminants/filtasm/newhubbsi_primary-v1.0.a1.clean.fa
 
