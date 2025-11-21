@@ -14,7 +14,8 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/newkraken2
 
-DB=whale_contaminants
+mkdir -p /hb/home/etashi/lab/beaked_whale/kraken2/cont
+DB=/hb/home/etashi/lab/beaked_whale/kraken2/cont/whale_contaminants
 
 #download taxonomy
 kraken2-build --download-taxonomy --db $DB --threads 20
@@ -28,4 +29,4 @@ kraken2-build --download-library plasmid --db $DB --threads 20
 kraken2-build --download-library UniVec_Core --db $DB --threads 20
 
 #build database
-kraken2-build --build --db whale_contaminants --threads 20
+kraken2-build --build --db $DB --threads 20
