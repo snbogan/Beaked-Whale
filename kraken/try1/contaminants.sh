@@ -1,0 +1,25 @@
+#!/bin/bash
+#SBATCH --job-name=kraken2contaminants # Name the job to the queue 
+#SBATCH --time=10-00:00:00 # Wall clock time limit in Days-Hours:min:seconds
+#SBATCH --mail-user=etashi@ucsc.edu # send updates to my email
+#SBATCH --mail-type=ALL # send all types of updates
+#SBATCH --error=kraken2c.err # error file
+#SBATCH --output=kraken2c.out # out file
+#SBATCH --ntasks=1 # Run 1 job
+#SBATCH --ntasks-per-node=1 # one task per computer
+#SBATCH --cpus-per-task=20 # 20 CPUS per job
+#SBATCH --mem=30GB # memory limit of 30 GB
+
+moudle load kraken/2.1.3
+
+  kraken2 \
+    --db /hb/groups/kelley_training/emma/beaked_whale/kraken2/cont/whale_contaminants \
+    --threads 20 \
+    --memory-mapping \
+    --output /hb/groups/kelley_training/emma/beaked_whale/kraken2/cont/output/hubbs_contam.kraken \
+    --report /hb/groups/kelley_training/emma/beaked_whale/kraken2/cont/output/hubbs_contam.kraken \  
+    /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa 
+
+
+
+
