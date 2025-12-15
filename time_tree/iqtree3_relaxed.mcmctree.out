@@ -1,0 +1,85 @@
+MCMCTREE (paml version 4.10.7, June 2023) iqtree3_relaxed.dummy.phy
+
+
+*** Locus 1 ***
+      7      1
+
+bw_scaffold2-busco              A
+mirus-busco                     A
+spermwhale-busco                A
+bidens-busco                    A
+ampu-busco                      A
+dens-busco                      A
+bottledolph-busco               A
+
+
+
+Printing out site pattern counts
+
+
+         7          1  P
+
+bw_scaffold2-busco              A
+mirus-busco                     A
+spermwhale-busco                A
+bidens-busco                    A
+ampu-busco                      A
+dens-busco                      A
+bottledolph-busco               A
+
+
+
+Frequencies..
+                                    T      C      A      G
+bw_scaffold2-busco             0.00000 0.00000 1.00000 0.00000 GC = 0.000
+mirus-busco                    0.00000 0.00000 1.00000 0.00000 GC = 0.000
+spermwhale-busco               0.00000 0.00000 1.00000 0.00000 GC = 0.000
+bidens-busco                   0.00000 0.00000 1.00000 0.00000 GC = 0.000
+ampu-busco                     0.00000 0.00000 1.00000 0.00000 GC = 0.000
+dens-busco                     0.00000 0.00000 1.00000 0.00000 GC = 0.000
+bottledolph-busco              0.00000 0.00000 1.00000 0.00000 GC = 0.000
+
+Homogeneity statistic: X2 = 0.00000 G = 0.00000 
+
+Average                        0.00000 0.00000 1.00000 0.00000
+
+# constant sites:      1 (100.00%)
+Time used:  0:53
+
+mean of parameters using all iterations
+  24.40182   9.73330   8.23404   7.04431   5.62824   4.81682   1.28107   8.99588 208.84385   0.00000   0.00000   0.00000   0.01294   0.00000   0.00000 71500604.95915   0.22792   0.00002  12.98132  41.04089
+
+Species tree for FigTree.  Branch lengths = posterior mean times; 95% CIs = labels
+((((((1_bw_scaffold2-busco, 2_dens-busco) 13 , 3_mirus-busco) 12 , 4_bidens-busco) 11 , 5_ampu-busco) 10 , 6_bottledolph-busco) 9 , 7_spermwhale-busco) 8 ;
+
+((((((bw_scaffold2-busco: 4.816816, dens-busco: 4.816816): 0.811428, mirus-busco: 5.628244): 1.416063, bidens-busco: 7.044307): 1.189730, ampu-busco: 8.234037): 1.499265, bottledolph-busco: 9.733302): 14.668515, spermwhale-busco: 24.401818);
+
+((((((bw_scaffold2-busco: 4.816816, dens-busco: 4.816816) [&95%HPD={3.48684, 6.17159}]: 0.811428, mirus-busco: 5.628244) [&95%HPD={4.39252, 6.93368}]: 1.416063, bidens-busco: 7.044307) [&95%HPD={5.58362, 8.46641}]: 1.189730, ampu-busco: 8.234037) [&95%HPD={7.15748, 9.32608}]: 1.499265, bottledolph-busco: 9.733302) [&95%HPD={8.52722, 10.9291}]: 14.668515, spermwhale-busco: 24.401818) [&95%HPD={23.0759, 26.4451}];
+
+rategram locus 1:
+((((((bw_scaffold2-busco: 116.744354, dens-busco: 0.000000): 41.192149, mirus-busco: 0.000000): 12.685239, bidens-busco: 0.000000): 0.000024, ampu-busco: 0.012943): 0.228146, bottledolph-busco: 0.000000): 24296490.239011, spermwhale-busco: 0.000000);
+
+
+Posterior mean (95% Equal-tail CI) (95% HPD CI) HPD-CI-width
+
+t_n8          24.4023 (23.2969, 26.9319) (23.0759, 26.4451)  3.3693 (Jnode 12)
+t_n9           9.7291 ( 8.4298, 10.8651) ( 8.5272, 10.9291)  2.4019 (Jnode 11)
+t_n10          8.2301 ( 7.1795,  9.3536) ( 7.1575,  9.3261)  2.1686 (Jnode 10)
+t_n11          7.0417 ( 5.5212,  8.4138) ( 5.5836,  8.4664)  2.8828 (Jnode  9)
+t_n12          5.6248 ( 4.3607,  6.9068) ( 4.3925,  6.9337)  2.5412 (Jnode  8)
+t_n13          4.8155 ( 3.5040,  6.1960) ( 3.4868,  6.1716)  2.6848 (Jnode  7)
+mu             1.2757 ( 0.2165,  3.2699) ( 0.0879,  2.8488)  2.7609
+sigma2         8.9993 ( 6.8789, 11.4109) ( 6.7690, 11.2704)  4.5015
+r_n1         116.7444 ( 2.1384, 372.9980) ( 1.5531, 149.1853) 147.6322
+r_n2           0.0000 ( 0.0000,  0.0000) ( 0.0000,  0.0000)  0.0000
+r_n3           0.0000 ( 0.0000,  0.0000) ( 0.0000,  0.0000)  0.0000
+r_n4           0.0000 ( 0.0000,  0.0000) ( 0.0000,  0.0000)  0.0000
+r_n5           0.0129 ( 0.0113,  0.0148) ( 0.0113,  0.0147)  0.0034
+r_n6           0.0000 ( 0.0000,  0.0000) ( 0.0000,  0.0000)  0.0000
+r_n7           0.0000 ( 0.0000,  0.0000) ( 0.0000,  0.0000)  0.0000
+r_n9       24296490.2390 ( 1.0899, 196398.2279) ( 0.7180, 32249.3277) 32248.6098
+r_n10          0.2281 ( 0.0503,  1.5501) ( 0.0474,  1.0155)  0.9681
+r_n11          0.0000 ( 0.0000,  0.0001) ( 0.0000,  0.0001)  0.0001
+r_n12         12.6852 ( 5.6505, 33.4795) ( 4.4283, 26.7316) 22.3032
+r_n13         41.1921 (11.1511, 138.7601) ( 7.2363, 102.1774) 94.9411
+lnL        199499329.3201 (199499321.9360, 199499334.7410) (199499322.6830, 199499335.1030) 12.4200

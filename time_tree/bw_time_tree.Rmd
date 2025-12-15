@@ -1,0 +1,241 @@
+---
+title: "bw_time_tree"
+author: "Sam Bogan"
+date: "2025-12-13"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Create supermatrix alignment from toothed whale universal sc orthologs
+
+```{bash}
+
+#!/bin/bash
+#SBATCH --job-name=bw_busco_phy
+#SBATCH --account=pi-jkoc
+#SBATCH --partition=lab-colibri
+#SBATCH --qos=pi-jkoc
+#SBATCH --time=3-00:00:00
+#SBATCH --mail-user=snbogan@ucsc.edu
+#SBATCH --mail-type=ALL
+#SBATCH --output=bw_busco_phy.out
+#SBATCH --error=bw_busco_phy.err
+#SBATCH --ntasks=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=20G
+
+# Activate BUSCO_phylogenomics conda env
+module load miniconda3
+conda activate /hb/home/snbogan/BUSCO_phylogenomics_supp
+
+# Go to working directory with busco outputs for each species (remove ziphius)
+cd /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/
+
+# Run pipeline command
+python /hb/home/snbogan/BUSCO_phylogenomics/BUSCO_phylogenomics.py \
+ -i busco_results -o /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics \
+ -t 8
+
+```
+
+IQTree tree
+
+```{bash}
+
+#!/bin/bash
+#SBATCH --account=pi-jkoc
+#SBATCH --partition=lab-colibri
+#SBATCH --qos=pi-jkoc
+#SBATCH --job-name=bw_iqtree_supermatrix
+#SBATCH --time=3-00:00:00
+#SBATCH --mail-user=snbogan@ucsc.edu
+#SBATCH --mail-type=ALL
+#SBATCH --output=bw_iqtree_supermatrix.out
+#SBATCH --error=bw_iqtree_supermatrix.err
+#SBATCH --ntasks=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48GB
+
+# Activate BUSCO_phylogenomics conda env
+module load miniconda3
+conda activate /hb/home/snbogan/BUSCO_phylogenomics_supp
+
+# Go to BUSCO_phylogenomics directory w/ supermatrix alignment
+cd /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/supermatrix/
+
+# Run phyml on supermatrix alignment
+iqtree -s SUPERMATRIX.phylip \
+ -o spermwhale-busco -m TEST -bb 1000 -alrt 1000 -nt 8 --prefix bw_iqtree_supermatrix
+
+```
+
+Add fossil calibrations to beaked whale species tree
+
+```{r}
+
+# Load required libraries
+library(ape)
+library(phytools)
+
+# ------------------------------
+# 1. Read your Newick tree
+# ------------------------------
+tree_file <- "bw_tree.nwk"
+tree <- read.tree(text = "((((((bw_scaffold2-busco:0.006725743400000001,dens-busco:0.0077740568999999995):0.0012046630999999995,mirus-busco:0.0081409257):7.569306000000005E-4,bidens-busco:0.0079794795):0.0031286265000000004,ampu-busco:0.009132392499999998):0.01555406,bottledolph-busco:0.0281790847):0.0155710148,spermwhale-busco:0.0155710148);")
+
+# Root the tree (if necessary)
+tree <- root(tree, outgroup="spermwhale-busco", resolve.root=TRUE)
+
+# ------------------------------
+# 2. Identify nodes for calibration
+# ------------------------------
+# Use MRCA function to get node numbers for the clades
+mesoplodon_taxa <- c("bw_scaffold2-busco","dens-busco","mirus-busco","bidens-busco")
+mesoplodon_node <- getMRCA(tree, mesoplodon_taxa)
+
+delphinidae_taxa <- c("bottledolph-busco", mesoplodon_taxa)
+delphinidae_node <- getMRCA(tree, delphinidae_taxa)
+
+odontoceti_taxa <- tree$tip.label
+odontoceti_node <- getMRCA(tree, odontoceti_taxa)
+
+# ------------------------------
+# 3. Create a named vector with calibration annotations
+# ------------------------------
+# Using MCMCtree comment syntax [&calibration=uniform(min,max)]
+calibrations <- c(
+  paste0("[&calibration=uniform(3.9,4.86)]"),  
+# Mesoplodon https://www.tandfonline.com/doi/abs/10.1080/02724634.2015.1055754
+
+  paste0("[&calibration=uniform(11,13)]"),     
+# Delphinidae https://academic.oup.com/sysbio/article/57/6/857/1733993
+
+  paste0("[&calibration=uniform(23.7,30)]")    
+# Odontoceti (root) https://link.springer.com/article/10.1186/1471-2148-9-20?utm_source=chatgpt.com
+)
+
+names(calibrations) <- c(mesoplodon_node, delphinidae_node, odontoceti_node)
+
+# ------------------------------
+# 4. Add calibration comments to tree
+# ------------------------------
+# We’ll use phytools::add.node.label to insert MCMCtree-style annotations
+tree$node.label <- rep("", tree$Nnode)  # initialize empty labels
+tree$node.label[as.numeric(names(calibrations)) - Ntip(tree)] <- calibrations  # adjust for node numbering in ape
+
+# ------------------------------
+# 5. Write calibrated tree to file
+# ------------------------------
+write.tree(tree, file="bw_calibrated_tree.nwk")
+
+```
+
+Run IQTree3 with relaxed clock model to output mcmctree.ctl file
+
+Workflow drawn from IQ2MC: https://iqtree.github.io/doc/Dating
+
+```{bash}
+
+#!/bin/bash
+#SBATCH --account=pi-jkoc
+#SBATCH --partition=lab-colibri
+#SBATCH --qos=pi-jkoc
+#SBATCH --job-name=bw_iqtree3_relaxed
+#SBATCH --time=3-00:00:00
+#SBATCH --mail-user=snbogan@ucsc.edu
+#SBATCH --mail-type=ALL
+#SBATCH --output=bw_iqtree3_relaxed.out
+#SBATCH --error=bw_iqtree3_relaxed.err
+#SBATCH --ntasks=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48GB
+
+# Activate BUSCO_phylogenomics conda env
+module load miniconda3
+conda activate iqtree3
+
+# Go to BUSCO_phylogenomics directory w/ supermatrix alignment
+cd /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/supermatrix/
+
+# Run phyml on supermatrix alignment
+iqtree3 -s SUPERMATRIX.phylip -m LG+G4+C60 -te bw_calibrated_tree.nwk \
+-nt 8 --dating mcmctree --prefix iqtree3_relaxed
+
+# Manually edit .ctl file to remove hessian and check mark parameters
+# Manually change iqtree3_relaxed.mcmctree.hessian name to in.BV
+# Manually append 'print = 2    * 1: normal output; 2: print 95% HPD intervals' to end
+mcmctree iqtree3_relaxed.mcmctree.ctl
+
+```
+
+Plot time tree
+
+```{r}
+
+library(treeio)
+library(ggtree)
+library(tidyverse)
+
+# Newick of time tree with HPD intervals
+newick <- "((((((Mesoplodon_carlhubbsi: 4.816816, Mesoplodon_densirostris: 4.816816) [&95%HPD={3.48684, 6.17159}]: 0.811428, Mesoplodon_mirus: 5.628244) [&95%HPD={4.39252, 6.93368}]: 1.416063, Mesoplodon_bidens: 7.044307) [&95%HPD={5.58362, 8.46641}]: 1.189730, Hyperoodon_ampullatus: 8.234037) [&95%HPD={7.15748, 9.32608}]: 1.499265, Tursiops_truncatus: 9.733302) [&95%HPD={8.52722, 10.9291}]: 14.668515, Physeter_macrocephalus: 24.401818) [&95%HPD={23.0759, 26.4451}];"
+
+# Create tree object
+tree <- read.beast.newick(textConnection(newick))
+
+# Add bootsrap support
+tree@data$bootstrap <- c(100, 87, 100, 100, 100, NA)
+
+# Create tree
+p <- ggtree(tree, color = "white")
+
+# Define tree height for years since present scaling
+tree_height <- max(p$data$x)
+
+# Scale the branches
+p$data$time_bp <- tree_height - p$data$x
+
+# Plot time tree
+time_tree_plot <- p + 
+  geom_tree(aes(x = time_bp)) +
+  scale_x_reverse(
+    limits = c(28, -8.5),
+    breaks = seq(0, 28, by = 4),
+    labels = abs
+  ) +
+  theme_tree2() +
+  labs(x = "Years before present (mya)")
+
+time_tree_plot <- time_tree_plot + geom_segment(
+    aes(
+      x = as.numeric(sapply(`0.95HPD`, `[`, 1)),
+      xend = as.numeric(sapply(`0.95HPD`, `[`, 2)),
+      y = y,
+      yend = y
+    ),
+    data = function(x) subset(x, !isTip & !is.null(`0.95HPD`)),
+    linewidth = 2.5,
+    color = "gray",
+    alpha = 0.75
+  ) +
+  geom_tiplab(
+    offset = 25,
+    aes(label = gsub("_", " ", label)),
+    fontface = "italic"
+  ) +
+  geom_nodelab(
+    aes(label = bootstrap, x = time_bp),
+    hjust = 1.25,
+    nudge_y = .25,
+    size = 3
+  )
+
+time_tree_plot
+
+```
+
