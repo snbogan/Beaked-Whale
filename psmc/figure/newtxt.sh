@@ -18,8 +18,8 @@ hubbs=/hb/home/etashi/lab/beaked_whale/bwpsmc/1psmc/hubbs/hubbs_allrounds.psmc
 bidens=/hb/home/etashi/lab/beaked_whale/bwpsmc/1psmc/bidens/bidens_allrounds.psmc
 mirus=/hb/home/etashi/lab/beaked_whale/bwpsmc/1psmc/mirus/mirus_allrounds.psmc
 
-psmc_plot.pl -u 1.12e-8 -g 22.5 $GT -R -p $hubbs hubbs.combined.psmc
-psmc_plot.pl -u 1.12e-8 -g 22.5 $GT -R -p $bidens bidens.combined.psmc
-psmc_plot.pl -u 1.12e-8 -g 22.5 $GT -R -p $mirus mirus.combined.psmc
+psmc_plot.pl -u 1.12e-8 -g 22.5 $GT -R -p hubbs.plot.psmc $hubbs 
+psmc_plot.pl -u 1.12e-8 -g 22.5 $GT -R -p bidens.plot.psmc $bidens 
+psmc_plot.pl -u 1.12e-8 -g 22.5 $GT -R -p mirus.plot.psmc $mirus 
 
 
