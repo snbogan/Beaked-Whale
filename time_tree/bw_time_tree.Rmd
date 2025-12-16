@@ -204,11 +204,17 @@ p$data$time_bp <- tree_height - p$data$x
 time_tree_plot <- p + 
   geom_tree(aes(x = time_bp)) +
   scale_x_reverse(
-    limits = c(28, -8.5),
+    limits = c(28, -7),
     breaks = seq(0, 28, by = 4),
     labels = abs
   ) +
   theme_tree2() +
+  theme(
+    axis.title.x = element_text(size = 20),   # x-axis title size
+    axis.text.x = element_text(size = 16),                  # x-axis tick labels
+    axis.line.x = element_line(size = 1),
+    axis.ticks.length = unit(0.2, "cm"),
+    axis.ticks = element_line(size = 1)) +
   labs(x = "Years before present (mya)")
 
 time_tree_plot <- time_tree_plot + geom_segment(
@@ -219,7 +225,7 @@ time_tree_plot <- time_tree_plot + geom_segment(
       yend = y
     ),
     data = function(x) subset(x, !isTip & !is.null(`0.95HPD`)),
-    linewidth = 2.5,
+    linewidth = 3,
     color = "gray",
     alpha = 0.75
   ) +
@@ -236,6 +242,97 @@ time_tree_plot <- time_tree_plot + geom_segment(
   )
 
 time_tree_plot
+
+```
+
+Add occurrence and He data to tree
+
+```{r}
+
+# Emma's genomescope He estimates w upper/lower bounds
+he_df <- data.frame(
+  label = c("Mesoplodon_bidens", "Mesoplodon_densirostris", "Mesoplodon_carlhubbsi", 
+            "Mesoplodon_mirus", "Hyperoodon_ampullatus"),
+  estimate = c(0.139, 0.00294, 0.0051, 0.139, 0.0811),
+  lower = c(0, 0.0028, 0.0049, 0, 0.0451),
+  upper = c(0.3336, 0.0031, 0.0052, 0.3117, 0.1171)
+)
+
+# Create occurence df
+csv_files <- list.files("gbif_data", pattern = "\\.csv$", full.names = TRUE)
+
+gbif_df <- do.call(
+  rbind,
+  lapply(csv_files, function(f) {
+    x <- read.csv(f, stringsAsFactors = FALSE)
+    x$taxon_id <- sub("\\.csv$", "", basename(f))
+    x
+  })
+)
+
+# count occurrences (rate) per species per dataset
+gbif_counts <- gbif_df %>%
+  count(taxon_id, name = "n_occ") %>%
+  rename(label = taxon_id)
+
+tip_order <- rev(time_tree_plot$data %>%
+  filter(isTip) %>%
+  arrange(y) %>%
+  pull(label))
+
+# Occurrence plot
+gbif_plot <- gbif_counts %>%
+  mutate(label = factor(label, levels = tip_order)) %>%
+  ggplot(aes(x = n_occ, y = label)) +
+  geom_col(fill = "black", width = 0.5) +
+  scale_y_discrete(limits = rev(tip_order)) +
+  scale_x_continuous(breaks = c(0, 25000, 50000)) +
+  labs(x = "Occurrences", y = NULL) +
+  theme_classic(base_size = 20) +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.line.y = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+
+gbif_plot
+
+# He plot
+he_plot <- he_df %>%
+  mutate(label = factor(label, levels = tip_order)) %>%
+  ggplot(aes(x = estimate, y = label)) +
+  geom_errorbar(aes(xmin = lower, xmax = upper), 
+                color = "black", width = .25) +
+  geom_point(color = "black", size = 2) +
+  scale_y_discrete(limits = rev(tip_order)) +
+  labs(x = "Heterozygosity", y = NULL) +
+  theme_classic(base_size = 20) +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.line.y = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+
+he_plot
+
+# Combine plots with patchwork
+library(patchwork)
+
+comb_tree <-
+  time_tree_plot +
+  gbif_plot +
+  he_plot +
+  plot_layout(
+    widths = c(4, 1, 1)
+  )
+
+comb_tree
+
+# Export final plot as png
+ggsave("comb_tree.png", plot = comb_tree, width = 14, height = 8, dpi = 600)
+
 
 ```
 
