@@ -161,5 +161,5 @@ for(i in rev(seq_along(levels(my_species)))) {
              colour = "black", hjust = 0, family = my_family)
 }
 
-ggsave(figure, file = my_output, width = my_width, height = my_height, unit = my_unit)
+ggsave("busco.png", plot = fig, width = 7, height = 6, dpi = 600)
 print("Done")
