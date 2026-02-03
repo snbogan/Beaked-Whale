@@ -1,0 +1,11 @@
+genome: /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa
+taxid: 9758
+reads:
+   bidens: 
+     /home/etashi/lab/beaked_whale/egapx/sra_download/fasta/ERR12737296.fasta
+     /home/etashi/lab/beaked_whale/egapx/sra_download/fasta/ERR1331695.fasta
+     /home/etashi/lab/beaked_whale/egapx/sra_download/fasta/ERR1331698.fasta
+   mirus: 
+     /home/etashi/lab/beaked_whale/egapx/sra_download/fasta/ERR14379134.fasta
+   densirostris:
+     /home/etashi/lab/beaked_whale/egapx/sra_download/fasta/SRR25888830.fasta

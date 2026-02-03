@@ -1,9 +1,0 @@
-genome: 
-  fasta: /home/etashi/lab/beaked_whale/egapx/sra_download/fasta/ERR12737296.fasta
-         /home/etashi/lab/beaked_whale/egapx/sra_download/fasta/ERR1331695.fasta
-         /home/etashi/lab/beaked_whale/egapx/sra_download/fasta/ERR1331698.fasta
-taxid: 48745
-reads:
-  - ERR12737296
-  - ERR1331698
-  - ERR1331695
