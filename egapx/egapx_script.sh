@@ -15,6 +15,8 @@ module load miniconda3
 conda activate /hb/home/etashi/envs/egapx
 module load singularity-ce/singularity-ce.4.1.4 nextflow 
 
+HOME=/hb/home/etashi
+
 mkdir -p $HOME/.singularity/cache $HOME/.singularity/tmp
 
 NXF_SINGULARITY_CACHEDIR=$HOME/.singularity/cache \
