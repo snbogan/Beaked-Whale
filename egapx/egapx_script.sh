@@ -10,7 +10,8 @@
 #SBATCH --cpus-per-task=2 # 2 CPUS per job
 #SBATCH --mem=5GB # memory limit of 5 GB
 
-
+module load miniconda3
+conda activate /hb/home/etashi/envs/egapx
 module load singularity-ce/singularity-ce.4.1.4
 module load nextflow
 
