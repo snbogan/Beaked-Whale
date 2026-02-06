@@ -16,4 +16,6 @@ conda activate /hb/home/etashi/envs/egapx
 module load singularity-ce/singularity-ce.4.1.4 
 module load nextflow
 
+export SINGULARITY_CACHEDIR=/hb/home/etashi/singularity_cache
+
 python3  /hb/home/etashi/envs/egapx/egapx/ui/egapx.py /hb/groups/kelley_training/emma/beaked_whale/egapx/egapx_script/cat.yaml -e slurm -o hubbs.out
