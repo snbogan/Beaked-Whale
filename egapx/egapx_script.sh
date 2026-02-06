@@ -11,6 +11,7 @@
 #SBATCH --mem=5GB # memory limit of 5 GB
 
 
-module load singularity-ce/singularity-ce.4.1.4 nextflow
+module load singularity-ce/singularity-ce.4.1.4
+module load nextflow
 
 python3  /hb/home/etashi/envs/egapx/egapx/ui/egapx.py /hb/groups/kelley_training/emma/beaked_whale/egapx/egapx_script/cat.yaml -e slurm -o hubbs.out
