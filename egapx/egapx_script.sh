@@ -15,4 +15,9 @@ module load miniconda3
 conda activate /hb/home/etashi/envs/egapx
 module load singularity-ce/singularity-ce.4.1.4 nextflow 
 
+mkdir -p $HOME/.singularity/cache $HOME/.singularity/tmp
+
+NXF_SINGULARITY_CACHEDIR=$HOME/.singularity/cache \
+NXF_SINGULARITY_TMPDIR=$HOME/.singularity/tmp \
+
 python3  /hb/home/etashi/envs/egapx/egapx/ui/egapx.py /hb/groups/kelley_training/emma/beaked_whale/egapx/egapx_script/cat.yaml -e slurm -o hubbs.out
