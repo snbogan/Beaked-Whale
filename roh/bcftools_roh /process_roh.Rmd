@@ -1,0 +1,748 @@
+---
+title: "roh_processing"
+author: "Sam Bogan"
+date: "2026-02-07"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+knitr::opts_knit$set(root.dir = '~/Documents/GitHub/Beaked-Whale/roh_c/')
+
+library(tidyverse)
+library(scales)
+
+
+```
+
+```{r}
+
+# Set default minimum site quality for FROH estimation
+minq=20
+
+# Set minimum length threshold 
+threshold <- 1e5
+
+# Output and input filenames are the first two arguments
+infile <- "~/Documents/GitHub/Beaked-Whale/roh_c/bidens/bidens_roh_c_af00.txt"
+outfile <- "~/Documents/GitHub/Beaked-Whale/roh_c/bidens/bidens_file_af00.regions"
+
+# Read input file, or die if fails
+lines <- readLines(infile)
+lines <- lines[grepl("^ROH", lines)]
+
+if (length(lines) == 0) stop("No ROH lines found in input file.")
+
+#Length = 3443020 ROHs
+length(lines)
+
+# convert to dataframe
+df <- do.call(rbind, lapply(X = lines, FUN = function(z){unlist(strsplit(x = z, split = "\t"))}))
+df <- data.frame(scaff <- df[,3], 
+                 position <- as.integer(df[,4]), 
+                 is_autozygous <- as.integer(df[,5]),
+                 quality <- as.numeric(df[,6]), 
+                 stringsAsFactors = FALSE)
+
+colnames(df) <- c("scaff", "position", "is_autozygous", "quality")
+
+
+# Initialize counters and state-tracking variables
+nsites <- 0
+nsites_hiq <- 0
+nauto <- 0
+nauto_hiq <- 0
+prevstate <- 0
+rohlen <- 0
+avgq <- 0
+prevscaff <- ""
+
+# ROH region list: scaffold, start, end, quality, number of SNPs in ROH region
+reg <- list(scaffold="", start=0, end=0, qual=0, sites=0, hq_sites=0)
+
+# ROH output
+roh_list <- list()
+
+# Process input line by line
+for(i in 1:nrow(df)){
+  row <- df[i,]
+  # new scaffold
+  if(row$scaff != prevscaff){ # new scaffold! 
+    # If we ended the last scaffold within a ROH region, finalize and write it
+    if(prevstate == 1){
+      rohlen = reg$end - reg$start + 1
+      avgq <- reg$qual / reg$sites
+      # save ROH region
+      roh_list[[length(roh_list)+1]] <- c(reg$scaffold, reg$start, reg$end, rohlen, avgq, reg$sites, reg$hq_sites)
+      # reset region list
+      reg <- list(scaffold="", start=0, end=0, qual=0, sites=0, hq_sites=0)
+      # clear previous state
+      prevstate = 0
+    }
+  }
+    
+    # new state is autozygous
+    if(row$is_autozygous == 1){
+      nauto <- nauto + 1
+      if(row$quality >= minq) nauto_hiq <- nauto_hiq + 1
+      
+      if(prevstate == 0){
+        # new ROH region
+        reg$scaffold <- row$scaff
+        reg$start <- row$position
+        reg$end <- row$position
+        reg$qual <- row$quality
+        reg$sites <- 1
+        reg$hq_sites <- ifelse(row$quality >= minq, 1, 0)
+
+      }else {
+        # continuing ROH region
+        reg$end <- row$position # update end position
+        reg$qual <- reg$qual + row$quality
+        reg$sites <- reg$sites + 1
+        reg$hq_sites <- ifelse(row$quality >= minq, reg$hq_sites + 1, reg$hq_sites)
+      }
+    } else { 
+      # new site is not autozygous
+      if(prevstate == 1){
+        # end of ROH region
+        rohlen <- reg$end - reg$start + 1 # is the +1 needed? 
+        avgq <- reg$qual / reg$sites
+        # save ROH region
+        roh_list[[length(roh_list)+1]] <- c(reg$scaffold, reg$start, reg$end, rohlen, avgq, reg$sites, reg$hq_sites)
+        # reset region list
+        reg <- list(scaffold="", start=0, end=0, qual=0, sites=0, hq_sites=0)
+      }
+    }
+    nsites <- nsites + 1
+    if(row$quality >= minq) nsites_hiq <- nsites_hiq + 1
+    prevstate <- row$is_autozygous
+    prevscaff <- row$scaff
+}
+
+# Handle final ROH region if input ends inside a ROH
+if(prevstate == 1){
+  rohlen <- reg$end - reg$start + 1
+  avgq <- reg$qual / reg$sites
+  # save ROH region
+  roh_list[[length(roh_list)+1]] <- c(reg$scaffold, reg$start, reg$end, rohlen, avgq, reg$sites, reg$hq_sites)
+  
+}
+
+roh_df <- do.call(rbind, roh_list) # coerces to string... must be a better way to do this
+roh_df <- data.frame(
+              scaffold = roh_df[,1],
+              start = as.integer(roh_df[,2]),
+              end = as.integer(roh_df[,3]),
+              length = as.integer(roh_df[,4]),
+              avg_qual = as.numeric(roh_df[,5]),
+              sites = as.integer(roh_df[,6]),
+              hq_sites = as.integer(roh_df[,7]),
+              stringsAsFactors = FALSE)
+# Save output table
+
+write.table(roh_df, file=outfile, sep="\t", quote=FALSE, row.names=FALSE)
+
+# Calculate FROH (fraction of genome autozygous)
+pauto <- if (nsites > 0) sprintf("%.8f", nauto / nsites) else "NaN"
+pauto_hiq <- if (nsites_hiq > 0) sprintf("%.8f", nauto_hiq / nsites_hiq) else "NaN"
+
+# Calculate FROH with size limitation 
+pauto_threshold <- if(nsites > 0) sprintf("%.8f", sum(roh_df[roh_df$length > threshold,"sites"]) / nsites) else "NaN"
+pauto_threshold_hq <- if(nsites_hiq > 0) sprintf("%.8f", sum(roh_df[roh_df$length > threshold,"hq_sites"]) / nsites_hiq) else "NaN"
+
+# Print summary statistics to STDOUT
+cat("FROH\tFROH_HIQUAL\tTHRESHOLD\tFROH_THRESHOLD\tFROH_THRESHOLD_HIQUAL\tN_SITES\tN_AUTOZYGOUS\tN_SITES_HIQUAL\tN_AUTOZYGOUS_HIQUAL\n")
+cat(paste(pauto, pauto_hiq, threshold, pauto_threshold, pauto_threshold_hq, nsites, nauto, nsites_hiq, nauto_hiq, sep="\t"), "\n")
+
+## Plot length distribution of AF = 0.05 ROHs
+
+# ggplot
+ggplot(data = roh_df,
+       aes(x = log(length))) +
+  geom_histogram(binwidth = .5) +
+  theme_classic()
+
+## Date ROHs
+# g = 100/(2rL), where g is the generation time (i.e., 3 years, as above), 
+# r is the recombination rate in centimorgans (cM) Mb−1, and 
+# L is the length of each ROH-size cluster in Mb 
+# method from Saremi et al., 2019.
+
+# Plot ROH age over generations
+ggplot(data = roh_df,
+       aes(x = gen_time)) +
+  geom_histogram(binwidth = 0.5, color = "black", fill = "grey") +
+  scale_x_continuous(
+    trans  = pseudo_log_trans(base = 10),
+    breaks = c(1, 10, 100, 1000, 10000, 100000, 1000000),
+    labels = c("1", "10", "100", "1,000", "10,000", "100,000", "1,000,000")
+  ) +
+  theme_classic() +
+  labs(x = "ROH age (generations)")
+
+# Plot ROH age over time
+ggplot(data = roh_df,
+       aes(x = gen_time*21.5)) +
+  geom_histogram(binwidth = 0.5, color = "black", fill = "grey") +
+  scale_x_continuous(
+    trans  = pseudo_log_trans(base = 10),
+    breaks = c(1, 10, 100, 1000, 10000, 1e5, 1e6 , 1e7, 1e8),
+    labels = c("1", "10", "100", "1,000", "10,000", 
+               "100,000", "1,000,000", "10,000,000", "100,000,000")) +
+  theme_classic() +
+  labs(x = "ROH age (years since present)")
+
+```
+
+Grouped by species
+
+```{r}
+
+############################################
+## Multi-sample ROH processing + FROH plots
+############################################
+
+library(tidyverse)
+library(scales)
+library(purrr)   # explicit purrr functions
+
+# ---------------------------
+# Parameters
+# ---------------------------
+minq <- 20                 # minimum site quality
+threshold <- 1e5           # ROH length threshold (bp)
+recomb_rate <- 1.133       # cM / Mb
+gen_length <- 21.5         # years per generation
+
+# ---------------------------
+# Input files
+# ---------------------------
+files <- tibble(
+  sample = c("dens", "ampu", "bidens", "mirus", "hubbs"),
+  infile = c(
+    "~/Documents/GitHub/Beaked-Whale/roh_c/dens/dens_roh_af00.txt",
+    "~/Documents/GitHub/Beaked-Whale/roh_c/apu/appu_roh_af00.txt",
+    "~/Documents/GitHub/Beaked-Whale/roh_c/bidens/bidens_roh_af00.txt",
+    "~/Documents/GitHub/Beaked-Whale/roh_c/mirus/mirus_roh_af00.txt",
+    "~/Documents/GitHub/Beaked-Whale/roh_c/hubbs/hubbs_roh_af00.txt"
+  )
+)
+
+# Check that all files exist
+if(!all(file.exists(files$infile))){
+  missing <- files$sample[!file.exists(files$infile)]
+  stop("The following sample files are missing: ", paste(missing, collapse = ", "))
+}
+
+# ---------------------------
+# ROH processing function
+# ---------------------------
+process_roh <- function(infile, sample){
+
+  lines <- readLines(infile)
+  lines <- lines[grepl("^ROH", lines)]
+  if(length(lines) == 0) stop("No ROH lines found in ", infile)
+
+  df <- do.call(rbind, lapply(lines, \(z) strsplit(z, "\t")[[1]]))
+  df <- data.frame(
+    scaff = df[,3],
+    position = as.integer(df[,4]),
+    is_autozygous = as.integer(df[,5]),
+    quality = as.numeric(df[,6]),
+    stringsAsFactors = FALSE
+  )
+
+  # Counters
+  nsites <- nsites_hiq <- nauto <- nauto_hiq <- 0
+  prevstate <- 0
+  prevscaff <- ""
+
+  # ROH region tracking
+  reg <- list(scaffold="", start=0, end=0, qual=0, sites=0, hq_sites=0)
+  roh_list <- list()
+
+  for(i in seq_len(nrow(df))){
+    row <- df[i,]
+
+    # New scaffold
+    if(row$scaff != prevscaff && prevstate == 1){
+      roh_list[[length(roh_list)+1]] <-
+        c(reg$scaffold, reg$start, reg$end,
+          reg$end - reg$start + 1,
+          reg$qual / reg$sites,
+          reg$sites, reg$hq_sites)
+      reg <- list(scaffold="", start=0, end=0, qual=0, sites=0, hq_sites=0)
+      prevstate <- 0
+    }
+
+    if(row$is_autozygous == 1){
+      nauto <- nauto + 1
+      if(row$quality >= minq) nauto_hiq <- nauto_hiq + 1
+
+      if(prevstate == 0){
+        reg$scaffold <- row$scaff
+        reg$start <- reg$end <- row$position
+        reg$qual <- row$quality
+        reg$sites <- 1
+        reg$hq_sites <- ifelse(row$quality >= minq, 1, 0)
+      } else {
+        reg$end <- row$position
+        reg$qual <- reg$qual + row$quality
+        reg$sites <- reg$sites + 1
+        if(row$quality >= minq) reg$hq_sites <- reg$hq_sites + 1
+      }
+    } else if(prevstate == 1){
+      roh_list[[length(roh_list)+1]] <-
+        c(reg$scaffold, reg$start, reg$end,
+          reg$end - reg$start + 1,
+          reg$qual / reg$sites,
+          reg$sites, reg$hq_sites)
+      reg <- list(scaffold="", start=0, end=0, qual=0, sites=0, hq_sites=0)
+    }
+
+    nsites <- nsites + 1
+    if(row$quality >= minq) nsites_hiq <- nsites_hiq + 1
+    prevstate <- row$is_autozygous
+    prevscaff <- row$scaff
+  }
+
+  # Final ROH if file ends inside one
+  if(prevstate == 1){
+    roh_list[[length(roh_list)+1]] <-
+      c(reg$scaffold, reg$start, reg$end,
+        reg$end - reg$start + 1,
+        reg$qual / reg$sites,
+        reg$sites, reg$hq_sites)
+  }
+
+  roh_df <- do.call(rbind, roh_list) |>
+    as_tibble(.name_repair = "minimal") |>
+    setNames(c("scaffold","start","end","length",
+               "avg_qual","sites","hq_sites")) |>
+    mutate(
+      start = as.integer(start),
+      end = as.integer(end),
+      length = as.integer(length),
+      sites = as.integer(sites),
+      hq_sites = as.integer(hq_sites),
+      avg_qual = as.numeric(avg_qual),
+      sample = sample
+    )
+
+  froh_df <- tibble(
+    sample = sample,
+    FROH = nauto / nsites,
+    FROH_hiq = nauto_hiq / nsites_hiq,
+    FROH_threshold = sum(roh_df$sites[roh_df$length > threshold]) / nsites,
+    FROH_threshold_hiq = sum(roh_df$hq_sites[roh_df$length > threshold]) / nsites_hiq
+  )
+
+  list(roh = roh_df, froh = froh_df)
+}
+
+# ---------------------------
+# Run all samples
+# ---------------------------
+results <- pmap(files, process_roh)
+
+roh_all  <- bind_rows(purrr::map(results, "roh"))
+froh_all <- bind_rows(purrr::map(results, "froh"))
+
+print(froh_all)
+
+# ---------------------------
+# ROH dating
+# ---------------------------
+roh_all <- roh_all |>
+  mutate(
+    gen_time = 100 / (2 * recomb_rate * length / 1e6),
+    years = gen_time * gen_length
+  )
+
+# ---------------------------
+# Plots
+# ---------------------------
+
+# ROH length distribution
+ggplot(roh_all, aes(x = log(length))) +
+  geom_histogram(binwidth = 0.5) +
+  facet_wrap(~ sample, scales = "free_y") +
+  theme_classic() +
+  labs(x = "log(ROH length)")
+
+# ROH age (generations)
+ggplot(roh_all, aes(x = gen_time)) +
+  geom_histogram(binwidth = 0.5, color = "black", fill = "grey") +
+  scale_x_continuous(
+    trans = pseudo_log_trans(base = 10),
+    breaks = c(1,10,100,1000,1e4,1e5,1e6)
+  ) +
+  facet_wrap(~ sample, scales = "free_y") +
+  theme_classic() +
+  labs(x = "ROH age (generations)")
+
+# ROH age (years)
+ggplot(roh_all, aes(x = years)) +
+  geom_histogram(binwidth = 0.5, color = "black", fill = "grey") +
+  scale_x_continuous(
+    trans = pseudo_log_trans(base = 10),
+    breaks = c(1,10,100,1000,1e4,1e5,1e6,1e7,1e8),
+    labels = c("1","10","100","1,000", "10,000", "100,000", 
+               "1,000,000", "10,000,000", "100,000,000")) +
+  facet_wrap(~ sample, ncol = 1) +
+  theme_classic() +
+  theme(strip.background = element_blank()) +
+  labs(x = "ROH age (years since present)")
+
+```
+
+He from bcftools stats
+
+```{r}
+
+he_df <- data.frame(
+  species = c("ampu", "bidens", "dens", "hubbs", "mirus"),
+  he = c(.00062949348186148112, .00183082480432786584,
+         .00190271804390130805, .00144833852654823275, 
+         .00157070760568519312),
+  obs = c(6437,4850, 52358, 106, 150))
+
+he_df$ne_min <- he_df$he/(4*1.27e-8)
+he_df$ne_max <- he_df$he/(4*0.88e-8)
+
+ggplot(data = he_df,
+       aes(x = he, y = log(obs))) +
+  geom_point() +
+  geom_smooth(method = "lm", formula = y~poly(x,2), se = FALSE) +
+  theme_classic()
+
+
+```
+
+ROHs with non-autozygosity
+
+```{r}
+
+############################################
+## Multi-sample ROH processing + FROH plots
+############################################
+
+library(tidyverse)
+library(scales)
+library(purrr)   # explicit purrr functions
+
+# ---------------------------
+# Parameters
+# ---------------------------
+minq <- 20                 # minimum site quality
+threshold <- 1e5           # ROH length threshold (bp)
+recomb_rate <- 1.133       # cM / Mb
+gen_length <- 21.5         # years per generation
+
+# ---------------------------
+# Input files
+# ---------------------------
+files <- tibble(
+  sample = c("dens", "ampu", "bidens", "mirus", "hubbs"),
+  infile = c(
+    "~/Documents/GitHub/Beaked-Whale/roh_c/dens/dens_roh_af49.txt",
+    "~/Documents/GitHub/Beaked-Whale/roh_c/appu/appu_roh_af49.txt",
+    "~/Documents/GitHub/Beaked-Whale/roh_c/bidens/bidens_roh_af49.txt",
+    "~/Documents/GitHub/Beaked-Whale/roh_c/mirus/mirus_roh_af49.txt",
+    "~/Documents/GitHub/Beaked-Whale/roh_c/hubbs/hubbs_roh_af49.txt"
+  )
+)
+
+# Check that all files exist
+if(!all(file.exists(files$infile))){
+  missing <- files$sample[!file.exists(files$infile)]
+  stop("The following sample files are missing: ", paste(missing, collapse = ", "))
+}
+
+# ---------------------------
+# ROH processing function
+# ---------------------------
+process_roh <- function(infile, sample){
+
+  lines <- readLines(infile)
+  lines <- lines[grepl("^ROH", lines)]
+  if(length(lines) == 0) stop("No ROH lines found in ", infile)
+
+  df <- do.call(rbind, lapply(lines, \(z) strsplit(z, "\t")[[1]]))
+  df <- data.frame(
+    scaff = df[,3],
+    position = as.integer(df[,4]),
+    is_autozygous = as.integer(df[,5]),
+    quality = as.numeric(df[,6]),
+    stringsAsFactors = FALSE
+  )
+
+  # Counters
+  nsites <- nsites_hiq <- 0
+  nauto <- nauto_hiq <- 0
+  nnon <- nnon_hiq <- 0
+
+  prevstate <- df$is_autozygous[1]
+  prevscaff <- df$scaff[1]
+
+  # Region tracker (for either state)
+  reg <- list(scaffold=prevscaff,
+              start=df$position[1],
+              end=df$position[1],
+              qual=df$quality[1],
+              sites=1,
+              hq_sites=ifelse(df$quality[1] >= minq, 1, 0),
+              state=prevstate)
+
+  region_list <- list()
+
+  for(i in 2:nrow(df)){
+    row <- df[i,]
+
+    # Update global counters
+    nsites <- nsites + 1
+    if(row$quality >= minq) nsites_hiq <- nsites_hiq + 1
+
+    if(row$is_autozygous == 1){
+      nauto <- nauto + 1
+      if(row$quality >= minq) nauto_hiq <- nauto_hiq + 1
+    } else {
+      nnon <- nnon + 1
+      if(row$quality >= minq) nnon_hiq <- nnon_hiq + 1
+    }
+
+    # Break region if scaffold changes OR state changes
+    if(row$scaff != prevscaff || row$is_autozygous != prevstate){
+
+      region_list[[length(region_list)+1]] <-
+        c(reg$scaffold, reg$start, reg$end,
+          reg$end - reg$start + 1,
+          reg$qual / reg$sites,
+          reg$sites, reg$hq_sites,
+          reg$state)
+
+      # Start new region
+      reg <- list(scaffold=row$scaff,
+                  start=row$position,
+                  end=row$position,
+                  qual=row$quality,
+                  sites=1,
+                  hq_sites=ifelse(row$quality >= minq, 1, 0),
+                  state=row$is_autozygous)
+
+    } else {
+      # Extend region
+      reg$end <- row$position
+      reg$qual <- reg$qual + row$quality
+      reg$sites <- reg$sites + 1
+      if(row$quality >= minq) reg$hq_sites <- reg$hq_sites + 1
+    }
+
+    prevstate <- row$is_autozygous
+    prevscaff <- row$scaff
+  }
+
+  # Save final region
+  region_list[[length(region_list)+1]] <-
+    c(reg$scaffold, reg$start, reg$end,
+      reg$end - reg$start + 1,
+      reg$qual / reg$sites,
+      reg$sites, reg$hq_sites,
+      reg$state)
+
+  region_df <- do.call(rbind, region_list) |>
+    as_tibble(.name_repair = "minimal") |>
+    setNames(c("scaffold","start","end","length",
+               "avg_qual","sites","hq_sites","state")) |>
+    mutate(
+      start = as.integer(start),
+      end = as.integer(end),
+      length = as.integer(length),
+      sites = as.integer(sites),
+      hq_sites = as.integer(hq_sites),
+      avg_qual = as.numeric(avg_qual),
+      state = ifelse(as.integer(state) == 1, "auto", "non_auto"),
+      sample = sample
+    )
+
+  froh_df <- tibble(
+    sample = sample,
+    FROH = nauto / (nauto + nnon),
+    FROH_hiq = nauto_hiq / (nauto_hiq + nnon_hiq),
+    FNROH = nnon / (nauto + nnon),
+    FNROH_hiq = nnon_hiq / (nauto_hiq + nnon_hiq)
+  )
+
+  list(roh = region_df, froh = froh_df)
+}
+
+# ---------------------------
+# Run all samples
+# ---------------------------
+results <- pmap(files, process_roh)
+
+roh_all  <- bind_rows(purrr::map(results, "roh"))
+froh_all <- bind_rows(purrr::map(results, "froh"))
+
+print(froh_all)
+
+# ---------------------------
+# ROH dating
+# ---------------------------
+roh_all <- roh_all |>
+  mutate(
+    gen_time = 100 / (2 * recomb_rate * length / 1e6),
+    years = gen_time * gen_length
+  )
+
+# ---------------------------
+# Plots
+# ---------------------------
+
+roh_filt <- filter(roh_all, length > 1e5)
+
+# ROH length distribution
+ggplot(roh_filt, aes(x = length)) +
+  geom_histogram(binwidth = 0.1) +
+  facet_wrap(sample ~ .) +
+  theme_classic() +
+    scale_x_continuous(
+    trans = pseudo_log_trans(base = 10),
+    breaks = c(1e5,1e6,1e7,1e8),
+    labels = c("0.1","1","10","100")) +
+  labs(x = "ROH length (Mb)")
+
+# ROH age (generations)
+ggplot(roh_filt, aes(x = gen_time)) +
+  geom_histogram(binwidth = 0.5, color = "black", fill = "grey") +
+  scale_x_continuous(
+    trans = pseudo_log_trans(base = 10),
+    breaks = c(1,10,100,1000,1e4,1e5,1e6)
+  ) +
+  facet_wrap(~ sample, scales = "free_y") +
+  theme_classic() +
+  labs(x = "ROH age (generations)")
+
+# ROH age (years)
+roh_time_log <- ggplot(roh_filt, aes(x = years)) +
+  geom_histogram(binwidth = 0.1, color = "black", fill = "grey") +
+  scale_x_continuous(
+    trans = pseudo_log_trans(base = 10),
+    breaks = c(1,10,100,1000,1e4,1e5,1e6,1e7,1e8),
+    labels = c("1","10","100","1,000", "10,000", "100,000", 
+               "1,000,000", "10,000,000", "100,000,000")) +
+  # scale_y_continuous(
+  #   trans = pseudo_log_trans(base = 10),
+  #   breaks = c(1,10,100),
+  #   labels = c("1","10","100")) +
+  facet_grid(sample~.) +
+  theme_classic(base_size = 20) +
+  theme(strip.background = element_blank()) +
+  labs(x = "Expected ROH age (years since present)", y = "Frequency")
+
+# ggsave
+ggsave("~/Documents/GitHub/Beaked-Whale/roh_c/roh_time_log.png", 
+       plot = roh_time_log, width = 6, height = 12, dpi = 600)
+
+roh_time <- ggplot(roh_filt, aes(x = years)) +
+  geom_histogram(binwidth = 500, color = "black", fill = "grey") +
+  scale_x_continuous(
+    breaks = c(0, 2000,4000,6000,8000,10000),
+    labels = c("0", "2","4","6","8", "10")) +
+  # scale_y_continuous(
+  #   trans = pseudo_log_trans(base = 10),
+  #   breaks = c(1,10,100),
+  #   labels = c("1","10","100")) +
+  facet_grid(sample~.) +
+  theme_classic(base_size = 20) +
+  theme(strip.background = element_blank()) +
+  labs(x = "Predicted ROH age (kya)", y = "Frequency")
+
+# ggsave
+ggsave("~/Documents/GitHub/Beaked-Whale/roh_c/roh_time.png", 
+       plot = roh_time, width = 6, height = 12, dpi = 600)
+
+
+
+# Calc changes in mean ROH frequency between 10 - 1 kya and 1 kya - present
+roh_filt$period <- ifelse(roh_filt$years <= 1000, "1_present", "10_1")
+
+# Calc ROH rate
+roh_spec_period <- roh_filt %>%
+  dplyr::group_by(sample, period) %>%
+  dplyr::summarise(spec_period = n(), 
+                   max_y = max(years),
+                   .groups = "drop")
+
+roh_spec_period$roh_rate <- ifelse(
+  roh_spec_period$period == "10_1",
+  roh_spec_period$spec_period / (roh_spec_period$max_y - 1000.0001),
+  roh_spec_period$spec_period / 1000)
+
+# Count and sum length of ROHs in the Lin et al. 2025 length intervals
+# https://onlinelibrary.wiley.com/doi/full/10.1111/mms.13180
+roh_filt
+
+
+lin_summary <- roh_filt %>%
+  dplyr::mutate(length_Mb = length / 1e6) %>%
+  dplyr::mutate(length_bin = dplyr::case_when(
+    length_Mb >= 0.01 & length_Mb < 1  ~ "0.01–1 Mb",
+    length_Mb >= 1   & length_Mb < 5  ~ "1–5 Mb",
+    length_Mb >= 5   & length_Mb < 10 ~ "5–10 Mb",
+    length_Mb >= 10                  ~ ">10 Mb",
+    TRUE ~ NA_character_
+  )) %>%
+  dplyr::filter(!is.na(length_bin)) %>%
+  dplyr::group_by(sample, length_bin) %>%
+  dplyr::summarise(
+    n_rows = dplyr::n(),
+    total_length_bp = sum(length),
+    total_length_Mb = sum(length_Mb),
+    .groups = "drop"
+  ) %>%
+  dplyr::mutate(
+  sample = factor(sample, levels = c("dens", "hubbs", "ampu", "bidens", "mirus")),
+  length_bin = factor(length_bin,
+                      levels = c("0.01–1 Mb", "1–5 Mb", "5–10 Mb", ">10 Mb"))) %>%
+  dplyr::arrange(length_bin, sample)
+
+# Lin-style length plot
+ggplot(data = lin_summary,
+       aes(x = sample,
+           y = n_rows,
+           group = length_bin,
+           lty = length_bin)) +
+  geom_line() +
+  geom_point(aes(color = sample)) +
+  scale_linetype_manual(
+    values = c(
+      "0.01–1 Mb" = "solid",
+      "1–5 Mb"   = "longdash",
+      "5–10 Mb"  = "dashed",
+      ">10 Mb"   = "twodash"   # shortest dash spacing
+    )
+  ) +
+  theme_classic()
+
+ggplot(data = lin_summary,
+       aes(x = sample,
+           y = total_length_Mb,
+           group = length_bin,
+           lty = length_bin)) +
+  geom_line() +
+  geom_point(aes(color = sample)) +
+  scale_linetype_manual(
+    values = c(
+      "0.01–1 Mb" = "solid",
+      "1–5 Mb"   = "longdash",
+      "5–10 Mb"  = "dashed",
+      ">10 Mb"   = "twodash"   # shortest dash spacing
+    )
+  ) +
+  theme_classic()
+
+```
+
