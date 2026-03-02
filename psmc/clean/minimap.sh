@@ -16,7 +16,7 @@ conda activate /hb/home/etashi/envs/minimap2
 mkdir -p /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/clean
 
 #define paths 
-cleanfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/
+cleanfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/results2_scaffolds_final00000000.fsa
 cleanfq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bwhifi_reads.fastq
 cleansam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/clean/clean.sam
 
