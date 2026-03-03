@@ -20,6 +20,6 @@ hubbssorted=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/clean/bamfile/so
 
 #bidens
 #sort 
-samtools sort $hubbssb -o $hubbssorted
+samtools sort $hubbsb -o $hubbssorted
 #index 
 samtools index $hubbssorted
