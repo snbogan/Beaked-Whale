@@ -8,7 +8,7 @@
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=5 # 5 CPUS per job
-#SBATCH --mem=10GB # memory limit of 10 GB
+#SBATCH --mem=50GB # memory limit of 50 GB
 
 module load bcftools/1.21
 
