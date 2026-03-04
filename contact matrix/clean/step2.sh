@@ -18,7 +18,7 @@ mkdir /hb/groups/kelley_training/emma/beaked_whale/cleancontact/hic
 mappedpairs=/hb/groups/kelley_training/emma/beaked_whale/cleancontact/split/mapped.pairs
 jar=/hb/home/etashi/envs/juicertools/juicer_tools_1.22.01.jar
 hic=/hb/groups/kelley_training/emma/beaked_whale/cleancontact/hic/contact_map.hic
-genome=/hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/primary.genome
+genome=/hb/groups/kelley_training/emma/beaked_whale/cleancontact/genomefile/clean.genome
 
 #create contact matrix
 java -Xmx1000000m  -Djava.awt.headless=true -jar $jar pre --threads 16 $mappedpairs $hic -g $genome hbw
