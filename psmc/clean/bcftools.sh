@@ -21,5 +21,5 @@ hubbsfq=/home/etashi/lab/beaked_whale/bwpsmc/noconatam/consensusfq/clean.fq
 
 #bidens 
 bcftools mpileup -Q 30 -q 30 -Ou -f $hubbsfna \
-$hubbsba | bcftools call -c -Ov | /hb/software/apps/bcftools/conda3-1.21/bin/vcfutils.pl vcf2fq \
+$hubbsbam | bcftools call -c -Ov | /hb/software/apps/bcftools/conda3-1.21/bin/vcfutils.pl vcf2fq \
 -d 7 -D 50 -Q 30 > $hubbsfq
