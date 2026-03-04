@@ -16,8 +16,8 @@ mkdir -p /home/etashi/lab/beaked_whale/bwpsmc/noconatam/consensusfq/
 
 #define paths 
 hubbsfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/results2_scaffolds_final00000000.fsa
-hubbsbam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/sorted/hubbs.sorted.bam
-hubbsfq=/home/etashi/lab/beaked_whale/bwpsmc/noconatam/consensusfq/hubbs.fq
+hubbsbam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/clean/bamfile/sorted/clean.sorted.bam
+hubbsfq=/home/etashi/lab/beaked_whale/bwpsmc/noconatam/consensusfq/clean.fq
 
 #bidens 
 bcftools mpileup -Q 30 -q 30 -Ou -f $hubbsfna \
