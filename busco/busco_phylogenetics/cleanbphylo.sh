@@ -7,8 +7,8 @@
 #SBATCH --error=cbuscophylo.err
 #SBATCH --ntasks=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=12G
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=5G
 
 
 # Activate BUSCO_phylogenomics conda env
@@ -18,9 +18,9 @@ conda activate /hb/home/etashi/envs/busco_phylogenetics/
 mkdir /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/clean_output_busco_phylogenomics
 
 # Go to working directory with busco outputs for each species (remove ziphius)
-cd /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/busco_results/newbuscoresults
+cd /home/etashi/lab/beaked_whale/bwbusco/phylo/new_busco_results
 
-BUSCO_results=/hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/busco_results/newbuscoresults
+BUSCO_results=/home/etashi/lab/beaked_whale/bwbusco/phylo/new_busco_results
 output_busco_phylogenomics=/hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/clean_output_busco_phylogenomics
 
 # Run pipeline command
