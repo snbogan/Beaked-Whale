@@ -22,7 +22,7 @@ mkdir -p /hb/groups/kelley_training/emma/beaked_whale/cleancontact/split
 
 
 #define paths 
-primarygenome=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/results2_scaffolds_final00000000.fsa
+primarygenome=/hb/groups/kelley_training/emma/beaked_whale/cleancontact/genomefile/clean.genome
 alignedsam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/clean/clean.sam
 parsedsam=/hb/groups/kelley_training/emma/beaked_whale/cleancontact/parse/primaryparsed.pairsam
 temp=/hb/groups/kelley_training/emma/beaked_whale/cleancontact/temp
