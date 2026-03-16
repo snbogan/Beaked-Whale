@@ -10,7 +10,8 @@
 #SBATCH --cpus-per-task=3 # 3 CPUS per job
 #SBATCH --mem=10GB # memory limit of 10 GB
 
+module load java/8u151
 
-java -jar juicer_tools.jar dump observed KR /hb/groups/kelley_training/emma/beaked_whale/newscaffolding/primary/hic/newprimaryout_JBAT.hic 1 1 BP 100000 chr1_100kb_KR.txt
+java -jar /hb/groups/kelley_training/emma/beaked_whale/newscaffolding/hap1/juicer_tools.jar dump observed KR /hb/groups/kelley_training/emma/beaked_whale/newscaffolding/primary/hic/newprimaryout_JBAT.hic 1 1 BP 100000 chr1_100kb_KR.txt
 
 
