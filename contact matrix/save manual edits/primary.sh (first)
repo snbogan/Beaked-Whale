@@ -10,4 +10,4 @@
 #SBATCH --cpus-per-task=1 # 1CPUS per job
 #SBATCH --mem=10GB # memory limit of 10 GB
 
-juicer post -o primaryout_JBAT primaryout_JBAT.review.assembly primaryout_JBAT.liftover.agp /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/bw.asm.hic.p_ctg.fa
+juicer post -o primaryout_JBAT 1primaryout_JBAT.review.assembly primaryout_JBAT.liftover.agp /hb/groups/kelley_training/emma/beaked_whale/bwscaffolding/yahs/yahs_script/bw.asm.hic.p_ctg.fa
