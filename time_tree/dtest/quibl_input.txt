@@ -1,0 +1,13 @@
+[Input]
+treefile: /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/gene_trees_single_copy/ALL.filtered.tree_no_poly.tree
+numdistributions: 2
+likelihoodthresh: 0.01
+numsteps: 10
+gradascentscalar: 0.5
+totaloutgroup: spermwhale-busco
+multiproc: True
+Maxcores:8
+
+
+[Output]
+OutputPath: /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/gene_trees_single_copy/quibl_results/quibl_out.csv
