@@ -11,7 +11,7 @@
 #SBATCH --mem=100GB # memory limit of 100 GB
 
 #define file paths 
-h1=/hb/groups/kelley_training/emma/beaked_whale/newcleancontact/
+h1=/hb/groups/kelley_training/emma/beaked_whale/newcleancontact/hap1_scaffolds_final00000000.fsa
 h2=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R1.fastq
 h3=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC_NA_NA_ACGGAACA_Mesoplodon_Carlshubbi_OmniC-Mesoplodon_Carlshubbi_OmniC_I1444_L3_R2.fastq
 #index
