@@ -1,13 +1,13 @@
 #!/bin/bash
-#SBATCH --job-name=index_align # Name the job align to the queue 
+#SBATCH --job-name=1index_align # Name the job align to the queue 
 #SBATCH --time=5-00:00:00 # Wall clock time limit in Days-Hours:min:seconds
 #SBATCH --mail-user=etashi@ucsc.edu # send updates to my email
 #SBATCH --mail-type=ALL # send all types of updates
-#SBATCH --error=index_align.err # error file
-#SBATCH --output=index_align.out # out file
+#SBATCH --error=1index_align.err # error file
+#SBATCH --output=1index_align.out # out file
 #SBATCH --ntasks=1 # Run 1 job
 #SBATCH --ntasks-per-node=1 # one task per computer
-#SBATCH --cpus-per-task=4 # 4 CPUS per job
+#SBATCH --cpus-per-task=20 # 20 CPUS per job
 #SBATCH --mem=100GB # memory limit of 100 GB
 
 #define file paths 
@@ -17,4 +17,5 @@ h3=/hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fastq_files/LBQL_OmniC
 #index
 bwa-mem2 index $h1
 # align 
-bwa-mem2 mem $h1 $h2 $h3 > /hb/groups/kelley_training/emma/beaked_whale/newcleancontact 
+bwa-mem2 mem $h1 $h2 $h3 > /hb/groups/kelley_training/emma/beaked_whale/newcleancontact/1clean.sam
+
