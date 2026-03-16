@@ -23,11 +23,6 @@ conda activate quibl
 INPUT=/hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/gene_trees_single_copy/quibl_input.txt
 SPECIES_TREE=/hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/supermatrix/bw_iqtree_supermatrix.treefile
 
-# output directory
-OUTDIR=/hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/supermatrix/quibl_results
-
-mkdir -p ${OUTDIR}
-
 echo "Running QuIBL"
 
 python /home/snbogan/QuIBL/QuIBL.py \
