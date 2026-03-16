@@ -11,4 +11,4 @@
 #SBATCH --mem=25GB # memory limit of 25 GB
 
 
-python juicebox_assembly_converter.py -a clean1primaryout_JBAT.review.review.assembly -f /home/etashi/lab/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa -p newprimary 
+python juicebox_assembly_converter.py -a /hb/home/etashi/lab/beaked_whale/cleancontact/clean1primaryout_JBAT.review.review.assembly -f /home/etashi/lab/beaked_whale/bwscaffolding/yahs/yahs_script/results2/results2_scaffolds_final.fa -p newprimary 
