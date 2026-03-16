@@ -11,4 +11,4 @@
 #SBATCH --mem=25GB # memory limit of 25 GB
 
 
-python juicebox_assembly_converter.py -a /hb/home/etashi/lab/beaked_whale/cleancontact/clean1primaryout_JBAT.review.review.assembly -f /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa -p newprimary 
+python3 juicebox_assembly_converter.py -a /hb/home/etashi/lab/beaked_whale/cleancontact/clean1primaryout_JBAT.review.review.assembly -f /hb/groups/kelley_training/emma/beaked_whale/bwhifiasm/fasta/bw.asm.hic.p_ctg.fa -p newprimary 
