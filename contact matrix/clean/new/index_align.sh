@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=1index_align # Name the job align to the queue 
-#SBATCH --time=5-00:00:00 # Wall clock time limit in Days-Hours:min:seconds
+#SBATCH --time=30-00:00:00 # Wall clock time limit in Days-Hours:min:seconds
 #SBATCH --mail-user=etashi@ucsc.edu # send updates to my email
 #SBATCH --mail-type=ALL # send all types of updates
 #SBATCH --error=1index_align.err # error file
@@ -9,6 +9,9 @@
 #SBATCH --ntasks-per-node=1 # one task per computer
 #SBATCH --cpus-per-task=20 # 20 CPUS per job
 #SBATCH --mem=100GB # memory limit of 100 GB
+
+module load miniconda3
+conda activate /hb/home/etashi/envs/bwa-mem2
 
 #define file paths 
 h1=/hb/groups/kelley_training/emma/beaked_whale/results2_scaffolds_final00000000.fsa
