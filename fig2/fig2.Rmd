@@ -106,21 +106,25 @@ time_tree_plot <- time_tree_plot +
 # Add introgression event
 d <- time_tree_plot$data
 
+# Calc reference Ne for mirus: NE0 = theta / 4 x mu 
+ne0 <- ((0.079189 + 0.083285 + 0.080722 + 0.078825 + 0.081957)/5) * 
+  0.007511/(4*1.12e-8)
+
 # X intercept of introgression branch:2 x Ne x coalescence time x gen time
-introgression_x <- (2* 441.8172) * 16.28049335 * 21.5 / 1e6
+introgression_x <- (2 * ne0) * 16.28049335 * 21.5 / 1e6
 
 # Get tip rows
 mirus_tip <- d %>% filter(label == "Mesoplodon_mirus")
 carl_tip  <- d %>% filter(label == "Mesoplodon_carlhubbsi")
 
-# Get parent nodes (their divergence points)
-mirus_node <- d %>% filter(node == mirus_tip$parent)
+# Find MRCA of M. mirus and M. carlhubbsi
+mrca_mirus_carl <- MRCA(tree_phylo, c("Mesoplodon_mirus", "Mesoplodon_carlhubbsi"))
 
-# Define introgression time: 2 mya after mirus speciation
-intro_time <- mirus_node$time_bp - introgression_x
+# Get MRCA time in years before present
+mrca_time_bp <- d %>% filter(node == mrca_mirus_carl) %>% pull(time_bp)
 
-# x position (correct already)
-x_intro <- intro_time
+# Define introgression x-position
+x_intro <- mrca_time_bp - introgression_x
 
 # y positions = actual branch tips
 y_mirus <- mirus_tip$y
@@ -129,10 +133,12 @@ y_carl  <- carl_tip$y
 # Add introgression line
 fig2_tree <- time_tree_plot +
   geom_segment(
-    aes(x = x_intro,
-        xend = x_intro,
-        y = y_carl,
-        yend = y_mirus),
+    aes(
+      x = x_intro,
+      xend = x_intro,
+      y = y_carl,
+      yend = y_mirus
+    ),
     color = "red",
     arrow = arrow(length = unit(0.03, "npc")),
     linewidth = 1,
@@ -140,7 +146,7 @@ fig2_tree <- time_tree_plot +
   ) +
   annotate(
     "text",
-    x = x_intro - 1.5,
+    x = x_intro - 1.75,
     y = (y_carl + y_mirus)/2,
     label = "0.187",
     color = "red",
@@ -251,6 +257,7 @@ obs_he_df <- data.frame(
           NA)
 )
 
+obs_he_df$species <- factor(obs_he_df$species, levels = obs_he_df$species)
 
 # Occurrence plot
 library(forcats)
@@ -457,19 +464,21 @@ library(ggpubr)
 fig2b <- ggarrange(
   fig2_roh, fig2_psmc,
   labels = c("B", "C"),
+  font.label = list(size = 20),
   ncol = 2, nrow = 1,
   widths = c(.5, 1),
-  align = "hv")
+  align = "v")
 
 fig2b
 
 fig2 <- ggarrange(
   fig2a, fig2b,
   labels = c("A", ""),
+  font.label = list(size = 20),
   ncol = 1, nrow = 2,
   widths = c(1, 1),
   heights = c(1, 1),
-  align = "hv")
+  align = "h")
 
 fig2
 
