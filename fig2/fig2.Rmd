@@ -1,0 +1,482 @@
+---
+title: "fig2"
+author: "Sam Bogan"
+date: "2026-03-30"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(root.dir = "~/Documents/GitHub/Beaked-Whale/fig2/")
+
+library(tidyverse)
+library(readr)
+library(stringr)
+library(scales)
+library(ape)
+library(treeio)
+library(ggtree)
+
+```
+
+# Panel A - time tree, observation, He, and ROH
+
+## Time tree
+
+```{r}
+
+# seed 124 exact slow likelihood
+newick <- "(((((Mesoplodon_bidens: 5.352519, Mesoplodon_mirus: 5.352519) [&95%HPD={0.315155, 12.7152}]: 8.591939, (Mesoplodon_carlhubbsi: 5.359953, Mesoplodon_densirostris: 5.359953) [&95%HPD={0.0768756, 12.3825}]: 8.584505) [&95%HPD={8.03208, 21.2161}]: 0.850157, Hyperoodon_ampullatus: 14.794615) [&95%HPD={8.76751, 21.8767}]: 2.182258, Tursiops_truncatus: 16.976874) [&95%HPD={11.3299, 23.191}]: 9.418678, Physeter_macrocephalus: 26.395551) [&95%HPD={23.5705, 29.8455}];"
+
+# Create tree object
+tree <- read.beast.newick(textConnection(newick))
+
+# Add bootstrap support
+tree@data$bootstrap <- c(100, 100, 100, 100, NA, NA)
+
+# Create tree
+p <- ggtree(tree, color = "white")
+
+# Define tree height for years since present scaling
+tree_height <- max(p$data$x)
+
+# Scale the branches
+p$data$time_bp <- tree_height - p$data$x
+
+# Plot time tree
+time_tree_plot <- p + 
+  geom_segment(
+    aes(
+      x = as.numeric(sapply(`0.95HPD`, `[`, 1)),
+      xend = as.numeric(sapply(`0.95HPD`, `[`, 2)),
+      y = y,
+      yend = y
+    ),
+    data = function(x) subset(x, !isTip & !is.null(`0.95HPD`)),
+    linewidth = 3,
+    color = "gray",
+    alpha = 0.75
+  ) +
+  geom_tree(aes(x = time_bp), size = 1) +
+  scale_x_reverse(
+    limits = c(30, -10),
+    breaks = seq(0, 30, by = 5),
+    labels = abs
+  ) +
+  theme_tree2() +
+  theme(
+    axis.title.x = element_text(size = 20),
+    axis.text.x = element_text(size = 16),
+    axis.line.x = element_line(size = 1),
+    axis.ticks.length = unit(0.2, "cm"),
+    axis.ticks = element_line(size = 1)
+  ) +
+  labs(x = "Years before present (mya)") +
+  geom_tiplab(
+    offset = 27,
+    aes(label = gsub("_", " ", label)),
+    fontface = "italic", size = 4
+  ) +
+  geom_nodelab(
+    aes(label = bootstrap, x = time_bp),
+    hjust = 1.25,
+    nudge_y = .25,
+    size = 4
+  )
+
+# Annotate calibrated nodes
+tree_phylo <- as.phylo(tree)
+
+# MRCA nodes
+root_node <- MRCA(tree_phylo, c("Physeter_macrocephalus", "Mesoplodon_carlhubbsi"))
+tursiops_mrca <- MRCA(tree_phylo, c("Tursiops_truncatus", "Mesoplodon_carlhubbsi"))
+hyperoodon_mrca <- MRCA(tree_phylo, c("Hyperoodon_ampullatus", "Mesoplodon_carlhubbsi"))
+
+# Now add circles in ggtree
+time_tree_plot <- time_tree_plot +
+  geom_point(
+    data = p$data %>% filter(node %in% c(root_node, tursiops_mrca, hyperoodon_mrca)),
+    aes(x = time_bp, y = y),
+    size = 4, color = "black"
+  ) + scale_x_reverse(
+    limits = c(30, -10),
+    breaks = seq(0, 30, by = 5),
+    labels = abs
+  )
+
+# Add introgression event
+d <- time_tree_plot$data
+
+# X intercept of introgression branch:2 x Ne x coalescence time x gen time
+introgression_x <- (2* 441.8172) * 16.28049335 * 21.5 / 1e6
+
+# Get tip rows
+mirus_tip <- d %>% filter(label == "Mesoplodon_mirus")
+carl_tip  <- d %>% filter(label == "Mesoplodon_carlhubbsi")
+
+# Get parent nodes (their divergence points)
+mirus_node <- d %>% filter(node == mirus_tip$parent)
+
+# Define introgression time: 2 mya after mirus speciation
+intro_time <- mirus_node$time_bp - introgression_x
+
+# x position (correct already)
+x_intro <- intro_time
+
+# y positions = actual branch tips
+y_mirus <- mirus_tip$y
+y_carl  <- carl_tip$y
+
+# Add introgression line
+fig2_tree <- time_tree_plot +
+  geom_segment(
+    aes(x = x_intro,
+        xend = x_intro,
+        y = y_carl,
+        yend = y_mirus),
+    color = "red",
+    arrow = arrow(length = unit(0.03, "npc")),
+    linewidth = 1,
+    lty = 1
+  ) +
+  annotate(
+    "text",
+    x = x_intro - 1.5,
+    y = (y_carl + y_mirus)/2,
+    label = "0.187",
+    color = "red",
+    angle = 0,
+    size = 4
+  )
+
+fig2_tree
+
+```
+
+## Observations, He, and ROHs
+
+```{r}
+
+# Start w roh
+recomb_rate <- 1.133       # cM / Mb
+gen_length <- 21.5 
+
+# Home brewed roh calls
+hubbs_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/hubbs/hubbs_roh_lengths.txt")
+appu_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/appu/appu_roh_lengths.txt")
+bidens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/bidens/bidens_roh_lengths.txt")
+dens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/dens/dens_roh_lengths.txt")
+mirus_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/mirus/mirus_roh_lengths.txt")
+
+# Filter for >= 1 Mb
+hubbs_roh <- filter(hubbs_roh, V4 >= 1e5)
+appu_roh <- filter(appu_roh, V4 >= 1e5)
+bidens_roh <- filter(bidens_roh, V4 >= 1e5)
+dens_roh <- filter(dens_roh, V4 >= 1e5)
+mirus_roh <- filter(mirus_roh, V4 >= 1e5)
+
+# Add species name
+hubbs_roh$species <- "Mesoplodon carlhubbsi"
+appu_roh$species <- "Hyperoodon ampullatus"
+bidens_roh$species <- "Mesoplodon bidens"
+dens_roh$species <- "Mesoplodon densirostris"
+mirus_roh$species <- "Mesoplodon mirus"
+
+# Compile into one df
+all_roh <- rbind(hubbs_roh, appu_roh, bidens_roh, dens_roh, mirus_roh)
+
+all_roh$roh_date <- (100 / (2 * recomb_rate * all_roh$V4 / 1e6)) * gen_length
+
+all_roh$species <- factor(
+  all_roh$species,
+  levels = c(
+    "Mesoplodon densirostris",
+    "Mesoplodon carlhubbsi",
+    "Mesoplodon mirus",
+    "Mesoplodon bidens",
+    "Hyperoodon ampullatus"
+  )
+)
+
+fig2_roh <- ggplot(
+  data = all_roh,
+  aes(x = roh_date/1000)) +
+  geom_histogram(binwidth = .2, color = "black", fill = "gray") +
+  theme_classic(base_size = 20) +
+  facet_wrap(.~species, ncol = 1) +
+  
+  # Set grid alignment via breaks
+  scale_x_continuous(
+    breaks = seq(0, 10, by = 1),          # 0, 5, 10
+    minor_breaks = seq(0, 10, by = .5)     # optional finer grid
+  ) +
+  scale_y_continuous(
+    breaks = seq(0, 100, by = 40),        # adjust upper limit as needed
+    minor_breaks = seq(0, 100, by = 20)
+  ) +
+  
+  theme(
+    strip.background = element_blank(),
+    strip.text = element_text(face = "italic"),
+    panel.grid.major = element_line(color = "gray", size = 0.5),
+    panel.grid.minor = element_line(color = "gray", size = 0.3)
+  ) +
+  labs(x = "ROH age (kya)", y = "Frequency")
+
+fig2_roh
+
+```
+
+Next, observations and he
+
+```{r}
+
+# Make an he x gbif observation df
+obs_he_df <- data.frame(
+  species = c(
+    "Mesoplodon densirostris",
+    "Mesoplodon carlhubbsi",
+    "Mesoplodon mirus",
+    "Mesoplodon bidens",
+    "Hyperoodon ampullatus",
+    "Tursiops truncatus",
+    "Physeter macrocephalus"
+  ),
+  obs = c(52358, 106, 150, 4850, 6437, NA, NA),
+  he = c(.00190271804390130805,
+          .00144833852654823275,
+          .00157070760568519312,
+          .00183082480432786584,
+          .00062949348186148112,
+          NA,
+          NA)
+)
+
+
+# Occurrence plot
+library(forcats)
+
+fig2_gbif <- ggplot(
+  data = obs_he_df,
+  aes(x = obs, y = fct_rev(factor(species)))
+) +
+  geom_col(fill = "black", width = 0.5) +
+  geom_text(data = filter(obs_he_df, !species == "Mesoplodon densirostris"),
+            aes(label = obs), hjust = -0.1, size = 3) +  # add counts to right
+  scale_x_continuous(breaks = c(0, 25000, 50000), limits = c(0, 55000)) + 
+  labs(x = "Occurrences") +
+  theme_classic(base_size = 20) +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.line.y = element_blank(),
+    axis.title.y = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+
+fig2_gbif
+
+# He plot
+fig2_he <- ggplot(
+  data = obs_he_df,
+  aes(x = he, y = fct_rev(factor(species)))
+) +
+  geom_col(fill = "black", width = 0.5) +
+  geom_text(aes(label = floor(he * 1e5) / 1e5), hjust = 1.1, size = 3, color = "white") +
+  scale_x_continuous(limits = c(0, 0.0021), breaks = c(0, 0.001, 0.002), 
+                     labels = c("0", "0.001", "0.002")) + 
+  labs(x = "He") +
+  theme_classic(base_size = 20) +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.line.y = element_blank(),
+    axis.title.y = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+
+fig2_he
+
+```
+
+## Panel B - psmc
+
+```{r}
+
+# PANEL OUTLINE THEME
+panel_border <- theme(
+  panel.border = element_rect(color = "black", fill = NA, linewidth = 1)
+)
+
+# ---- Define species prefixes ----
+prefixes <- list(
+  hubbs  = "psmc_out/hubbs.plot.psmc",
+  bidens = "psmc_out/bidens.plot.psmc",
+  mirus  = "psmc_out/mirus.plot.psmc",
+  ampu   = "psmc_out/ampu_R",
+  dens   = "psmc_out/dens"
+)
+
+out_file <- "1psmc.png"
+
+# ---- Read main (.0.txt) ----
+read_main <- function(prefix, species) {
+  path <- paste0(prefix, ".0.txt")
+  if (!file.exists(path)) stop("Missing main file: ", path)
+
+  read_table(path,
+             col_names = FALSE,
+             col_types = cols(.default = col_double())) %>%
+    transmute(
+      species = species,
+      time_years = X1,
+      Ne = X2
+    ) %>%
+    filter(is.finite(time_years), is.finite(Ne),
+           time_years > 0, Ne > 0)
+}
+
+# ---- Read bootstrap files (.1, .2, ...) ----
+read_bootstraps <- function(prefix, species) {
+
+  files <- list.files(
+    path = dirname(prefix),
+    pattern = paste0("^", basename(prefix), "\\.[0-9]+\\.txt$"),
+    full.names = TRUE
+  ) %>% sort()
+
+  # Remove main run (.0.txt)
+  files <- files[!grepl("\\.0\\.txt$", files)]
+
+  if (length(files) == 0) {
+    warning("No bootstrap files found for: ", species)
+    return(NULL)
+  }
+
+  bind_rows(lapply(files, function(f) {
+
+    # ---- Robust ID extraction ----
+    parts <- strsplit(basename(f), "\\.")[[1]]
+    id <- parts[length(parts) - 1]  # number before ".txt"
+
+    read_table(f,
+               col_names = FALSE,
+               col_types = cols(.default = col_double())) %>%
+      transmute(
+        species = species,
+        curve_id = paste0("boot_", id),
+        time_years = X1,
+        Ne = X2
+      ) %>%
+      filter(is.finite(time_years), is.finite(Ne),
+             time_years > 0, Ne > 0)
+  }))
+}
+
+# ---- Load data ----
+main_df <- bind_rows(lapply(names(prefixes), function(sp) {
+  read_main(prefixes[[sp]], sp)
+}))
+
+boot_df <- bind_rows(lapply(names(prefixes), function(sp) {
+  read_bootstraps(prefixes[[sp]], sp)
+}))
+
+# ---- Debug check (VERY useful) ----
+cat("Bootstrap curves per species:\n")
+print(table(boot_df$species, boot_df$curve_id)[,1:5])
+
+# ---- Rename species ----
+rename_species <- c(
+  hubbs  = "italic('Mesoplodon carlhubbsi')",
+  bidens = "italic('Mesoplodon bidens')",
+  mirus  = "italic('Mesoplodon mirus')",
+  ampu   = "italic('Hyperoodon ampullatus')",
+  dens   = "italic('Mesoplodon densirostris')"
+)
+
+main_df$species <- factor(main_df$species,
+                          levels = names(rename_species),
+                          labels = rename_species)
+
+boot_df$species <- factor(boot_df$species,
+                          levels = names(rename_species),
+                          labels = rename_species)
+
+# ---- Plot ----
+fig2_psmc <- ggplot() +
+  geom_step(
+    data = boot_df,
+    aes(x = time_years / 1e6,
+        y = Ne * 10,
+        group = interaction(species, curve_id),
+        color = species),
+    linewidth = 0.333,
+    alpha = 0.18
+  ) +
+  geom_step(
+    data = main_df,
+    aes(x = time_years / 1e6,
+        y = Ne * 10,
+        color = species),
+    linewidth = 1
+  ) +
+  scale_x_log10() +
+  scale_y_continuous(labels = label_number()) +
+  scale_color_discrete(labels = parse(text = levels(main_df$species))) +
+  labs(
+    color = "Species",
+    x = expression("Years before present (mya)"),
+    y = expression(Ne~"(x10"^3*")")
+  ) +
+  theme_classic(base_size = 20) +
+  theme(legend.position = c(0.25, 0.75))
+
+fig2_psmc
+
+```
+
+# Combine all panels
+
+```{r}
+
+# Combine plots with patchwork
+library(patchwork)
+
+fig2a <-
+  fig2_tree +
+  fig2_gbif +
+  fig2_he +
+  plot_layout(
+    widths = c(4, 1, 1)
+  )
+
+fig2a
+
+library(ggpubr)
+
+fig2b <- ggarrange(
+  fig2_roh, fig2_psmc,
+  labels = c("B", "C"),
+  ncol = 2, nrow = 1,
+  widths = c(.5, 1),
+  align = "hv")
+
+fig2b
+
+fig2 <- ggarrange(
+  fig2a, fig2b,
+  labels = c("A", ""),
+  ncol = 1, nrow = 2,
+  widths = c(1, 1),
+  heights = c(1, 1),
+  align = "hv")
+
+fig2
+
+ggsave("fig2.png", plot = fig2, width = 12, height = 12, dpi = 600)
+
+
+
+
+```
+
