@@ -226,7 +226,7 @@ fig2_roh <- ggplot(
     panel.grid.major = element_line(color = "gray", size = 0.5),
     panel.grid.minor = element_line(color = "gray", size = 0.3)
   ) +
-  labs(x = "ROH age (kya)", y = "Frequency")
+  labs(x = "ROH age (kya)", y = "Count")
 
 fig2_roh
 
@@ -269,6 +269,8 @@ fig2_gbif <- ggplot(
   geom_col(fill = "black", width = 0.5) +
   geom_text(data = filter(obs_he_df, !species == "Mesoplodon densirostris"),
             aes(label = obs), hjust = -0.1, size = 3) +  # add counts to right
+  geom_text(data = filter(obs_he_df, species == "Mesoplodon densirostris"),
+            aes(label = obs), hjust = 1.2, size = 3, color = "white") +  # add counts to left
   scale_x_continuous(breaks = c(0, 25000, 50000), limits = c(0, 55000)) + 
   labs(x = "Occurrences") +
   theme_classic(base_size = 20) +
@@ -436,9 +438,42 @@ fig2_psmc <- ggplot() +
     y = expression(Ne~"(x10"^3*")")
   ) +
   theme_classic(base_size = 20) +
-  theme(legend.position = c(0.25, 0.75))
+  theme(legend.position = c(0.33, 0.75))
 
 fig2_psmc
+
+# What are the most recent Ne's according to psmc?
+min(
+  filter(boot_df, species == "italic('Mesoplodon carlhubbsi')" & 
+           time_years < 2e4)$Ne) * 10000 # 272.5158
+
+max(
+  filter(boot_df, species == "italic('Mesoplodon carlhubbsi')" & 
+           time_years < 2e4)$Ne) * 10000 # 1087.376
+
+mean(
+  filter(boot_df, species == "italic('Mesoplodon carlhubbsi')" & 
+           time_years < 2e4)$Ne) * 10000 # 5940.297
+
+# What are the most recent Ne's according to psmc?
+min(
+  filter(boot_df, species == "italic('Mesoplodon carlhubbsi')" & 
+           time_years > 2e4 & time_years < 1e6)$Ne) * 10000 # 272.5158
+
+min(
+  filter(boot_df, species == "italic('Mesoplodon carlhubbsi')" & 
+           time_years > 8e5 & time_years < 1e6)$Ne) * 10000 # 24888.74
+
+max(
+  filter(boot_df, species == "italic('Mesoplodon carlhubbsi')" & 
+           time_years > 8e5 & time_years < 1e6)$Ne) * 10000 # 32760.13
+
+mean(
+  filter(boot_df, species == "italic('Mesoplodon carlhubbsi')" & 
+           time_years > 8e5 & time_years < 1e6)$Ne) * 10000 # 32760.13
+
+
+
 
 ```
 
@@ -462,11 +497,11 @@ fig2a
 library(ggpubr)
 
 fig2b <- ggarrange(
-  fig2_roh, fig2_psmc,
+  fig2_psmc, fig2_roh,
   labels = c("B", "C"),
   font.label = list(size = 20),
   ncol = 2, nrow = 1,
-  widths = c(.5, 1),
+  widths = c(1, .66),
   align = "v")
 
 fig2b
