@@ -11,8 +11,11 @@
 #SBATCH --mem=10GB # memory limit of 10 GB
 
 module load miniconda3
-conda activate /hb/home/etashi/envs/straw_env
+conda activate straw_env
 
-import strawhic
+import hicstraw
 
 records = hicstraw.straw("KR", "/hb/home/etashi/lab/beaked_whale/newscaffolding/primary/hic/newprimaryout_JBAT.hic", "1", "1", "BP", 1000000)
+
+for r in records[:10]:
+    print(r.binX, r.binY, r.counts)
