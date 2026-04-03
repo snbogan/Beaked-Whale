@@ -10,6 +10,8 @@
 #SBATCH --cpus-per-task=1 # 1CPUS per job
 #SBATCH --mem=10GB # memory limit of 10 GB
 
+python3 test_straw.py
+
 module load miniconda3
 conda activate straw_env
 
