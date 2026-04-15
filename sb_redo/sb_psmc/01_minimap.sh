@@ -4,7 +4,7 @@
 #SBATCH --qos=pi-jkoc
 #SBATCH --job-name=01_bw_psmc
 #SBATCH --time=10-00:00:00
-#SBATCH --mail-user=etashi@ucsc.edu
+#SBATCH --mail-user=snbogan@ucsc.edu
 #SBATCH --mail-type=ALL
 #SBATCH --error=01_bw_psmc.err
 #SBATCH --output=01_bw_psmc.out
