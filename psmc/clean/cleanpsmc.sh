@@ -10,6 +10,9 @@
 #SBATCH --cpus-per-task=1 # 1 CPUS per job
 #SBATCH --mem=50GB # memory limit of 50 GB
 
+module load miniconda3
+conda activate /hb/home/etashi/envs/psmc 
+
 #psmc 
 for i in {1..25}; do
   echo "Running bootstrap $i"
