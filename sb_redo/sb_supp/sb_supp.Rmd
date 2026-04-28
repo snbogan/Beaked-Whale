@@ -1,0 +1,244 @@
+---
+title: "sb_supplement"
+author: "Sam Bogan"
+date: "2026-04-27"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(root.dir = "~/Documents/GitHub/Beaked-Whale/sb_redo/sb_supp/")
+
+library(tidyverse)
+library(data.table)
+library(zoo)
+library(patchwork)
+library(ggtree)
+library(ape)
+
+```
+
+Fig S1 - haplotyp contact matrices
+
+```{r}
+
+### Load + symmetrize data
+# Hap1
+h1contacts <- fread("hic_data/hap1contacts.txt")
+colnames(h1contacts) <- c("bin1", "bin2", "contact")
+
+h1contacts_sym <- rbind(
+  h1contacts,
+  h1contacts[bin1 != bin2, .(bin1 = bin2, bin2 = bin1, contact)]
+)
+
+# Hap2
+h2contacts <- fread("hic_data/hap2contacts.txt")
+colnames(h2contacts) <- c("bin1", "bin2", "contact")
+
+h2contacts_sym <- rbind(
+  h2contacts,
+  h2contacts[bin1 != bin2, .(bin1 = bin2, bin2 = bin1, contact)]
+)
+
+### -------------------------
+### Define shared scales
+### -------------------------
+
+# Convert to Gb (no arbitrary factor of 2 anymore)
+h1contacts_sym <- h1contacts_sym %>%
+  mutate(x = bin1 / 1e9,
+         y = bin2 / 1e9,
+         logc = log10(contact))
+
+h2contacts_sym <- h2contacts_sym %>%
+  mutate(x = bin1 / 1e9,
+         y = bin2 / 1e9,
+         logc = log10(contact))
+
+# مشترک axis limits (ensures 1 Gb = same length)
+max_coord <- max(
+  h1contacts_sym$x, h1contacts_sym$y,
+  h2contacts_sym$x, h2contacts_sym$y,
+  na.rm = TRUE
+)
+
+# Shared color scale limits
+all_logc <- c(h1contacts_sym$logc, h2contacts_sym$logc)
+color_limits <- range(all_logc, na.rm = TRUE)
+
+### Plot Hap1
+figS1a <- ggplot(h1contacts_sym,
+       aes(x = x, y = y, fill = logc, color = logc)) +
+  geom_tile() +
+  theme_classic(base_size = 20) +
+  scale_fill_viridis_c(name = "log10\ncontacts", limits = color_limits) +
+  scale_color_viridis_c(name = "log10\ncontacts", limits = color_limits) +
+  scale_y_reverse() +
+  coord_fixed(xlim = c(0, max_coord), ylim = c(max_coord, 0)) +
+  labs(x = "Gb", y = "Gb", title = "Haplotype 1") +
+  theme(legend.position = "top")
+
+### Plot Hap2
+figS1b <- ggplot(h2contacts_sym,
+       aes(x = x, y = y, fill = logc, color = logc)) +
+  geom_tile() +
+  theme_classic(base_size = 20) +
+  scale_fill_viridis_c(name = "log10\ncontacts", limits = color_limits) +
+  scale_color_viridis_c(name = "log10\ncontacts", limits = color_limits) +
+  scale_y_reverse() +
+  coord_fixed(xlim = c(0, max_coord), ylim = c(max_coord, 0)) +
+  labs(x = "Gb", y = "Gb", title = "Haplotype 2") +
+  theme(legend.position = "top")
+
+### Export fig
+figS1 <- figS1a + figS1b +
+  plot_layout(ncol = 2, guides = "collect") &
+  theme(legend.position = "top")
+
+ggsave("figS1.png", plot = figS1, width = 12, height = 15, dpi = 600)
+
+```
+
+Fig S2 - BUSCO completeness of phased assemblies
+
+```{r}
+
+my_colors <- c("#56B4E9", "#3492C7", "#F0E442", "#F04442")
+my_bar_height <- 0.7
+
+# Haplotype BUSCO results
+df <- data.frame(
+  haplotype = rep(c("Hap 1", "Hap 2"), each = 4),
+  category = rep(c("S", "D", "F", "M"), times = 2),
+  my_percentage = c(
+    92.3, 2.8, 0.8, 4.1,   # Hap 1
+    89.8, 2.7, 0.8, 6.7    # Hap 2
+  ),
+  my_values = c(
+    12312, 374, 111, 538,  # Hap 1
+    11979, 365, 111, 880   # Hap 2
+  )
+)
+
+# Order categories so stacking matches previous plot
+df$category <- factor(df$category, levels = c("M", "S", "D", "F"))
+
+# Build plot
+df$haplotype <- factor(df$haplotype, levels = c("Hap 2", "Hap 1"))
+
+figS2 <- ggplot(df, aes(x = haplotype, y = my_percentage, fill = category)) +
+  geom_bar(
+    stat = "identity",
+    width = my_bar_height,
+    position = position_stack(reverse = TRUE)
+  ) +
+  coord_flip() +
+  scale_y_continuous(
+    labels = c("0", "20", "40", "60", "80", "100"),
+    breaks = c(0, 20, 40, 60, 80, 100),
+    expand = expansion(mult = c(0, 0.08))
+  ) +
+  scale_fill_manual(
+    name = NULL,
+    values = my_colors,
+    labels = c(
+      "Missing",
+      "Single-copy",
+      "Duplicated",
+      "Fragmented"
+    )
+  ) +
+  labs(
+    x = "",
+    y = "% BUSCOs"
+  ) +
+  guides(fill = guide_legend(nrow = 2)) +
+  theme_classic(base_size = 20) +
+  theme(
+    legend.position = "top",
+    legend.box = "horizontal",
+    legend.box.just = "left",
+    legend.justification = "left"
+  )
+
+# Add BUSCO annotation text
+annotation_df <- df %>%
+  group_by(haplotype) %>%
+  summarise(
+    S = my_values[category == "S"],
+    D = my_values[category == "D"],
+    F = my_values[category == "F"],
+    M = my_values[category == "M"]
+  ) %>%
+  mutate(
+    total_buscos = S + D + F + M,
+    label = paste0(
+      "C:", S + D,
+      " [S:", S,
+      ", D:", D,
+      "], F:", F,
+      ", M:", M,
+      ", n:", total_buscos
+    )
+  )
+
+figS2 <- figS2 +
+  geom_text(
+    data = annotation_df,
+    aes(
+      x = haplotype,
+      y = 3,
+      label = label
+    ),
+    hjust = 0,
+    size = 4,
+    inherit.aes = FALSE)
+
+figS2
+
+# Save figure
+ggsave(
+  filename = "figS2.png",
+  plot = figS2,
+  width = 8,
+  height = 6,
+  dpi = 600
+)
+
+```
+
+Figure S3 - Mito tree
+
+```{r}
+
+# Emma's mito .treefile
+tree_text <- "(Berardius_bairdii:0.1350975430,(Tursiops_truncatus:0.2613378634,Physeter_macrocephalus:0.3172758393)100:0.0791838351,(((Hyperoodon_ampullatus:0.0929423302,(Mesoplodon_bidens:0.0856690372,((Mesoplodon_carlhubbsi:0.0813316633,((Mesoplodon_densirostris:0.0731339970,Mesoplodon_stejnegeri:0.0804046276)100:0.0192956528,Mesoplodon_grayi:0.0827106793)100:0.0250490260)32:0.0006218383,((Mesoplodon_europaeus:0.0774189154,Mesoplodon_mirus:0.0931301255)95:0.0092001477,Mesoplodon_ginkgodens:0.0905977104)99:0.0109001530)68:0.0066123617)100:0.0178677072)97:0.0092819251,Indopacetus_pacificus:0.1154371788)95:0.0075018550,Ziphius_cavirostris:0.1030086335)100:0.0184944284);"
+
+tree <- read.tree(text = tree_text)
+
+# Root
+tree_rooted <- root(
+  tree,
+  outgroup = "Physeter_macrocephalus",
+  resolve.root = TRUE
+)
+
+tree_rooted$node.label <- ifelse(
+  tree_rooted$node.label == "Root", "", tree_rooted$node.label
+  )
+
+# Plot
+figS3 <- ggtree(tree_rooted) +
+  geom_tiplab(aes(label = gsub("_", " ", label)),
+    fontface = "italic", size = 4) +
+  geom_nodelab(
+    aes(label = label),
+    hjust = -0.2,
+    size = 3, color = "red") +
+  scale_x_continuous(lim = c(0, 0.45)) +
+  theme_tree2()
+
+print(figS3)
+
+```
+
