@@ -42,6 +42,42 @@ python /hb/home/snbogan/BUSCO_phylogenomics/BUSCO_phylogenomics.py \
 
 ```
 
+Create nucleotide gene trees for quibl
+
+
+
+```{bash}
+
+#!/bin/bash
+#SBATCH --job-name=bw_busco_phy_nt
+#SBATCH --account=pi-jkoc
+#SBATCH --partition=lab-colibri
+#SBATCH --qos=pi-jkoc
+#SBATCH --time=3-00:00:00
+#SBATCH --mail-user=snbogan@ucsc.edu
+#SBATCH --mail-type=ALL
+#SBATCH --output=bw_busco_phy_nt.out
+#SBATCH --error=bw_busco_phy_nt.err
+#SBATCH --ntasks=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=20G
+
+# Activate BUSCO_phylogenomics conda env
+module load miniconda3
+conda activate /hb/home/snbogan/BUSCO_phylogenomics_supp
+
+# Go to working directory with busco outputs for each species (remove ziphius)
+cd /groups/kelley_training/emma/beaked_whale/bwbusco/phylo/busco_results/
+
+# Run pipeline command
+python /hb/home/snbogan/BUSCO_phylogenomics/BUSCO_phylogenomics.py \
+ -i for_trees -o /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phy_nt \
+ -t 8 --gene_trees_only --nt
+
+```
+
+
 IQTree tree
 
 ```{bash}
@@ -115,9 +151,17 @@ calibrations <- c(
   paste0("[&calibration=uniform(11,13)]"),     
 # Delphinidae https://academic.oup.com/sysbio/article/57/6/857/1733993
 
-  paste0("[&calibration=uniform(23.7,30)]")    
-# Odontoceti (root) https://link.springer.com/article/10.1186/1471-2148-9-20?utm_source=chatgpt.com
+# Ziphiidae and delphiidae 13.2 - 15: https://www.tandfonline.com/doi/abs/10.1671/0272-4634%282006%2926%5B182%3AAMANPB%5D2.0.CO%3B2
+
+# Crown of zihpiidae 8.9 - 9.9: https://fr.copernicus.org/articles/21/11/2018/
+
+  paste0("[&calibration=uniform(26.5,33.9)]")    
+# Odontoceti (root) https://peerj.com/articles/15576/ https://www.nature.com/articles/nature13086?
 )
+
+
+# Other odontoceti root mrca calibration: https://link.springer.com/article/10.1186/1471-2148-9-20
+# Mesoplodon slangkopi https://www.researchgate.net/publication/244994923_Beaked_whale_mysteries_revealed_by_seafloor_fossils_trawled_off_South_Africa 2.6 - 16 mya
 
 names(calibrations) <- c(mesoplodon_node, delphinidae_node, odontoceti_node)
 
@@ -170,7 +214,7 @@ iqtree3 -s SUPERMATRIX.phylip -m LG+G4+C60 -te bw_calibrated_tree.nwk \
 # Manually edit .ctl file to remove hessian and check mark parameters
 # Manually change iqtree3_relaxed.mcmctree.hessian name to in.BV
 # Manually append 'print = 2    * 1: normal output; 2: print 95% HPD intervals' to end
-mcmctree iqtree3_relaxed.mcmctree.ctl
+# mcmctree iqtree3_relaxed.mcmctree.ctl
 
 ```
 
@@ -182,14 +226,14 @@ library(treeio)
 library(ggtree)
 library(tidyverse)
 
-# Newick of time tree with HPD intervals
-newick <- "((((((Mesoplodon_carlhubbsi: 4.816816, Mesoplodon_densirostris: 4.816816) [&95%HPD={3.48684, 6.17159}]: 0.811428, Mesoplodon_mirus: 5.628244) [&95%HPD={4.39252, 6.93368}]: 1.416063, Mesoplodon_bidens: 7.044307) [&95%HPD={5.58362, 8.46641}]: 1.189730, Hyperoodon_ampullatus: 8.234037) [&95%HPD={7.15748, 9.32608}]: 1.499265, Tursiops_truncatus: 9.733302) [&95%HPD={8.52722, 10.9291}]: 14.668515, Physeter_macrocephalus: 24.401818) [&95%HPD={23.0759, 26.4451}];"
+# seed 124 exact slow likelihood
+newick <- "(((((Mesoplodon_bidens: 5.352519, Mesoplodon_mirus: 5.352519) [&95%HPD={0.315155, 12.7152}]: 8.591939, (Mesoplodon_carlhubbsi: 5.359953, Mesoplodon_densirostris: 5.359953) [&95%HPD={0.0768756, 12.3825}]: 8.584505) [&95%HPD={8.03208, 21.2161}]: 0.850157, Hyperoodon_ampullatus: 14.794615) [&95%HPD={8.76751, 21.8767}]: 2.182258, Tursiops_truncatus: 16.976874) [&95%HPD={11.3299, 23.191}]: 9.418678, Physeter_macrocephalus: 26.395551) [&95%HPD={23.5705, 29.8455}];"
 
 # Create tree object
 tree <- read.beast.newick(textConnection(newick))
 
-# Add bootsrap support
-tree@data$bootstrap <- c(100, 87, 100, 100, 100, NA)
+# Add bootstrap support
+tree@data$bootstrap <- c(100, 100, 100, 100, NA, NA)
 
 # Create tree
 p <- ggtree(tree, color = "white")
@@ -202,22 +246,7 @@ p$data$time_bp <- tree_height - p$data$x
 
 # Plot time tree
 time_tree_plot <- p + 
-  geom_tree(aes(x = time_bp)) +
-  scale_x_reverse(
-    limits = c(28, -7),
-    breaks = seq(0, 28, by = 4),
-    labels = abs
-  ) +
-  theme_tree2() +
-  theme(
-    axis.title.x = element_text(size = 20),   # x-axis title size
-    axis.text.x = element_text(size = 16),                  # x-axis tick labels
-    axis.line.x = element_line(size = 1),
-    axis.ticks.length = unit(0.2, "cm"),
-    axis.ticks = element_line(size = 1)) +
-  labs(x = "Years before present (mya)")
-
-time_tree_plot <- time_tree_plot + geom_segment(
+  geom_segment(
     aes(
       x = as.numeric(sapply(`0.95HPD`, `[`, 1)),
       xend = as.numeric(sapply(`0.95HPD`, `[`, 2)),
@@ -229,8 +258,23 @@ time_tree_plot <- time_tree_plot + geom_segment(
     color = "gray",
     alpha = 0.75
   ) +
+  geom_tree(aes(x = time_bp)) +
+  scale_x_reverse(
+    limits = c(30, -10),
+    breaks = seq(0, 30, by = 5),
+    labels = abs
+  ) +
+  theme_tree2() +
+  theme(
+    axis.title.x = element_text(size = 20),
+    axis.text.x = element_text(size = 16),
+    axis.line.x = element_line(size = 1),
+    axis.ticks.length = unit(0.2, "cm"),
+    axis.ticks = element_line(size = 1)
+  ) +
+  labs(x = "Years before present (mya)") +
   geom_tiplab(
-    offset = 25,
+    offset = 27,
     aes(label = gsub("_", " ", label)),
     fontface = "italic"
   ) +
@@ -241,9 +285,74 @@ time_tree_plot <- time_tree_plot + geom_segment(
     size = 3
   )
 
+# ---- Add black circles for nodes ----
+# Root node
+# Convert beast tree to phylo
+tree_phylo <- as.phylo(tree)
+
+# MRCA nodes
+root_node <- MRCA(tree_phylo, c("Physeter_macrocephalus", "Mesoplodon_carlhubbsi"))
+tursiops_mrca <- MRCA(tree_phylo, c("Tursiops_truncatus", "Mesoplodon_carlhubbsi"))
+hyperoodon_mrca <- MRCA(tree_phylo, c("Hyperoodon_ampullatus", "Mesoplodon_carlhubbsi"))
+
+# Now add circles in ggtree
+time_tree_plot <- time_tree_plot +
+  geom_point(
+    data = p$data %>% filter(node %in% c(root_node, tursiops_mrca, hyperoodon_mrca)),
+    aes(x = time_bp, y = y),
+    size = 3, color = "black"
+  ) + scale_x_reverse(
+    limits = c(30, -10),
+    breaks = seq(0, 30, by = 5),
+    labels = abs
+  )
+
+# ---- Add introgression event ----
+d <- time_tree_plot$data
+
+# Get tip rows
+mirus_tip <- d %>% filter(label == "Mesoplodon_mirus")
+carl_tip  <- d %>% filter(label == "Mesoplodon_carlhubbsi")
+
+# Get parent nodes (their divergence points)
+mirus_node <- d %>% filter(node == mirus_tip$parent)
+
+# Define introgression time: 2 mya after mirus speciation
+intro_time <- mirus_node$time_bp - 2.07078107116
+
+# x position (correct already)
+x_intro <- intro_time
+
+# y positions = actual branch tips
+y_mirus <- mirus_tip$y
+y_carl  <- carl_tip$y
+
+# ---- Add vertical introgression line ----
+time_tree_plot <- time_tree_plot +
+  geom_segment(
+    aes(x = x_intro,
+        xend = x_intro,
+        y = y_carl,
+        yend = y_mirus),
+    color = "red",
+    arrow = arrow(length = unit(0.03, "npc")),
+    linewidth = 0.75,
+    lty = 1
+  ) +
+  annotate(
+    "text",
+    x = x_intro - 1.5,
+    y = (y_carl + y_mirus)/2,
+    label = "0.187",
+    color = "red",
+    angle = 0,
+    size = 4
+  )
+
 time_tree_plot
 
 ```
+
 
 Add occurrence and He data to tree
 
@@ -333,6 +442,271 @@ comb_tree
 # Export final plot as png
 ggsave("comb_tree.png", plot = comb_tree, width = 14, height = 8, dpi = 600)
 
+
+```
+
+```{r}
+
+tree_file <- "ALL.filtered.tree_no_poly_non0.tree"
+
+# taxa of interest
+taxa <- c("mirus-busco","bw_scaffold2-busco","dens-busco")
+
+# species pairs
+pairs <- list(
+  c("mirus-busco","bw_scaffold2-busco"),
+  c("mirus-busco","dens-busco"),
+  c("bw_scaffold2-busco","dens-busco")
+)
+
+pair_names <- c(
+  "mirus-hubbs",
+  "mirus-dens",
+  "bw_scaffold2-busco"
+)
+
+pair_labels <- sapply(pairs, function(x) paste(x, collapse = "-"))
+
+# -----------------------------
+# Read gene trees
+# -----------------------------
+cat("Reading trees...\n")
+trees <- read.tree(tree_file)
+
+cat(length(trees),"trees loaded\n")
+
+# -----------------------------
+# Function to compute coalescence time
+# -----------------------------
+coalescence_time <- function(tree, tip1, tip2){
+
+  # ensure taxa exist
+  if(!(tip1 %in% tree$tip.label) | !(tip2 %in% tree$tip.label)){
+    return(NA)
+  }
+
+  # pairwise patristic distance
+  d <- cophenetic.phylo(tree)
+
+  # coalescence time = half pairwise distance
+  return(d[tip1,tip2] / 2)
+}
+
+# -----------------------------
+# Extract times from all trees
+# -----------------------------
+results <- list()
+
+for(i in seq_along(trees)){
+
+  tree <- trees[[i]]
+
+  # skip trees missing taxa
+  if(!all(taxa %in% tree$tip.label)){
+    next
+  }
+
+  times <- sapply(seq_along(pairs), function(j){
+    coalescence_time(tree, pairs[[j]][1], pairs[[j]][2])
+  })
+
+  results[[i]] <- data.frame(
+  gene_tree = i,
+  pair = pair_labels,
+  coalescence_time = times
+)
+
+  results[[length(results)+1]] <- df
+}
+
+results <- bind_rows(results)
+
+cat("Trees retained:",length(unique(results$gene_tree)),"\n")
+
+# -----------------------------
+# Save table
+# -----------------------------
+write.csv(results,
+          "hubbs_coalescence_times.csv",
+          row.names = FALSE)
+
+# -----------------------------
+# Plot violin + boxplot
+# -----------------------------
+p1 <- ggplot(filter(results, pair %in% 
+                      c("mirus-busco-bw_scaffold2-busco", 
+                        "mirus-busco-dens-busco", 
+                        "bw_scaffold2-busco-dens-busco")),
+             aes(x = coalescence_time)) +
+  geom_density(fill = "gray", color = "black") +
+  facet_wrap(~pair, scales = "free_x", ncol = 1) +
+  theme_classic(base_size = 20) +
+  labs(
+    x = "",
+    y = "Coalescence time (branch length)",
+  )
+
+ggsave("coalescence_dens.png", p1, width = 12, height = 12)
+
+cat("Finished.\n")
+
+```
+
+W internal branch lengths
+
+```{r}
+
+library(ape)
+library(tidyverse)
+library(mixtools)
+
+tree_file <- "ALL.tree"
+
+# define triplet
+A <- "mirus-busco"
+B <- "dens-busco"
+C <- "bw_scaffold2-busco"
+
+trees <- read.tree(tree_file)
+
+# Extract topology + internal branch
+get_triplet_data <- function(tree){
+  if(!all(c(A,B,C) %in% tree$tip.label)) return(NULL)
+  
+  d <- cophenetic(tree)
+  tAB <- d[A,B]/2
+  tAC <- d[A,C]/2
+  tBC <- d[B,C]/2
+  
+  pair <- names(sort(c(AB=tAB, AC=tAC, BC=tBC)))[1]
+  t_all <- max(c(tAB,tAC,tBC))
+  t_pair <- switch(pair, AB=tAB, AC=tAC, BC=tBC)
+  
+  data.frame(
+    topology=pair,
+    internal_branch = t_all - t_pair
+  )
+}
+
+results <- bind_rows(lapply(trees,get_triplet_data))
+cat("Total loci:", nrow(results), "\n")
+
+# ILS-only: single exponential
+fit_ils <- function(x){
+  lambda <- 1/mean(x)
+  loglik <- sum(dexp(x, lambda, log=TRUE))
+  k <- 1
+  bic <- -2*loglik + k*log(length(x))
+  list(lambda=lambda, loglik=loglik, bic=bic)
+}
+
+# ILS + introgression: 2-component exponential mixture
+fit_introgression <- function(x){
+  # negative log-likelihood for mixture
+  nll <- function(par){
+    pi <- 1/(1+exp(-par[1]))  # transform to 0-1
+    lambda1 <- exp(par[2])
+    lambda2 <- exp(par[3])
+    
+    dens <- pi*dexp(x, lambda1) + (1-pi)*dexp(x, lambda2)
+    -sum(log(dens + 1e-12)) # avoid log(0)
+  }
+  
+  init <- c(0, log(1/mean(x)), log(2/mean(x)))
+  opt <- optim(init, nll)
+  
+  pi <- 1/(1+exp(-opt$par[1]))
+  lambda1 <- exp(opt$par[2])
+  lambda2 <- exp(opt$par[3])
+  
+  loglik <- -opt$value
+  k <- 3
+  bic <- -2*loglik + k*log(length(x))
+  
+  list(pi=pi, lambda1=lambda1, lambda2=lambda2, loglik=loglik, bic=bic)
+}
+
+# Run test per topology
+topologies <- unique(results$topology)
+output <- list()
+
+for(topo in topologies){
+  x <- results$internal_branch[results$topology==topo]
+  if(length(x) < 2) next
+  
+  ils <- fit_ils(x)
+  intro <- fit_introgression(x)
+  deltaBIC <- intro$bic - ils$bic
+  
+  output[[topo]] <- data.frame(
+    topology = topo,
+    loci = length(x),
+    lambda_ILS = ils$lambda,
+    pi_introgression = intro$pi,
+    lambda_intro_1 = intro$lambda1,
+    lambda_intro_2 = intro$lambda2,
+    BIC_ILS = ils$bic,
+    BIC_introgression = intro$bic,
+    deltaBIC = deltaBIC
+  )
+}
+
+quibl_results <- bind_rows(output)
+print(quibl_results)
+write.csv(quibl_results, "quibl_results.csv", row.names=FALSE)
+
+# -----------------------------
+# Plot histogram per topology
+# -----------------------------
+p1 <- ggplot(results, aes(internal_branch)) +
+  geom_histogram(aes(y=after_stat(density)),
+                 bins=100, fill="grey70") +
+  geom_density(color="black") +
+  facet_wrap(~topology) +
+  theme_classic(base_size = 20) +
+  scale_x_continuous(lim = c(0,0.04)) +
+  labs(x="Internal branch length",
+       y="Density")
+
+ggsave("coalescence_dens.png", p1, width = 12, height = 6)
+
+# Summarize topologies fitting introgression vs ILS
+quibl_df <- data.frame(
+  topology = c("AB","BC","AC"),
+  loci = c(3541, 4184, 4117),
+  pi_introgression = c(0.2294575,0.1425812,0.1933402)
+)
+
+# number of introgressed loci per topology
+quibl_df <- quibl_df %>%
+  mutate(introgressed_loci = loci * pi_introgression,
+         ils_loci = loci * (1 - pi_introgression))
+
+quibl_df
+
+# quibl_df
+#   topology loci pi_introgression introgressed_loci ils_loci
+# 1       AB 3541        0.2294575          812.5090 2728.491
+# 2       BC 4184        0.1425812          596.5597 3587.440
+# 3       AC 4117        0.1933402          795.9816 3321.018
+
+```
+
+```{r}
+
+awk '
+/^>/ {
+ if (seqlen) {sum += seqlen; count++}
+ seqlen = 0
+ next
+}
+{
+ seqlen += length($0)
+}
+END {
+ if (seqlen) {sum += seqlen; count++}
+ print sum / count
+}' *.faa
 
 ```
 

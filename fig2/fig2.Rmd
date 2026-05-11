@@ -22,10 +22,236 @@ library(ggtree)
 
 ## Time tree
 
+Beast2 tree for mcc and hpd
+
 ```{r}
 
-# seed 124 exact slow likelihood
-newick <- "(((((Mesoplodon_bidens: 5.352519, Mesoplodon_mirus: 5.352519) [&95%HPD={0.315155, 12.7152}]: 8.591939, (Mesoplodon_carlhubbsi: 5.359953, Mesoplodon_densirostris: 5.359953) [&95%HPD={0.0768756, 12.3825}]: 8.584505) [&95%HPD={8.03208, 21.2161}]: 0.850157, Hyperoodon_ampullatus: 14.794615) [&95%HPD={8.76751, 21.8767}]: 2.182258, Tursiops_truncatus: 16.976874) [&95%HPD={11.3299, 23.191}]: 9.418678, Physeter_macrocephalus: 26.395551) [&95%HPD={23.5705, 29.8455}];"
+# Load libraries
+library(ape)
+library(phangorn)
+library(phytools)
+library(ggtree)
+library(ggplot2)
+library(dplyr)
+library(coda)
+
+# Read trees
+trees <- read.nexus(
+  "~/Documents/GitHub/Beaked-Whale/time_tree/beast2/bw_beast2_standard-SUPERMATRIX.trees"
+)
+
+mcc_tree <- read.newick("~/Documents/GitHub/Beaked-Whale/time_tree/beast2/bw_meanheights.newick")
+
+# Compute MCC tree
+# mcc_tree <- phangorn::mcc(trees)
+
+# Write mcc tree
+# write.tree(mcc_tree, file = "~/Documents/GitHub/Beaked-Whale/time_tree/beast2/beast2_mcc.tree")
+
+# Manually edit the mcc tree with hpd intervals below
+
+# Optional densitree
+phangorn::densiTree(
+  x = trees,
+  consensus = mcc_tree
+)
+
+# 3. Base ggtree object
+p <- ggtree(mcc_tree, color = "white")
+
+tree_df <- p$data
+
+# 4. Tree height
+tree_height <- max(tree_df$x, na.rm = TRUE)
+
+# 5. Convert coordinates to time-before-present
+tree_df$time_bp <- tree_height - tree_df$x
+
+# 6. Identify internal nodes
+internal_nodes <- tree_df %>%
+  filter(!isTip) %>%
+  pull(node)
+
+# 7. Calculate posterior divergence distributions
+hpd_list <- list()
+
+for (node in internal_nodes) {
+
+  # descendant tips defining node
+  tips <- extract.clade(
+    mcc_tree,
+    node = node
+  )$tip.label
+
+  # node y-position
+  node_y <- tree_df$y[
+    tree_df$node == node
+  ]
+
+  # posterior ages
+  ages <- sapply(trees, function(tr) {
+
+    mrca <- getMRCA(tr, tips)
+
+    if (is.null(mrca))
+      return(NA)
+
+    bt <- branching.times(tr)
+
+    if (as.character(mrca) %in% names(bt)) {
+
+      bt[[as.character(mrca)]]
+
+    } else {
+
+      NA
+    }
+  })
+
+  ages <- ages[
+    !is.na(ages) &
+      is.finite(ages)
+  ]
+
+  if (length(ages) < 10)
+    next
+
+  # median
+  median_age <- median(ages)
+
+  # empirical 95% interval
+  hpd <- quantile(
+    ages,
+    probs = c(0.025, 0.975),
+    na.rm = TRUE
+  )
+
+  hpd_list[[as.character(node)]] <- data.frame(
+    node = node,
+    median_age = median_age,
+    hpd_lower = hpd[1],
+    hpd_upper = hpd[2],
+    y = node_y
+  )
+}
+
+hpd_df <- bind_rows(hpd_list)
+
+hpd_df
+
+# Create annotated tree
+# Create lookup table
+hpd_lookup <- hpd_df %>%
+  mutate(
+    label = paste0(
+      "[&95%HPD={",
+      round(hpd_lower, 6),
+      ", ",
+      round(hpd_upper, 6),
+      "}]"
+    )
+  )
+
+# Recursive function to build annotated Newick string
+build_annotated_newick <- function(tree, node, parent_height = NULL) {
+
+  n_tips <- length(tree$tip.label)
+
+  # tip node
+  if (node <= n_tips) {
+
+    edge_idx <- which(tree$edge[,2] == node)
+
+    branch_length <- tree$edge.length[edge_idx]
+
+    return(
+      paste0(
+        tree$tip.label[node],
+        ":",
+        format(branch_length, digits = 10)
+      )
+    )
+  }
+
+  # descendants
+  children <- tree$edge[
+    tree$edge[,1] == node,
+    2
+  ]
+
+  child_strings <- sapply(
+    children,
+    function(ch)
+      build_annotated_newick(tree, ch)
+  )
+
+  subtree <- paste0(
+    "(",
+    paste(child_strings, collapse = ","),
+    ")"
+  )
+
+  # add HPD annotation if available
+  hpd_row <- hpd_lookup %>%
+    filter(node == !!node)
+
+  if (nrow(hpd_row) > 0) {
+    subtree <- paste0(
+      subtree,
+      " ",
+      hpd_row$label
+    )
+  }
+
+  # add branch length except for root
+  root_node <- n_tips + 1
+
+  if (node != root_node) {
+
+    edge_idx <- which(tree$edge[,2] == node)
+
+    branch_length <- tree$edge.length[edge_idx]
+
+    subtree <- paste0(
+      subtree,
+      ":",
+      format(branch_length, digits = 10)
+    )
+  }
+
+  subtree
+}
+
+# Build annotated tree text
+root_node <- length(mcc_tree$tip.label) + 1
+
+annotated_tree <- paste0(
+  build_annotated_newick(
+    mcc_tree,
+    root_node
+  ),
+  ";"
+)
+
+# Write to file
+writeLines(
+  annotated_tree,
+  "~/Documents/GitHub/Beaked-Whale/time_tree/beast2/beast2_mcc_hpd.tree"
+)
+
+# Print result
+cat(annotated_tree)
+```
+
+MCMCTree
+
+```{r}
+
+# mcctree seed 124 exact slow likelihood
+# newick <- "(((((Mesoplodon_bidens: 5.352519, Mesoplodon_mirus: 5.352519) [&95%HPD={0.315155, 12.7152}]: 8.591939, (Mesoplodon_carlhubbsi: 5.359953, Mesoplodon_densirostris: 5.359953) [&95%HPD={0.0768756, 12.3825}]: 8.584505) [&95%HPD={8.03208, 21.2161}]: 0.850157, Hyperoodon_ampullatus: 14.794615) [&95%HPD={8.76751, 21.8767}]: 2.182258, Tursiops_truncatus: 16.976874) [&95%HPD={11.3299, 23.191}]: 9.418678, Physeter_macrocephalus: 26.395551) [&95%HPD={23.5705, 29.8455}];"
+
+# Beast2 seed 666 mcc w hpd intervals
+newick <- "(((Hyperoodon_ampullatus:11.41003424,((Mesoplodon_bidens:6.627812644,Mesoplodon_mirus:6.627812644) [&95%HPD={5.967848, 7.216449}]:0.9966596703,(Mesoplodon_carlhubbsi:6.45774087,Mesoplodon_densirostris:6.45774087) [&95%HPD={5.829549, 7.044806}]:1.166731445) [&95%HPD={6.872718, 8.312522}]:3.78556193) [&95%HPD={10.29046, 12.441869}]:14.86412783,Tursiops_truncatus:26.27416208) [&95%HPD={23.706985, 28.686461}]:2.034166466,Physeter_macrocephalus:28.30832854) [&95%HPD={25.551817, 30.896269}];"
 
 # Create tree object
 tree <- read.beast.newick(textConnection(newick))
@@ -58,7 +284,7 @@ time_tree_plot <- p +
   ) +
   geom_tree(aes(x = time_bp), size = 1) +
   scale_x_reverse(
-    limits = c(30, -10),
+    limits = c(32, -12),
     breaks = seq(0, 30, by = 5),
     labels = abs
   ) +
@@ -72,16 +298,16 @@ time_tree_plot <- p +
   ) +
   labs(x = "Years before present (mya)") +
   geom_tiplab(
-    offset = 27,
+    offset = 29,
     aes(label = gsub("_", " ", label)),
     fontface = "italic", size = 4
-  ) +
-  geom_nodelab(
-    aes(label = bootstrap, x = time_bp),
-    hjust = 1.25,
-    nudge_y = .25,
-    size = 4
   )
+  # geom_nodelab(
+  #   aes(label = bootstrap, x = time_bp),
+  #   hjust = 1.66,
+  #   nudge_y = .33,
+  #   size = 4
+  # )
 
 # Annotate calibrated nodes
 tree_phylo <- as.phylo(tree)
@@ -90,16 +316,17 @@ tree_phylo <- as.phylo(tree)
 root_node <- MRCA(tree_phylo, c("Physeter_macrocephalus", "Mesoplodon_carlhubbsi"))
 tursiops_mrca <- MRCA(tree_phylo, c("Tursiops_truncatus", "Mesoplodon_carlhubbsi"))
 hyperoodon_mrca <- MRCA(tree_phylo, c("Hyperoodon_ampullatus", "Mesoplodon_carlhubbsi"))
+mesoplodon_mrca <- MRCA(tree_phylo, c("Mesoplodon_bidens", "Mesoplodon_carlhubbsi"))
 
 # Now add circles in ggtree
 time_tree_plot <- time_tree_plot +
   geom_point(
-    data = p$data %>% filter(node %in% c(root_node, tursiops_mrca, hyperoodon_mrca)),
+    data = p$data %>% filter(node %in% c(root_node, tursiops_mrca, hyperoodon_mrca, mesoplodon_mrca)),
     aes(x = time_bp, y = y),
-    size = 4, color = "black"
+    size = 3, color = "black"
   ) + scale_x_reverse(
-    limits = c(30, -10),
-    breaks = seq(0, 30, by = 5),
+    limits = c(32, -12),
+    breaks = seq(0, 35, by = 5),
     labels = abs
   )
 
@@ -111,17 +338,17 @@ ne0 <- ((0.079189 + 0.083285 + 0.080722 + 0.078825 + 0.081957)/5) *
   0.007511/(4*1.12e-8)
 
 # X intercept of introgression branch:2 x Ne x coalescence time x gen time
-introgression_x <- (2 * ne0) * 16.28049335 * 21.5 / 1e6
+introgression_x <- (2 * 35045) * .8130301670567519 * 21.5 / 1e6
 
 # Get tip rows
 mirus_tip <- d %>% filter(label == "Mesoplodon_mirus")
 carl_tip  <- d %>% filter(label == "Mesoplodon_carlhubbsi")
 
 # Find MRCA of M. mirus and M. carlhubbsi
-mrca_mirus_carl <- MRCA(tree_phylo, c("Mesoplodon_mirus", "Mesoplodon_carlhubbsi"))
+mrca_mirus_carl <- MRCA(tree_phylo, c("Mesoplodon_mirus", "Mesoplodon_bidens"))
 
 # Get MRCA time in years before present
-mrca_time_bp <- d %>% filter(node == mrca_mirus_carl) %>% pull(time_bp)
+mrca_time_bp <- 6.990864961
 
 # Define introgression x-position
 x_intro <- mrca_time_bp - introgression_x
@@ -167,11 +394,11 @@ recomb_rate <- 1.133       # cM / Mb
 gen_length <- 21.5 
 
 # Home brewed roh calls
-hubbs_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/hubbs/hubbs_roh_lengths.txt")
-appu_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/appu/appu_roh_lengths.txt")
-bidens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/bidens/bidens_roh_lengths.txt")
-dens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/dens/dens_roh_lengths.txt")
-mirus_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/mirus/mirus_roh_lengths.txt")
+hubbs_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/hubbs/hubbs_roh_filt_lengths.txt")
+appu_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/appu/appu_roh_filt_lengths.txt")
+bidens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/bidens/bidens_roh_filt_lengths.txt")
+dens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/dens/dens_roh_filt_lengths.txt")
+mirus_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/mirus/mirus_roh_filt_lengths.txt")
 
 # Filter for >= 1 Mb
 hubbs_roh <- filter(hubbs_roh, V4 >= 1e5)
