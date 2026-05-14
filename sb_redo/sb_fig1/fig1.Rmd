@@ -200,22 +200,36 @@ fig1b
 
 # Annotate completeness
 for(i in rev(seq_along(levels(my_species)))) {
+
   detailed_values <- my_values[my_species == levels(my_species)[i]]
   total_buscos <- sum(detailed_values)
 
   fig1b <- fig1b +
-    annotate("text",
-             label = paste("C:", detailed_values[1] + detailed_values[2],
-                           " [S:", detailed_values[1], ", D:", detailed_values[2],
-                           "], F:", detailed_values[3],
-                           ", M:", detailed_values[4],
-                           ", n:", total_buscos, sep=""),
-             y = 3, x = i, size = 3,
-             colour = "black", hjust = 0, family = my_family)
+    annotate(
+      "text",
+      label = paste0(
+        "C:", detailed_values[1] + detailed_values[2],
+        " [S:", detailed_values[1],
+        ", D:", detailed_values[2],
+        "], F:", detailed_values[3],
+        ", M:", detailed_values[4],
+        ", n:", total_buscos
+      ),
+      y = 2,          # place just beyond bar end
+      x = i,
+      size = 3,
+      colour = "black",
+      hjust = 0
+    )
 }
 
-fig1b
+fig1b <- fig1b +
+  coord_flip(clip = "off") +
+  theme(
+    plot.margin = margin(5.5, 10, 5.5, 5.5)
+  )
 
+fig1b
 ```
 
 Make panel
@@ -227,9 +241,9 @@ library(ggpubr)
 fig1 <- ggarrange(fig1a, fig1b,
                   labels = c("A", "B"),
                   ncol = 2, nrow = 1,
-                  heights = c(1,1),
-                  font.label = list(size = 20),
-                  align = "h")
+                  widths = c(0.95,1),
+                  align = "h",
+                  font.label = list(size = 20))
 
 ggsave("fig1.png", plot = fig1, width = 12, height = 7, dpi = 600)
 
