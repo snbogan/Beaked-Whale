@@ -20,7 +20,7 @@ cd /groups/kelley_training/emma/beaked_whale/sb_redo/sb_annot/liftoff/
 # Run liftoff of hap 1, which previously failed
 liftoff \
     -g /groups/kelley_training/emma/beaked_whale/sb_redo/sb_annot/liftoff/GCF_025265405.1_mMesDen1_primary_haplotype_genomic.gff \
-    -o hap2_scaffolds_final00000000_liftoff \
+    -o hap1_scaffolds_final00000000_liftoff \
     -u hap1_redo_unmapped \
     -p "${SLURM_CPUS_PER_TASK}" \
     -copies \
