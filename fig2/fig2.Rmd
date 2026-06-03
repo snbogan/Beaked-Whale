@@ -241,6 +241,7 @@ writeLines(
 
 # Print result
 cat(annotated_tree)
+
 ```
 
 MCMCTree
@@ -251,7 +252,7 @@ MCMCTree
 # newick <- "(((((Mesoplodon_bidens: 5.352519, Mesoplodon_mirus: 5.352519) [&95%HPD={0.315155, 12.7152}]: 8.591939, (Mesoplodon_carlhubbsi: 5.359953, Mesoplodon_densirostris: 5.359953) [&95%HPD={0.0768756, 12.3825}]: 8.584505) [&95%HPD={8.03208, 21.2161}]: 0.850157, Hyperoodon_ampullatus: 14.794615) [&95%HPD={8.76751, 21.8767}]: 2.182258, Tursiops_truncatus: 16.976874) [&95%HPD={11.3299, 23.191}]: 9.418678, Physeter_macrocephalus: 26.395551) [&95%HPD={23.5705, 29.8455}];"
 
 # Beast2 seed 666 mcc w hpd intervals
-newick <- "(((Hyperoodon_ampullatus:11.41003424,((Mesoplodon_bidens:6.627812644,Mesoplodon_mirus:6.627812644) [&95%HPD={5.967848, 7.216449}]:0.9966596703,(Mesoplodon_carlhubbsi:6.45774087,Mesoplodon_densirostris:6.45774087) [&95%HPD={5.829549, 7.044806}]:1.166731445) [&95%HPD={6.872718, 8.312522}]:3.78556193) [&95%HPD={10.29046, 12.441869}]:14.86412783,Tursiops_truncatus:26.27416208) [&95%HPD={23.706985, 28.686461}]:2.034166466,Physeter_macrocephalus:28.30832854) [&95%HPD={25.551817, 30.896269}];"
+newick <- "(((Hyperoodon_ampullatus:9.306732361,((Mesoplodon_bidens:5.995075849,Mesoplodon_mirus:5.995075849) [&95%HPD={5.316214, 6.604353}]:0.682406471,(Mesoplodon_carlhubbsi:5.157703172,Mesoplodon_densirostris:5.157703172) [&95%HPD={4.542589, 5.677607}]:1.519779148) [&95%HPD={5.927262, 7.351332}]:2.629250041) [&95%HPD={8.251017, 10.258195}]:12.64419333,Tursiops_truncatus:21.95092569) [&95%HPD={19.439043, 24.199512}]:6.523187788,Physeter_macrocephalus:28.47411347) [&95%HPD={25.353993, 31.463224}];"
 
 # Create tree object
 tree <- read.beast.newick(textConnection(newick))
@@ -316,12 +317,11 @@ tree_phylo <- as.phylo(tree)
 root_node <- MRCA(tree_phylo, c("Physeter_macrocephalus", "Mesoplodon_carlhubbsi"))
 tursiops_mrca <- MRCA(tree_phylo, c("Tursiops_truncatus", "Mesoplodon_carlhubbsi"))
 hyperoodon_mrca <- MRCA(tree_phylo, c("Hyperoodon_ampullatus", "Mesoplodon_carlhubbsi"))
-mesoplodon_mrca <- MRCA(tree_phylo, c("Mesoplodon_bidens", "Mesoplodon_carlhubbsi"))
 
 # Now add circles in ggtree
 time_tree_plot <- time_tree_plot +
   geom_point(
-    data = p$data %>% filter(node %in% c(root_node, tursiops_mrca, hyperoodon_mrca, mesoplodon_mrca)),
+    data = p$data %>% filter(node %in% c(root_node, tursiops_mrca, hyperoodon_mrca)),
     aes(x = time_bp, y = y),
     size = 3, color = "black"
   ) + scale_x_reverse(
@@ -348,7 +348,7 @@ carl_tip  <- d %>% filter(label == "Mesoplodon_carlhubbsi")
 mrca_mirus_carl <- MRCA(tree_phylo, c("Mesoplodon_mirus", "Mesoplodon_bidens"))
 
 # Get MRCA time in years before present
-mrca_time_bp <- 6.990864961
+mrca_time_bp <- 5.995075849
 
 # Define introgression x-position
 x_intro <- mrca_time_bp - introgression_x
@@ -520,7 +520,7 @@ fig2_he <- ggplot(
   geom_text(aes(label = floor(he * 1e5) / 1e5), hjust = 1.1, size = 3, color = "white") +
   scale_x_continuous(limits = c(0, 0.0021), breaks = c(0, 0.001, 0.002), 
                      labels = c("0", "0.001", "0.002")) + 
-  labs(x = "He") +
+  labs(x = "Heterozygosity") +
   theme_classic(base_size = 20) +
   theme(
     axis.text.y = element_blank(),
