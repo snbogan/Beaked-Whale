@@ -25,8 +25,8 @@ REF_GFF=/groups/kelley_training/emma/beaked_whale/sb_redo/sb_annot/liftoff/GCF_0
 # Target genomes
 TARGET_GENOMES=(
     "/hb/groups/kelley_training/emma/beaked_whale/newcleanassemblies/primarygenome00000000.fsa"
-    "/hb/home/etashi/lab/beaked_whale/newcleanassemblies/hap1_scaffolds_final00000000.fsa"
-    "/hb/home/etashi/lab/beaked_whale/newcleanassemblies/hap2_scaffolds_final00000000.fsa"
+    "/hb/groups/kelley_training/emma/beaked_whale/newcleanassemblies/hap1_scaffolds_final00000000.fsa"
+    "/hb/groups/kelley_training/emma/beaked_whale/newcleanassemblies/hap2_scaffolds_final00000000.fsa"
 )
 
 TARGET_GENOME=${TARGET_GENOMES[$SLURM_ARRAY_TASK_ID]}
