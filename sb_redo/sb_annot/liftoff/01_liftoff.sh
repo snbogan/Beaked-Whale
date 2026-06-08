@@ -35,9 +35,9 @@ TARGET_GENOME=${TARGET_GENOMES[$SLURM_ARRAY_TASK_ID]}
 GENOME_NAME=$(basename "${TARGET_GENOME}" .fsa)
 
 # Output files
-TARGET_GFF=${GENOME_NAME}_liftoff.gff3
-UNMAPPED=${GENOME_NAME}_unmapped_features.txt
-INTERMEDIATE=${GENOME_NAME}_intermediate
+TARGET_GFF=${GENOME_NAME}_liftoff_nocopies.gff3
+UNMAPPED=${GENOME_NAME}_unmapped_features_nocopies.txt
+INTERMEDIATE=${GENOME_NAME}_intermediate_nocopies
 
 echo "Running Liftoff on ${TARGET_GENOME}"
 
@@ -46,7 +46,6 @@ liftoff \
     -o "${TARGET_GFF}" \
     -u "${UNMAPPED}" \
     -p "${SLURM_CPUS_PER_TASK}" \
-    -copies \
     -polish \
     -dir "${INTERMEDIATE}" \
     "${TARGET_GENOME}" \
