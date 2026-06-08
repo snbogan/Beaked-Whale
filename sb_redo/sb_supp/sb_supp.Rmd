@@ -68,25 +68,25 @@ color_limits <- range(all_logc, na.rm = TRUE)
 
 ### Plot Hap1
 figS1a <- ggplot(h1contacts_sym,
-       aes(x = x, y = y, fill = logc, color = logc)) +
+       aes(x = x * 2, y = y * 2, fill = logc, color = logc)) +
   geom_tile() +
   theme_classic(base_size = 20) +
   scale_fill_viridis_c(name = "log10\ncontacts", limits = color_limits) +
   scale_color_viridis_c(name = "log10\ncontacts", limits = color_limits) +
   scale_y_reverse() +
-  coord_fixed(xlim = c(0, max_coord), ylim = c(max_coord, 0)) +
+  coord_fixed(xlim = c(0, max_coord*2), ylim = c(max_coord*2, 0)) +
   labs(x = "Gb", y = "Gb", title = "Haplotype 1") +
   theme(legend.position = "top")
 
 ### Plot Hap2
 figS1b <- ggplot(h2contacts_sym,
-       aes(x = x, y = y, fill = logc, color = logc)) +
+       aes(x = x * 2, y = y * 2, fill = logc, color = logc)) +
   geom_tile() +
   theme_classic(base_size = 20) +
   scale_fill_viridis_c(name = "log10\ncontacts", limits = color_limits) +
   scale_color_viridis_c(name = "log10\ncontacts", limits = color_limits) +
   scale_y_reverse() +
-  coord_fixed(xlim = c(0, max_coord), ylim = c(max_coord, 0)) +
+  coord_fixed(xlim = c(0, max_coord*2), ylim = c(max_coord*2, 0)) +
   labs(x = "Gb", y = "Gb", title = "Haplotype 2") +
   theme(legend.position = "top")
 
@@ -207,38 +207,30 @@ ggsave(
 
 ```
 
-Figure S3 - Mito tree
+igure S3 - Mito tree
 
 ```{r}
 
-# Emma's mito .treefile
-tree_text <- "(Berardius_bairdii:0.1350975430,(Tursiops_truncatus:0.2613378634,Physeter_macrocephalus:0.3172758393)100:0.0791838351,(((Hyperoodon_ampullatus:0.0929423302,(Mesoplodon_bidens:0.0856690372,((Mesoplodon_carlhubbsi:0.0813316633,((Mesoplodon_densirostris:0.0731339970,Mesoplodon_stejnegeri:0.0804046276)100:0.0192956528,Mesoplodon_grayi:0.0827106793)100:0.0250490260)32:0.0006218383,((Mesoplodon_europaeus:0.0774189154,Mesoplodon_mirus:0.0931301255)95:0.0092001477,Mesoplodon_ginkgodens:0.0905977104)99:0.0109001530)68:0.0066123617)100:0.0178677072)97:0.0092819251,Indopacetus_pacificus:0.1154371788)95:0.0075018550,Ziphius_cavirostris:0.1030086335)100:0.0184944284);"
+# Import rooted mito tree
+mito_tree <- read.tree("mito_rooted.tree")
 
-tree <- read.tree(text = tree_text)
+# Fix tip labels
+mito_tree$tip.label <- gsub("_", " ", mito_tree$tip.label)
 
-# Root
-tree_rooted <- root(
-  tree,
-  outgroup = "Physeter_macrocephalus",
-  resolve.root = TRUE
-)
-
-tree_rooted$node.label <- ifelse(
-  tree_rooted$node.label == "Root", "", tree_rooted$node.label
-  )
-
-# Plot
-figS3 <- ggtree(tree_rooted) +
-  geom_tiplab(aes(label = gsub("_", " ", label)),
-    fontface = "italic", size = 4) +
+# Plot mito tree
+ggtree(mito_tree) +
+  theme_tree2() +
+  geom_tiplab(
+    aes(label = paste0("italic('", label, "')")),
+    parse = TRUE
+  ) +
   geom_nodelab(
-    aes(label = label),
-    hjust = -0.2,
-    size = 3, color = "red") +
-  scale_x_continuous(lim = c(0, 0.45)) +
-  theme_tree2()
+    hjust = -0.15,
+    size = 3,
+    color = "red"
+  ) +
+  scale_x_continuous(lim = c(0, 0.53))
 
-print(figS3)
 
 ```
 

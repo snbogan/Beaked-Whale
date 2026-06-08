@@ -475,11 +475,11 @@ obs_he_df <- data.frame(
     "Physeter macrocephalus"
   ),
   obs = c(52358, 106, 150, 4850, 6437, NA, NA),
-  he = c(.00190271804390130805,
-          .00144833852654823275,
-          .00157070760568519312,
-          .00183082480432786584,
-          .00062949348186148112,
+  he = c(0.001770655,
+         0.001319861,
+         0.001253163,
+         0.001626816,
+         0.000611327,
           NA,
           NA)
 )
@@ -545,7 +545,7 @@ panel_border <- theme(
 
 # ---- Define species prefixes ----
 prefixes <- list(
-  hubbs  = "psmc_out/hubbs.plot.psmc",
+  hubbs  = "psmc_out/hubbs.round-",
   bidens = "psmc_out/bidens.plot.psmc",
   mirus  = "psmc_out/mirus.plot.psmc",
   ampu   = "psmc_out/ampu_R",
@@ -670,6 +670,8 @@ fig2_psmc <- ggplot() +
 fig2_psmc
 
 # What are the most recent Ne's according to psmc?
+filter(boot_df, species == "italic('Mesoplodon carlhubbsi')")
+
 min(
   filter(boot_df, species == "italic('Mesoplodon carlhubbsi')" & 
            time_years < 2e4)$Ne) * 10000 # 272.5158
