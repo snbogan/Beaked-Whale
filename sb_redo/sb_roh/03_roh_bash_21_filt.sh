@@ -19,7 +19,7 @@ HO="/hb/groups/kelley_training/emma/beaked_whale/roh/bcftools_roh/sb_redo_carlhu
 OUT="/hb/groups/kelley_training/emma/beaked_whale/roh/bcftools_roh/sc_roh_manualsb_redo_carlhubbsi_roh_filt_lengths.txt"
 
 # Contig list
-CONTIG_LIST="/groups/kelley_training/emma/beaked_whale/roh/bcftools_roh/sb_redo_carlhubbsi_21_contigs.txt"
+CONTIG_LIST="/groups/kelley_training/emma/beaked_whale/roh/bcftools_roh/hubbs_21_sbredo_contigs_lcl.txt"
 
 # ROH filtering criteria
 MIN_CALLED_SITES=50

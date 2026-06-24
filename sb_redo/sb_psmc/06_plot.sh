@@ -16,7 +16,7 @@
 
 module load psmc
 module load miniconda3
-conda activate gnuplot
+conda activate psmc
 
 PSMC_DIR=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/sb_redo
 

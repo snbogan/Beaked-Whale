@@ -394,13 +394,13 @@ recomb_rate <- 1.133       # cM / Mb
 gen_length <- 21.5 
 
 # Home brewed roh calls
-hubbs_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/hubbs/hubbs_roh_filt_lengths.txt")
+hubbs_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/hubbs/sc_roh_manualsb_redo_carlhubbsi_roh_filt_lengths.txt")
 appu_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/appu/appu_roh_filt_lengths.txt")
 bidens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/bidens/bidens_roh_filt_lengths.txt")
 dens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/dens/dens_roh_filt_lengths.txt")
 mirus_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/mirus/mirus_roh_filt_lengths.txt")
 
-# Filter for >= 1 Mb
+# Filter for >= 100 kb
 hubbs_roh <- filter(hubbs_roh, V4 >= 1e5)
 appu_roh <- filter(appu_roh, V4 >= 1e5)
 bidens_roh <- filter(bidens_roh, V4 >= 1e5)
@@ -430,6 +430,19 @@ all_roh$species <- factor(
   )
 )
 
+# Merge ROH ages with callable genome length (summed length of regions that pass ROH critera for het + hom sites)
+all_roh <- merge(
+  all_roh,
+  data.frame(
+    species = c(
+      "Mesoplodon densirostris",
+      "Mesoplodon carlhubbsi",
+      "Mesoplodon mirus",
+      "Mesoplodon bidens",
+      "Hyperoodon ampullatus"),
+    call_len = c(2532549402, 2485490783, 2617134533, 2265979324, 2435731931)),
+  by = "species")
+
 fig2_roh <- ggplot(
   data = all_roh,
   aes(x = roh_date/1000)) +
@@ -457,6 +470,88 @@ fig2_roh <- ggplot(
 
 fig2_roh
 
+fig2_roh_norm <- ggplot(
+  all_roh,
+  aes(
+    x = roh_date / 1000,
+    weight = (1 / call_len) * 2e9 
+  )
+) +
+  geom_histogram(
+    binwidth = 0.2,
+    color = "black",
+    fill = "gray"
+  ) +
+  theme_classic(base_size = 20) +
+  facet_wrap(. ~ species, ncol = 1) +
+  scale_x_continuous(
+    breaks = seq(0, 10, by = 1),
+    minor_breaks = seq(0, 10, by = 0.5)
+  ) +
+    scale_y_continuous(
+    breaks = seq(0, 100, by = 40),        # adjust upper limit as needed
+    minor_breaks = seq(0, 100, by = 20)
+  ) +
+  
+  theme(
+    strip.background = element_blank(),
+    strip.text = element_text(face = "italic"),
+    panel.grid.major = element_line(color = "gray", size = 0.5),
+    panel.grid.minor = element_line(color = "gray", size = 0.3)
+  ) +
+  labs(x = "ROH age (kya)", y = "Count (adjusted for ROH-callable sites)")
+
+fig2_roh_norm
+
+# Export supplemental roh fig
+ggsave("fig2_roh.png", plot = fig2_roh, width = 12, height = 12, dpi = 600)
+
+# Count ROH calls in each species
+nrow(filter(all_roh, species == "Hyperoodon ampullatus"))
+nrow(filter(all_roh, species == "Mesoplodon bidens"))
+nrow(filter(all_roh, species == "Mesoplodon mirus"))
+nrow(filter(all_roh, species == "Mesoplodon carlhubbsi"))
+nrow(filter(all_roh, species == "Mesoplodon densirostris"))
+
+# Count ROH calls in each species divided by callable length
+nrow(filter(all_roh, species == "Hyperoodon ampullatus")) / (2435731931/1e6)
+nrow(filter(all_roh, species == "Mesoplodon bidens")) / (2265979324/1e6)
+nrow(filter(all_roh, species == "Mesoplodon mirus")) / (2617134533/1e6)
+nrow(filter(all_roh, species == "Mesoplodon carlhubbsi")) / (2485490783/1e6)
+nrow(filter(all_roh, species == "Mesoplodon densirostris")) / (2532549402/1e6)
+
+# Count ROH calls in each species divided by callable length since 2 kya
+nrow(filter(all_roh, species == "Hyperoodon ampullatus" & roh_date < 2000)) / (2435731931/1e6)
+nrow(filter(all_roh, species == "Mesoplodon bidens" & roh_date < 2000)) / (2265979324/1e6)
+nrow(filter(all_roh, species == "Mesoplodon mirus" & roh_date < 2000)) / (2617134533/1e6)
+nrow(filter(all_roh, species == "Mesoplodon carlhubbsi" & roh_date < 2000)) / (2485490783/1e6)
+nrow(filter(all_roh, species == "Mesoplodon densirostris" & roh_date < 2000)) / (2532549402/1e6)
+
+0.05190122 / 0.03247827
+
+## Calculate % change in ROH between 2kya - present and historic max
+# Create the same 0.2-kyr bins used in the histogram
+roh_freq <- all_roh %>%
+  mutate(
+    age_kya = roh_date / 1000,
+    bin = floor(age_kya / 0.2) * 0.2,
+    weight = (1 / call_len) * 2e9
+  ) %>%
+  group_by(species, bin) %>%
+  summarise(freq = sum(weight), .groups = "drop")
+
+roh_change <- roh_freq %>%
+  group_by(species) %>%
+  summarise(
+    recent_mean = mean(freq[bin < 2]),
+    historic_max = max(freq),
+    peak_kya = bin[which.max(freq)],
+    pct_change = 100 * (recent_mean - historic_max) / historic_max,
+    .groups = "drop"
+  )
+
+roh_change
+
 ```
 
 Next, observations and he
@@ -474,12 +569,12 @@ obs_he_df <- data.frame(
     "Tursiops truncatus",
     "Physeter macrocephalus"
   ),
-  obs = c(52358, 106, 150, 4850, 6437, NA, NA),
-  he = c(0.001770655,
-         0.001319861,
-         0.001253163,
-         0.001626816,
-         0.000611327,
+  obs = c(52613, 112, 172, 1082, 4793, NA, NA),
+  he = c(0.0017706549,
+         0.0013131641,
+         0.0012531629,
+         0.0016268164,
+         0.0006113272,
           NA,
           NA)
 )
@@ -638,7 +733,7 @@ boot_df$species <- factor(boot_df$species,
                           levels = names(rename_species),
                           labels = rename_species)
 
-# ---- Plot ----
+# Plot
 fig2_psmc <- ggplot() +
   geom_step(
     data = boot_df,
@@ -726,7 +821,7 @@ fig2a
 library(ggpubr)
 
 fig2b <- ggarrange(
-  fig2_psmc, fig2_roh,
+  fig2_psmc, fig2_roh_norm,
   labels = c("B", "C"),
   font.label = list(size = 20),
   ncol = 2, nrow = 1,
