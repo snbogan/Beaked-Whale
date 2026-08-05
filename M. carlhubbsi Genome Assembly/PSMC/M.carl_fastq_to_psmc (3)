@@ -1,0 +1,1 @@
+fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/noconatam/consensusfq/clean.psmcfa > clean_split.psmcfa
