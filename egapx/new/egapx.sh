@@ -10,7 +10,8 @@
 #SBATCH --cpus-per-task=2 # 2 CPUS per job
 #SBATCH --mem=5GB # memory limit of 5 GB
 
+module load nextflow
 module load miniconda3
-conda activate /hb/home/etashi/envs/egapx
+conda activate /hb/home/etashi/envs/python3.11
 
 python3 /home/etashi/lab/beaked_whale/newegapx/egapx/ui/egapx.py input.yaml -e slurm -w /home/etashi/lab/beaked_whale/newegapx/ -o /home/etashi/lab/beaked_whale/newegapx/hubbs
