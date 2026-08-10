@@ -12,8 +12,5 @@
 
 module load miniconda3
 conda activate /hb/home/etashi/envs/egapx
-module load singularity-ce/singularity-ce.4.1.4
-module load nextflow
-module load git
 
 python3 /home/etashi/lab/beaked_whale/newegapx/egapx/ui/egapx.py input.yaml -e slurm -w /home/etashi/lab/beaked_whale/newegapx/ -o /home/etashi/lab/beaked_whale/newegapx/hubbs
