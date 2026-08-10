@@ -1,0 +1,23 @@
+genome: /home/etashi/lab/beaked_whale/newcleanassemblies/primarygenome00000000.fsa
+short_reads:
+ - - ERR12737296
+   - - /home/etashi/lab/beaked_whale/egapx/sra_download/fastq/ERR12737296_1.fastq
+     - /home/etashi/lab/beaked_whale/egapx/sra_download/fastq/ERR12737296_2.fastq
+ - - ERR1331695
+   - - /home/etashi/lab/beaked_whale/egapx/sra_download/fastq/ERR1331695.fastq
+ - - ERR1331698
+   - - /home/etashi/lab/beaked_whale/egapx/sra_download/fastq/ERR1331695.fastq
+ - - ERR14379134
+   - - /home/etashi/lab/beaked_whale/egapx/sra_download/fastq/ERR14379134_1.fastq 
+     - /home/etashi/lab/beaked_whale/egapx/sra_download/fastq/ERR14379134_2.fastq 
+ - - SRR25888830
+   - - /home/etashi/lab/beaked_whale/egapx/sra_download/fastq/SRR25888830_1.fastq
+     - /home/etashi/lab/beaked_whale/egapx/sra_download/fastq/SRR25888830_2.fastq 
+
+tasks:
+  rnaseq_collapse:
+    rnaseq_collapse: -high-identity 0.8
+  convert_from_bam:
+    sam2asn: -filter 'pct_identity_gap >= 85'
+  star_wnode:
+    star_wnode: -pct-identity 85
