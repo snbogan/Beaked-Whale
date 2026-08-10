@@ -16,4 +16,4 @@ module load singularity-ce/singularity-ce.4.1.4
 module load nextflow
 module load git
 
-python3  /hb/home/etashi/envs/egapx/egapx/ui/egapx.py /home/etashi/lab/beaked_whale/newegapx/input.yaml -e slurm -o hubbs.out
+python3 /home/etashi/lab/beaked_whale/newegapx/egapx/ui/egapx.py input.yaml -e slurm -w /home/etashi/lab/beaked_whale/newegapx/ -o /home/etashi/lab/beaked_whale/newegapx/hubbs
