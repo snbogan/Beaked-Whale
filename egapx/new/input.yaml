@@ -1,4 +1,5 @@
 genome: /home/etashi/lab/beaked_whale/newcleanassemblies/primarygenome00000000.fsa
+taxid: 9758
 short_reads:
  - - ERR12737296
    - - /home/etashi/lab/beaked_whale/egapx/sra_download/fastq/ERR12737296_1.fastq
