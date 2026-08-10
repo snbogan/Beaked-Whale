@@ -13,5 +13,6 @@
 module load nextflow
 module load miniconda3
 conda activate /hb/home/etashi/envs/python3.11
+module load git
 
 python3 /home/etashi/lab/beaked_whale/newegapx/egapx/ui/egapx.py /home/etashi/lab/beaked_whale/newegapx/input.yaml -e slurm -w /home/etashi/lab/beaked_whale/newegapx/ -o /home/etashi/lab/beaked_whale/newegapx/hubbs
