@@ -13,4 +13,4 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/tidk
 
-tidk explore --minimum 5 --maximum 12 --distance 1 /home/etashi/lab/beaked_whale/telomere/primarygenome00000000.fsa > primary.tsv
+tidk explore --minimum 5 --maximum 12 --distance 0.5 /home/etashi/lab/beaked_whale/telomere/primarygenome00000000.fsa > primary.tsv
