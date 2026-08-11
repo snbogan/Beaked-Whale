@@ -13,4 +13,4 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/tidk
 
-tidk plot --tsv /home/etashi/lab/beaked_whale/telomere/tidk_results/primary_TTAGGG_telomeric_repeat_windows.tsv --output beaked_whale_telomeres --height 120 --width 1000
+tidk plot --tsv /home/etashi/lab/beaked_whale/telomere/tidk_results/primary_search_telomeric_repeat_windows.tsv --output beaked_whale_telomeres --height 120 --width 1000
