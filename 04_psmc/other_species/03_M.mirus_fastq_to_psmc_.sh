@@ -24,10 +24,3 @@ fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/m
 
 #Split the psmcfa for bootstrapping
 splitfa mirus.psmcfa > mirus_split.psmcfa
-
-#Run 25 bootstrap replicates using Beta-PSMC
-for i in {1..25}; do
-  echo "Running bootstrap $i"
-  ./beta-psmc -N25 -t15 -r5 -b -p "1+1+1+1+25*2+4+6" \
-    -o mirus.round-$i.psmc mirus_split.psmcfa
-done
