@@ -20,10 +20,10 @@ module load psmc
 #Convert fastq to psmcfa
 fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/appu.fq > appu.psmcfa
 
-# 4. Split the psmcfa for bootstrapping
+#Split the psmcfa for bootstrapping
 splitfa appu.psmcfa > appu_split.psmcfa
 
-# 6. Run 25 bootstrap replicates using Beta-PSMC
+#Run 25 bootstrap replicates using Beta-PSMC
 for i in {1..25}; do
   echo "Running bootstrap $i"
   ./beta-psmc -N25 -t15 -r5 -b -p "1+1+1+1+25*2+4+6" \
