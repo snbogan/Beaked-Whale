@@ -25,9 +25,3 @@ fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/b
 #Split the psmcfa for bootstrapping
 splitfa bidens.psmcfa > bidens_split.psmcfa
 
-# 6. Run 25 bootstrap replicates using Beta-PSMC
-for i in {1..25}; do
-  echo "Running bootstrap $i"
-  ./beta-psmc -N25 -t15 -r5 -b -p "1+1+1+1+25*2+4+6" \
-    -o bidens.round-$i.psmc bidens_split.psmcfa
-done
