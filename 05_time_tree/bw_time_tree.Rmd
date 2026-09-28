@@ -1,0 +1,201 @@
+---
+title: "bw_time_tree"
+author: "Sam Bogan"
+date: "2025-12-13"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Create supermatrix alignment from toothed whale universal sc orthologs
+
+```{bash}
+
+#!/bin/bash
+#SBATCH --job-name=bw_busco_phy
+#SBATCH --account=pi-jkoc
+#SBATCH --partition=lab-colibri
+#SBATCH --qos=pi-jkoc
+#SBATCH --time=3-00:00:00
+#SBATCH --mail-user=snbogan@ucsc.edu
+#SBATCH --mail-type=ALL
+#SBATCH --output=bw_busco_phy.out
+#SBATCH --error=bw_busco_phy.err
+#SBATCH --ntasks=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=20G
+
+# Activate BUSCO_phylogenomics conda env
+module load miniconda3
+conda activate /hb/home/snbogan/BUSCO_phylogenomics_supp
+
+# Go to working directory with busco outputs for each species (remove ziphius)
+cd /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/
+
+# Run pipeline command
+python /hb/home/snbogan/BUSCO_phylogenomics/BUSCO_phylogenomics.py \
+ -i busco_results -o /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics \
+ -t 8
+
+```
+
+Create nucleotide gene trees for quibl and SNaQ
+
+```{bash}
+
+#!/bin/bash
+#SBATCH --job-name=bw_busco_phy_nt
+#SBATCH --account=pi-jkoc
+#SBATCH --partition=lab-colibri
+#SBATCH --qos=pi-jkoc
+#SBATCH --time=3-00:00:00
+#SBATCH --mail-user=snbogan@ucsc.edu
+#SBATCH --mail-type=ALL
+#SBATCH --output=bw_busco_phy_nt.out
+#SBATCH --error=bw_busco_phy_nt.err
+#SBATCH --ntasks=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=20G
+
+# Activate BUSCO_phylogenomics conda env
+module load miniconda3
+conda activate /hb/home/snbogan/BUSCO_phylogenomics_supp
+
+# Go to working directory with busco outputs for each species (remove ziphius)
+cd /groups/kelley_training/emma/beaked_whale/bwbusco/phylo/busco_results/
+
+# Run pipeline command
+python /hb/home/snbogan/BUSCO_phylogenomics/BUSCO_phylogenomics.py \
+ -i for_trees -o /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phy_nt \
+ -t 8 --gene_trees_only --nt
+
+```
+
+IQTree tree
+
+```{bash}
+
+#!/bin/bash
+#SBATCH --account=pi-jkoc
+#SBATCH --partition=lab-colibri
+#SBATCH --qos=pi-jkoc
+#SBATCH --job-name=bw_iqtree_supermatrix
+#SBATCH --time=3-00:00:00
+#SBATCH --mail-user=snbogan@ucsc.edu
+#SBATCH --mail-type=ALL
+#SBATCH --output=bw_iqtree_supermatrix.out
+#SBATCH --error=bw_iqtree_supermatrix.err
+#SBATCH --ntasks=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48GB
+
+# Activate BUSCO_phylogenomics conda env
+module load miniconda3
+conda activate /hb/home/snbogan/BUSCO_phylogenomics_supp
+
+# Go to BUSCO_phylogenomics directory w/ supermatrix alignment
+cd /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/supermatrix/
+
+# Run phyml on supermatrix alignment
+iqtree -s SUPERMATRIX.phylip \
+ -o spermwhale-busco -m TEST -bb 1000 -alrt 1000 -nt 8 --prefix bw_iqtree_supermatrix
+
+```
+
+Quibl input and script
+
+Input .txt file
+
+```text
+[Input]
+treefile: /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/gene_trees_single_copy/ALL.filtered.tree_no_poly.tree
+numdistributions: 2
+likelihoodthresh: 0.01
+numsteps: 10
+gradascentscalar: 0.5
+totaloutgroup: spermwhale-busco
+multiproc: True
+Maxcores:8
+
+
+[Output]
+OutputPath: /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/gene_trees_single_copy/quibl_results/quibl_out.csv
+```
+
+```{bash}
+
+#!/bin/bash
+#SBATCH --account=pi-jkoc
+#SBATCH --partition=lab-colibri
+#SBATCH --qos=pi-jkoc
+#SBATCH --job-name=quibl_skip0
+#SBATCH --output=quibl_skip0.out
+#SBATCH --error=quibl_skip0.err
+#SBATCH --time=7-00:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=30G
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=snbogan@ucsc.edu
+
+# Move to Dsuite repo
+cd /hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/gene_trees_single_copy/
+
+# load modules
+module load miniconda3
+conda activate quibl
+
+# input files
+INPUT=/hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/gene_trees_single_copy/quibl_input.txt
+SPECIES_TREE=/hb/groups/kelley_training/emma/beaked_whale/bwbusco/phylo/output_busco_phylogenomics/supermatrix/bw_iqtree_supermatrix.treefile
+
+echo "Running QuIBL"
+
+python /home/snbogan/QuIBL/QuIBL_skip0.py \
+${INPUT}
+
+echo "QuIBL finished"
+
+### NOTE ###
+
+# The following code was used to filter the gene trees for all tips and sufficient polytomy number
+
+# python - <<'EOF'
+# from ete3 import Tree
+
+# Define expected tip names
+# expected_tips = set(['dens-busco', 'bw_scaffold2-busco', 'ampu-busco', 'spermwhale-busco', 'bottledolph-busco', 'mirus-busco', 'bidens-busco'])
+
+# with open('ALL.tree') as f, open('ALL.filtered.tree','w') as out:
+#     for line in f:
+#         t = Tree(line.strip(), format=1)
+#         if set(t.get_leaf_names()) == expected_tips:
+#             out.write(line)
+# EOF
+
+# python -c "
+# from ete3 import Tree
+# input_file = 'ALL.filtered.tree'
+# output_file = 'ALL.filtered.tree_no_polytomy.txt'
+# trees_to_keep = []
+# with open(input_file) as f:
+#     newick_strings = [line.strip() for line in f if line.strip()]
+# for nw in newick_strings:
+#     try:
+#         t = Tree(nw)
+#         t.expand_polytomies()
+#        trees_to_keep.append(nw)
+#     except Exception:
+#         pass
+# with open(output_file, 'w') as out:
+#     for nw in trees_to_keep:
+#         out.write(nw + '\n')
+# print(f'Kept {len(trees_to_keep)}/{len(newick_strings)} trees.')
+# "
+
+```
+
