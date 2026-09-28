@@ -25,9 +25,6 @@ appufna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Hyperoo
 appubam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/sorted/appu.sorted.bam
 appufq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/appu.fq
 
-densfna=/hb/home/etashi/lab/beaked_whale/bwpsmc/1psmc/dens/GCF_025265405.1/GCF_025265405.1_mMesDen1_primary_haplotype_genomic.fna
-densbam=/hb/home/etashi/lab/beaked_whale/bwpsmc/1psmc/dens/bam/sorted/dens.sorted.bam/dens.sorted.bam
-densfq=/hb/home/etashi/lab/beaked_whale/bwpsmc/1psmc/dens/consensusfq/dens.fq
 
 #bidens 
 bcftools mpileup -Q 30 -q 30 -Ou -f $bidensfna \
@@ -43,8 +40,3 @@ $mirusbam | bcftools call -c -Ov | /hb/software/apps/bcftools/conda3-1.21/bin/vc
 bcftools mpileup -Q 30 -q 30 -Ou -f $appufna \
 $appubam | bcftools call -c -Ov | /hb/software/apps/bcftools/conda3-1.21/bin/vcfutils.pl vcf2fq \
 -d 7 -D 50 -Q 30 > $appufq
-
-#dens
-bcftools mpileup -Q 30 -q 30 -Ou -f $densfna \
-$densba | bcftools call -c -Ov | /hb/software/apps/bcftools/conda3-1.21/bin/vcfutils.pl vcf2fq \
--d 7 -D 50 -Q 30 > $densfq
