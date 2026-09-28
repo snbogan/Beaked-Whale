@@ -13,4 +13,7 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/psmc
 
-fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/noconatam/consensusfq/clean.psmcfa > clean_split.psmcfa
+fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/noconatam/consensusfq/clean.fa > clean.psmcfa
+
+#Split the psmcfa for bootstrapping
+splitfa clean.psmcfa > clean_split.psmcfa
