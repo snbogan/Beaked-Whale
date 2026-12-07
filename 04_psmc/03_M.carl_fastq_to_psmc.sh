@@ -15,5 +15,8 @@ conda activate /hb/home/etashi/envs/psmc
 
 fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/noconatam/consensusfq/clean.fa > clean.psmcfa
 
+# scaffolds to remove (lcl|scaffold_7, lcl|scaffold_22)
+EXCLUDE="x_scaffolds.txt"
+
 #Split the psmcfa for bootstrapping
 splitfa clean.psmcfa > clean_split.psmcfa
