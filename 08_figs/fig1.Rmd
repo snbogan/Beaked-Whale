@@ -85,6 +85,7 @@ fig1a <- ggplot(contacts_filtered,
   theme(legend.position = "top")
 
 fig1a
+
 ```
 
 BUSCO plot using Emma's code and updated hubbsi data
@@ -139,7 +140,7 @@ name_map <- c(
 
 my_species <- ifelse(my_species %in% names(name_map), name_map[my_species], my_species)
 
-desired_order <- c(
+desired_order <- rev(c(
   "Hyperoodon ampullatus",
   "Mesoplodon densirostris",
   "Mesoplodon bidens",
@@ -147,7 +148,7 @@ desired_order <- c(
   "Mesoplodon carlhubbsi",
   "Tursiops truncatus",
   "Physeter macrocephalus"
-)
+))
 
 my_species <- factor(my_species, levels = desired_order)
 
@@ -164,7 +165,7 @@ df <- data.frame(my_species, my_percentage, my_values, category)
 
 fig1b <- ggplot() +
   geom_bar(
-    aes(y = my_percentage, x = my_species, fill = category),
+    aes(x = my_percentage, y = my_species, fill = category),
     position = position_stack(reverse = TRUE),
     data = df,
     stat = "identity",
@@ -186,42 +187,39 @@ fig1b <- ggplot() +
     )
   ) +
   labs(x = "", y = "% BUSCOs") +
-  guides(fill = guide_legend(nrow = 2)) +
+  guides(fill = guide_legend(nrow = 1)) +
   theme_classic(base_size = 20) +
   theme(
     axis.text.y = element_text(face = "italic", size = 12),
-    legend.position = "top",
-    legend.box = "horizontal",
-    legend.box.just = "left",
-    legend.justification = "left",
+    legend.position = "top"
   )
 
 fig1b
 
 # Annotate completeness
-for(i in rev(seq_along(levels(my_species)))) {
-
-  detailed_values <- my_values[my_species == levels(my_species)[i]]
-  total_buscos <- sum(detailed_values)
-
-  fig1b <- fig1b +
-    annotate(
-      "text",
-      label = paste0(
-        "C:", detailed_values[1] + detailed_values[2],
-        " [S:", detailed_values[1],
-        ", D:", detailed_values[2],
-        "], F:", detailed_values[3],
-        ", M:", detailed_values[4],
-        ", n:", total_buscos
-      ),
-      y = 2,          # place just beyond bar end
-      x = i,
-      size = 3,
-      colour = "black",
-      hjust = 0
-    )
-}
+# for(i in rev(seq_along(levels(my_species)))) {
+# 
+#   detailed_values <- my_values[my_species == levels(my_species)[i]]
+#   total_buscos <- sum(detailed_values)
+# 
+#   fig1b <- fig1b +
+#     annotate(
+#       "text",
+#       label = paste0(
+#         "C:", detailed_values[1] + detailed_values[2],
+#         " [S:", detailed_values[1],
+#         ", D:", detailed_values[2],
+#         "], F:", detailed_values[3],
+#         ", M:", detailed_values[4],
+#         ", n:", total_buscos
+#       ),
+#       y = 2,          # place just beyond bar end
+#       x = i,
+#       size = 3,
+#       colour = "black",
+#       hjust = 0
+#     )
+# }
 
 fig1b <- fig1b +
   coord_flip(clip = "off") +
@@ -230,22 +228,218 @@ fig1b <- fig1b +
   )
 
 fig1b
+
 ```
 
-Make panel
+Revised fig 1b
 
 ```{r}
 
-library(ggpubr)
+library(readr)
+library(stringr)
+library(ggplot2)
+library(gridExtra)
+library(grid)
 
-fig1 <- ggarrange(fig1a, fig1b,
+my_output <- paste("~/Documents/GitHub/Beaked-Whale/sb_redo/sb_fig1",
+                   "sb_fig1b.png", sep="/")
+
+my_colors <- c("#56B4E9", "#3492C7", "#F0E442", "#F04442")
+my_bar_height <- 0.75
+
+# DATA
+my_species <- c(
+  'ampu-busco','ampu-busco','ampu-busco','ampu-busco',
+  'bw_scaffold2-busco','bw_scaffold2-busco','bw_scaffold2-busco','bw_scaffold2-busco',
+  'bottledolph-busco','bottledolph-busco','bottledolph-busco','bottledolph-busco',
+  'dens-busco','dens-busco','dens-busco','dens-busco',
+  'mirus-busco','mirus-busco','mirus-busco','mirus-busco',
+  'bidens-busco','bidens-busco','bidens-busco','bidens-busco',
+  'spermwhale-busco','spermwhale-busco','spermwhale-busco','spermwhale-busco')
+
+my_percentage <- c(92.3, 2.6, 0.9, 4.2,
+                   92.4, 2.8, 0.8, 4.0,
+                   93.3, 2.2, 1.0, 3.5,
+                   92.2, 3.0, 0.9, 3.9,
+                   91.9, 3.1, 0.9, 4.1,
+                   89.4, 2.9, 0.9, 6.8,
+                   90.2, 2.1, 2.0, 5.7)
+
+my_values <- c(12305, 341, 126, 563,
+               12324, 380, 107, 524,
+               12442, 298, 132, 463,
+               12289, 398, 115, 533,
+               12259, 419, 125, 532,
+               11921, 388, 123, 903,
+               12032, 280, 266, 757)
+
+name_map <- c(
+  "ampu-busco"         = "Hyperoodon ampullatus",
+  "bw_scaffold2-busco" = "Mesoplodon carlhubbsi",
+  "bottledolph-busco"  = "Tursiops truncatus",
+  "dens-busco"         = "Mesoplodon\ndensirostris",
+  "mirus-busco"        = "Mesoplodon mirus",
+  "bidens-busco"       = "Mesoplodon bidens",
+  "spermwhale-busco"   = "Physeter\nmacrocephalus"
+)
+
+my_species <- ifelse(
+  my_species %in% names(name_map),
+  name_map[my_species],
+  my_species
+)
+
+desired_order <- c(
+  "Mesoplodon carlhubbsi",
+  "Mesoplodon\ndensirostris",
+  "Mesoplodon bidens",
+  "Mesoplodon mirus",
+  "Hyperoodon ampullatus",
+  "Tursiops truncatus",
+  "Physeter\nmacrocephalus"
+)
+
+my_species <- factor(my_species, levels = desired_order)
+
+labsize <- 1
+if (length(levels(my_species)) > 10) {
+  labsize <- 0.66
+}
+
+category <- c(rep(c("S", "D", "F", "M"), c(1)))
+category <- factor(category)
+category <- factor(category, levels(category)[c(4, 1, 2, 3)])
+
+df <- data.frame(
+  my_species,
+  my_percentage,
+  my_values,
+  category)
+
+# Create table from original panel B values
+table_df <- data.frame(
+  Species = desired_order,
+  `Single-copy BUSCOs` = my_values[seq(1, length(my_values), 4)],
+  `Duplicated BUSCOs`  = my_values[seq(2, length(my_values), 4)],
+  `Fragmented BUSCOs`  = my_values[seq(3, length(my_values), 4)],
+  `Deleted BUSCOs`     = my_values[seq(4, length(my_values), 4)]
+)
+
+# Add total and complete BUSCOs, corresponding to the
+# information previously shown in the annotations
+# Reshape the BUSCO counts into one row per species
+busco_matrix <- matrix(
+  my_values,
+  ncol = 4,
+  byrow = TRUE)
+
+table_df <- data.frame(
+  Species = desired_order,
+  `Complete` = busco_matrix[, 1] + busco_matrix[, 2],
+  `Single-copy` = busco_matrix[, 1],
+  `Duplicated` = busco_matrix[, 2],
+  `Fragmented` = busco_matrix[, 3],
+  `Deleted` = busco_matrix[, 4],
+  `Total` = rowSums(busco_matrix),
+  check.names = FALSE)
+
+table_df
+
+qc_df <- data.frame(
+  Species = c(
+  "Mesoplodon carlhubbsi",
+  "Mesoplodon\ndensirostris",
+  "Mesoplodon bidens",
+  "Mesoplodon mirus",
+  "Hyperoodon ampullatus",
+  "Tursiops truncatus",
+  "Physeter\nmacrocephalus"),
+  `Size (Gb)` = c(2.98, 2.68, 2.73, 3.44, 2.83, 2.38, 2.50),
+  `Coverage` = c("37x","44x", "57x", "43x", "28x", "64x", "248x"),
+  `Contig\nN50 (Mb)` = c(41.85, 48.25, 3.26, 3.30, 3.13, 9.73, 0.43),
+  `Scaffold\nN50 (Mb)` = c(108.58, 125.81, 109.56, 115.72, 117.45, 108.43, 122.18),
+  `Protein-coding\ngenes` = c(19393, 19759, 20635, 20831, 19045, 18550, 20412),
+  `GC%` = c(41.86, 41.69, 41.99, 42.48, 41.80, 41.33, 39.59),
+  check.names = FALSE)
+
+qc_df
+
+
+# Table formatting
+table_theme <- ttheme_minimal(
+  base_size = 9,
+  padding = unit(c(3, 6), "mm"),
+  core = list(
+    fg_params = list(
+      fontface = "plain"
+    )
+  ),
+  colhead = list(
+    fg_params = list(
+      fontface = "bold")))
+
+busco_table <- tableGrob(
+  table_df,
+  rows = NULL,
+  theme = table_theme
+)
+
+qc_table <- tableGrob(
+  qc_df,
+  rows = NULL,
+  theme = table_theme
+)
+
+# Italicize species names in first column
+busco_table$grobs[
+  busco_table$layout$l == 1 &
+    busco_table$layout$name == "core-fg"
+] <- lapply(
+  busco_table$grobs[
+    busco_table$layout$l == 1 &
+      busco_table$layout$name == "core-fg"
+  ],
+  function(x) {
+    x$gp <- gpar(fontface = "italic", fontsize = 10)
+    x
+  }
+)
+
+qc_table$grobs[
+  qc_table$layout$l == 1 &
+    qc_table$layout$name == "core-fg"
+] <- lapply(
+  qc_table$grobs[
+    qc_table$layout$l == 1 &
+      qc_table$layout$name == "core-fg"
+  ],
+  function(x) {
+    x$gp <- gpar(fontface = "italic", fontsize = 10)
+    x
+  }
+)
+
+
+# Combine tables
+fig1b_rev <- ggpubr::ggarrange(
+  qc_table,
+  busco_table,
+  ncol = 1,
+  nrow = 2,
+  heights = c(1.0,1.0),
+  widths = c(0.75, 0.75),
+  align = "v"
+)
+
+# Arrange fig 1
+fig1 <- ggpubr::ggarrange(fig1a, fig1b_rev,
                   labels = c("A", "B"),
                   ncol = 2, nrow = 1,
-                  widths = c(0.95,1),
-                  align = "h",
+                  widths = c(0.95, 1),
                   font.label = list(size = 20))
 
-ggsave("fig1.png", plot = fig1, width = 12, height = 7, dpi = 600)
+ggsave("~/Documents/GitHub/Beaked-Whale/sb_redo/fig1.png", 
+       plot = fig1, width = 12, height = 7, dpi = 600, bg = "white")
 
 ```
 
