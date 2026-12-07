@@ -17,13 +17,29 @@ cd Beta-PSMC
 make
 
 #Load psmc module 
-module load psmc
+module load miniconda3
+conda activate /hb/home/etashi/envs/psmc
 
 #Convert fastq to psmcfa
 fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/mirus.fq > mirus.psmcfa
 
-# Scaffolds to remove (OZ205419.1)
+#Input: includes the sex chromosomes
+PSMCFA="/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/newpsmc/mirus/mirus.psmcfa"
+
+#Scaffolds to remove sex chromosomes
 EXCLUDE="x_scaffolds.txt"
 
-#Split the psmcfa for bootstrapping
-splitfa mirus.psmcfa > mirus_split.psmcfa
+#Outputs 
+NOX="mirus_nox.psmcfa"
+SPLIT="mirus_nox_split.psmcfa"
+OUT="mirus_nox"
+
+#1. Remove sex scaffolds
+awk 'NR==FNR{x[">"$1];next} /^>/{keep=!($1 in x)} keep' "$EXCLUDE" "$PSMCFA" > "$NOX"
+
+#2. Check 
+echo "X scaffolds remaining: $(grep -cwFf "$EXCLUDE" "$NOX")"
+echo "Scaffolds before: $(grep -c '>' "$PSMCFA")  after: $(grep -c '>' "$NOX")"
+
+#3. Split for bootstrapping
+splitfa "$NOX" > "$SPLIT"
