@@ -20,10 +20,10 @@ module load psmc
 #Convert fastq to psmcfa
 fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/appu.fq > appu.psmcfa
 
-#Input includes the x
+#Input includes the sex chromosomes
 PSMCFA="/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/new1psmc/appu/appu.psmcfa"
 
-#Scaffolds to remove (lcl|scaffold_7, lcl|scaffold_22)
+#Scaffolds to remove sex chromosomes
 EXCLUDE="x_scaffolds.txt"
 
 #Outputs
@@ -31,7 +31,7 @@ NOX="ampu_nox.psmcfa"
 SPLIT="ampu_nox_split.psmcfa"
 OUT="ampu_nox"
 
-#1. Remove X-linked scaffolds
+#1. Remove sex scaffolds
 awk 'NR==FNR{x[">"$1];next} /^>/{keep=!($1 in x)} keep' "$EXCLUDE" "$PSMCFA" > "$NOX"
 
 #2. Check
