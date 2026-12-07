@@ -22,5 +22,8 @@ module load psmc
 #Convert fastq to psmcfa
 fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/mirus.fq > mirus.psmcfa
 
+# Scaffolds to remove (OZ205419.1)
+EXCLUDE="x_scaffolds.txt"
+
 #Split the psmcfa for bootstrapping
 splitfa mirus.psmcfa > mirus_split.psmcfa
