@@ -14,6 +14,12 @@ conda activate /hb/home/etashi/envs/psmc
 
 fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/noconatam/consensusfq/clean.fa > clean.psmcfa
 
+#Input: includes the sex chromosomes
+PSMCFA="/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/noconatam/consensusfq/clean.psmcfa"
+
+#Scaffolds to remove 
+EXCLUDE="x_scaffolds.txt"
+
 #Outputs 
 NOX="carlhubbsi_nox.psmcfa"
 SPLIT="carlhubbsi_nox_split.psmcfa"
