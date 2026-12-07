@@ -20,5 +20,8 @@ module load psmc
 #Convert fastq to psmcfa
 fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/appu.fq > appu.psmcfa
 
+# Scaffolds to remove (OX457055.1)
+EXCLUDE="x_scaffolds.txt"
+
 #Split the psmcfa for bootstrapping
 splitfa appu.psmcfa > appu_split.psmcfa
