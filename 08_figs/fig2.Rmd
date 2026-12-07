@@ -279,9 +279,9 @@ time_tree_plot <- p +
       yend = y
     ),
     data = function(x) subset(x, !isTip & !is.null(`0.95HPD`)),
-    linewidth = 3,
+    linewidth = 4,
     color = "gray",
-    alpha = 0.75
+    alpha = 1
   ) +
   geom_tree(aes(x = time_bp), size = 1) +
   scale_x_reverse(
@@ -383,6 +383,10 @@ fig2_tree <- time_tree_plot +
 
 fig2_tree
 
+# Tree for slides
+ggsave("fig2_tree.png", plot = fig2_tree, width = 12, height = 8, dpi = 600)
+
+
 ```
 
 ## Observations, He, and ROHs
@@ -394,11 +398,11 @@ recomb_rate <- 1.133       # cM / Mb
 gen_length <- 21.5 
 
 # Home brewed roh calls
-hubbs_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/hubbs/sc_roh_manualsb_redo_carlhubbsi_roh_filt_lengths.txt")
-appu_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/appu/appu_roh_filt_lengths.txt")
-bidens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/bidens/bidens_roh_filt_lengths.txt")
-dens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/dens/dens_roh_filt_lengths.txt")
-mirus_roh <- read.table("~/Documents/GitHub/Beaked-Whale/roh/bcftools_roh/mirus/mirus_roh_filt_lengths.txt")
+hubbs_roh <- read.table("~/Documents/GitHub/Beaked-Whale/fig2/roh_out/hubbs_roh_filt_lengths.txt")
+appu_roh <- read.table("~/Documents/GitHub/Beaked-Whale/fig2/roh_out/appu_roh_filt_lengths.txt")
+bidens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/fig2/roh_out/bidens_roh_filt_lengths.txt")
+dens_roh <- read.table("~/Documents/GitHub/Beaked-Whale/fig2/roh_out/dens_roh_filt_lengths.txt")
+mirus_roh <- read.table("~/Documents/GitHub/Beaked-Whale/fig2/roh_out/mirus_roh_filt_lengths.txt")
 
 # Filter for >= 100 kb
 hubbs_roh <- filter(hubbs_roh, V4 >= 1e5)
@@ -406,6 +410,19 @@ appu_roh <- filter(appu_roh, V4 >= 1e5)
 bidens_roh <- filter(bidens_roh, V4 >= 1e5)
 dens_roh <- filter(dens_roh, V4 >= 1e5)
 mirus_roh <- filter(mirus_roh, V4 >= 1e5)
+
+nrow(hubbs_roh) / 2351.761913
+nrow(appu_roh) / 2285.020980
+nrow(dens_roh) / 2390.927409
+nrow(mirus_roh) / 2472.759481
+nrow(bidens_roh) / 2265.979324
+
+sum(hubbs_roh$V4) / 2351761913
+sum(appu_roh$V4) / 2285020980
+sum(dens_roh$V4) / 2390927409
+sum(mirus_roh$V4) / 2472759481
+sum(bidens_roh$V4) / 2265979324
+
 
 # Add species name
 hubbs_roh$species <- "Mesoplodon carlhubbsi"
@@ -440,7 +457,7 @@ all_roh <- merge(
       "Mesoplodon mirus",
       "Mesoplodon bidens",
       "Hyperoodon ampullatus"),
-    call_len = c(2532549402, 2485490783, 2617134533, 2265979324, 2435731931)),
+    call_len = c(2390927409, 2351761913, 2472759481, 2265979324, 2285020980)),
   by = "species")
 
 fig2_roh <- ggplot(
@@ -455,10 +472,10 @@ fig2_roh <- ggplot(
     breaks = seq(0, 10, by = 1),          # 0, 5, 10
     minor_breaks = seq(0, 10, by = .5)     # optional finer grid
   ) +
-  scale_y_continuous(
-    breaks = seq(0, 100, by = 40),        # adjust upper limit as needed
-    minor_breaks = seq(0, 100, by = 20)
-  ) +
+  # scale_y_continuous(
+  #   breaks = seq(0, 100, by = 40),        # adjust upper limit as needed
+  #   minor_breaks = seq(0, 100, by = 20)
+  # ) +
   
   theme(
     strip.background = element_blank(),
@@ -489,8 +506,8 @@ fig2_roh_norm <- ggplot(
     minor_breaks = seq(0, 10, by = 0.5)
   ) +
     scale_y_continuous(
-    breaks = seq(0, 100, by = 40),        # adjust upper limit as needed
-    minor_breaks = seq(0, 100, by = 20)
+    breaks = seq(0, 100, by = 20),        # adjust upper limit as needed
+    minor_breaks = seq(0, 100, by = 10)
   ) +
   
   theme(
@@ -514,20 +531,18 @@ nrow(filter(all_roh, species == "Mesoplodon carlhubbsi"))
 nrow(filter(all_roh, species == "Mesoplodon densirostris"))
 
 # Count ROH calls in each species divided by callable length
-nrow(filter(all_roh, species == "Hyperoodon ampullatus")) / (2435731931/1e6)
+nrow(filter(all_roh, species == "Hyperoodon ampullatus")) / (2285020980/1e6)
 nrow(filter(all_roh, species == "Mesoplodon bidens")) / (2265979324/1e6)
-nrow(filter(all_roh, species == "Mesoplodon mirus")) / (2617134533/1e6)
-nrow(filter(all_roh, species == "Mesoplodon carlhubbsi")) / (2485490783/1e6)
-nrow(filter(all_roh, species == "Mesoplodon densirostris")) / (2532549402/1e6)
+nrow(filter(all_roh, species == "Mesoplodon mirus")) / (2472759481/1e6)
+nrow(filter(all_roh, species == "Mesoplodon carlhubbsi")) / (2351761913/1e6)
+nrow(filter(all_roh, species == "Mesoplodon densirostris")) / (2390927409/1e6)
 
 # Count ROH calls in each species divided by callable length since 2 kya
-nrow(filter(all_roh, species == "Hyperoodon ampullatus" & roh_date < 2000)) / (2435731931/1e6)
+nrow(filter(all_roh, species == "Hyperoodon ampullatus" & roh_date < 2000)) / (2285020980/1e6)
 nrow(filter(all_roh, species == "Mesoplodon bidens" & roh_date < 2000)) / (2265979324/1e6)
-nrow(filter(all_roh, species == "Mesoplodon mirus" & roh_date < 2000)) / (2617134533/1e6)
-nrow(filter(all_roh, species == "Mesoplodon carlhubbsi" & roh_date < 2000)) / (2485490783/1e6)
-nrow(filter(all_roh, species == "Mesoplodon densirostris" & roh_date < 2000)) / (2532549402/1e6)
-
-0.05190122 / 0.03247827
+nrow(filter(all_roh, species == "Mesoplodon mirus" & roh_date < 2000)) / (2472759481/1e6)
+nrow(filter(all_roh, species == "Mesoplodon carlhubbsi" & roh_date < 2000)) / (2351761913/1e6)
+nrow(filter(all_roh, species == "Mesoplodon densirostris" & roh_date < 2000)) / (2390927409/1e6)
 
 ## Calculate % change in ROH between 2kya - present and historic max
 # Create the same 0.2-kyr bins used in the histogram
@@ -543,14 +558,97 @@ roh_freq <- all_roh %>%
 roh_change <- roh_freq %>%
   group_by(species) %>%
   summarise(
-    recent_mean = mean(freq[bin < 2]),
+    recent_mean = mean(freq[bin = 9]),
     historic_max = max(freq),
     peak_kya = bin[which.max(freq)],
-    pct_change = 100 * (recent_mean - historic_max) / historic_max,
+    pct_change = 100 * (historic_max - recent_mean) / recent_mean,
     .groups = "drop"
   )
 
 roh_change
+
+# Calculate proportion of callable genome occupied by ROHs in each age bin
+roh_proportion <- all_roh %>%
+  mutate(
+    age_kya = roh_date / 1000,
+    bin = floor(age_kya / 1) * 1
+  ) %>%
+  group_by(species, bin, call_len) %>%
+  summarise(
+    roh_length = sum(V4),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    roh_proportion = roh_length / call_len,
+    roh_percent = roh_proportion * 100
+  )
+
+# Plot proportion of callable genome occupied by ROHs
+fig2_roh_norm <- ggplot(
+  roh_proportion,
+  aes(x = bin, y = roh_proportion)
+) +
+  geom_col(
+    width = 1,
+    color = "black",
+    fill = "gray"
+  ) +
+  theme_classic(base_size = 20) +
+  facet_wrap(. ~ species, ncol = 1) +
+  scale_x_continuous(
+    breaks = seq(0, 10, by = 1)) +
+  scale_y_continuous(
+    breaks = c(0, 0.01)) +
+  theme(
+    strip.background = element_blank(),
+    strip.text = element_text(face = "italic"),
+    panel.grid.major = element_line(color = "gray", linewidth = 0.5)) +
+  labs(
+    x = "ROH age (kya)",
+    y = "Proportion of autosomes in ROH"
+  )
+
+fig2_roh_norm
+
+fig_s4 <- ggplot(
+  all_roh,
+  aes(x = V4/1e6)) +
+  geom_histogram(
+    color = "black",
+    fill = "gray"
+  ) +
+    scale_y_continuous(
+    trans = scales::pseudo_log_trans(base = 10), breaks = c(1, 10, 100)
+  ) +
+  theme_classic(base_size = 20) +
+  facet_wrap(. ~ species, ncol = 1) +
+  theme(
+    strip.background = element_blank(),
+    strip.text = element_text(face = "italic"),
+    panel.grid.major = element_line(color = "gray", linewidth = 0.5)) +
+  labs(
+    x = "ROH length (Mb)",
+    y = "Count"
+  )
+
+fig_s4
+
+ggsave(
+  "~/Documents/GitHub/Beaked-Whale/fig2/fig_s4.png",
+  plot = fig_s4,
+  width = 10,
+  height = 8,
+  dpi = 600,
+  bg = "white"
+)
+
+# Summed ROH divided by callable length
+sum(filter(all_roh, species == "Hyperoodon ampullatus")$V4) / 2285020980
+sum(filter(all_roh, species == "Mesoplodon bidens")$V4) / 2265979324
+sum(filter(all_roh, species == "Mesoplodon mirus")$V4) / 2472759481
+sum(filter(all_roh, species == "Mesoplodon carlhubbsi")$V4) / 2351761913
+sum(filter(all_roh, species == "Mesoplodon densirostris")$V4) / 2390927409
+
 
 ```
 
@@ -570,11 +668,11 @@ obs_he_df <- data.frame(
     "Physeter macrocephalus"
   ),
   obs = c(52613, 112, 172, 1082, 4793, NA, NA),
-  he = c(0.0017706549,
-         0.0013131641,
-         0.0012531629,
-         0.0016268164,
-         0.0006113272,
+  he = c(0.0018496493, # fix... is this refseq?
+         0.0013818584,
+         0.0012722651,
+         0.0016268164, # fix... is this refseq?
+         0.0006100093,
           NA,
           NA)
 )
@@ -640,18 +738,26 @@ panel_border <- theme(
 
 # ---- Define species prefixes ----
 prefixes <- list(
-  hubbs  = "psmc_out/hubbs.round-",
-  bidens = "psmc_out/bidens.plot.psmc",
-  mirus  = "psmc_out/mirus.plot.psmc",
-  ampu   = "psmc_out/ampu_R",
-  dens   = "psmc_out/dens"
+  hubbs  = "psmc_out/carlhubbsi_nox.round-",
+  bidens = "psmc_out/bidens.plot.psmc.",
+  mirus  = "psmc_out/mirus_nox.round-",
+  ampu   = "psmc_out/ampu_nox.round-",
+  dens   = "psmc_out/dens_nox.round-"
 )
 
 out_file <- "1psmc.png"
 
 # ---- Read main (.0.txt) ----
 read_main <- function(prefix, species) {
-  path <- paste0(prefix, ".0.txt")
+
+  # Bidens: bidens.plot.psmc.0.txt
+  # Other species: carlhubbsi_nox.round-25.0.txt
+  if (grepl("plot\\.psmc\\.$", prefix)) {
+    path <- paste0(prefix, "0.txt")
+  } else {
+    path <- paste0(prefix, "25.0.txt")
+  }
+
   if (!file.exists(path)) stop("Missing main file: ", path)
 
   read_table(path,
@@ -666,17 +772,21 @@ read_main <- function(prefix, species) {
            time_years > 0, Ne > 0)
 }
 
-# ---- Read bootstrap files (.1, .2, ...) ----
+# ---- Read bootstrap files ----
 read_bootstraps <- function(prefix, species) {
 
   files <- list.files(
     path = dirname(prefix),
-    pattern = paste0("^", basename(prefix), "\\.[0-9]+\\.txt$"),
+    pattern = paste0("^", basename(prefix), "[0-9]+(\\.0)?\\.txt$"),
     full.names = TRUE
   ) %>% sort()
 
-  # Remove main run (.0.txt)
-  files <- files[!grepl("\\.0\\.txt$", files)]
+  # Remove main PSMC run
+  if (grepl("plot\\.psmc\\.$", prefix)) {
+    files <- files[!grepl("psmc\\.0\\.txt$", files)]
+  } else {
+    files <- files[!grepl("round-25\\.0\\.txt$", files)]
+  }
 
   if (length(files) == 0) {
     warning("No bootstrap files found for: ", species)
@@ -685,9 +795,10 @@ read_bootstraps <- function(prefix, species) {
 
   bind_rows(lapply(files, function(f) {
 
-    # ---- Robust ID extraction ----
-    parts <- strsplit(basename(f), "\\.")[[1]]
-    id <- parts[length(parts) - 1]  # number before ".txt"
+    # Extract bootstrap ID, removing optional .0 suffix
+    id <- basename(f) %>%
+      sub(paste0("^", basename(prefix)), "", .) %>%
+      sub("(\\.0)?\\.txt$", "", .)
 
     read_table(f,
                col_names = FALSE,
@@ -847,4 +958,3 @@ ggsave("fig2.png", plot = fig2, width = 12, height = 12, dpi = 600)
 
 
 ```
-
