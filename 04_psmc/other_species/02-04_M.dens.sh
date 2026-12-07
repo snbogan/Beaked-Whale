@@ -42,6 +42,9 @@ cd "$workdir"
 echo "Converting FASTQ to PSMCFA..."
 fq2psmcfa -q20 "$densfq" > dens.psmcfa
 
+# Scaffolds to remove (NC_082681.1, NC_082682.1, NW_026778236.1, NW_026778237.1)
+EXCLUDE="x_scaffolds.txt"
+
 echo "Splitting PSMCFA for bootstrapping..."
 splitfa dens.psmcfa > dens_split.psmcfa
 
