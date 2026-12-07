@@ -15,10 +15,10 @@ conda activate /hb/home/etashi/envs/psmc
 
 fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/1psmc/dens/consensusfq/dens.fq > dens.psmcfa
 
-#Input: includes the X
+#Input: includes the sex chromosomes
 PSMCFA="/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/1psmc/dens/dens.psmcfa"
 
-#Scaffolds to remove (lcl|scaffold_7, lcl|scaffold_22)
+#Scaffolds to remove sex chromosomes
 EXCLUDE="x_scaffolds.txt"
 
 #Outputs
@@ -26,7 +26,7 @@ NOX="dens_nox.psmcfa"
 SPLIT="dens_nox_split.psmcfa"
 OUT="dens_nox"
 
-#1. Remove X-linked scaffolds
+#1. Remove sex scaffolds
 awk 'NR==FNR{x[">"$1];next} /^>/{keep=!($1 in x)} keep' "$EXCLUDE" "$PSMCFA" > "$NOX"
 
 #2. Check
