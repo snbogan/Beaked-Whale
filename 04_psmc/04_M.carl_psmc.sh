@@ -18,7 +18,7 @@ for i in {1..25}; do
   echo "Running bootstrap $i"
   psmc -N25 -t15 -r5 -b \
     -p "1+1+1+1+25*2+4+6" \
-    -o clean_psmc.round-$i.psmc /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/noconatam/consensusfq/clean_split.psmcfa &
+    -o clean_psmc.round-$i.psmc /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/noconatam/consensusfq/psmc_nox/carlhubbsi_nox.psmcfa &
   
   # Run 4 bootstraps in parallel
   if (( i % 4 == 0 )); then
