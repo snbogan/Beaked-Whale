@@ -13,6 +13,8 @@
 module load miniconda3
 conda activate /hb/home/etashi/envs/psmc
 
+fq2psmcfa -q20 /hb/groups/kelley_training/emma/beaked_whale/bwpsmc/1psmc/dens/consensusfq/dens.fq > dens.psmcfa
+
 #Input: includes the X
 PSMCFA="/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/1psmc/dens/dens.psmcfa"
 
