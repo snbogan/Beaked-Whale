@@ -19,7 +19,7 @@ hubbsfna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/results2_scaffolds_
 hubbsbam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/clean/bamfile/sorted/clean.sorted.bam
 hubbsfq=/home/etashi/lab/beaked_whale/bwpsmc/noconatam/consensusfq/clean.fq
 
-#bidens 
+#hubbs
 bcftools mpileup -Q 30 -q 30 -Ou -f $hubbsfna \
 $hubbsbam | bcftools call -c -Ov | /hb/software/apps/bcftools/conda3-1.21/bin/vcfutils.pl vcf2fq \
 -d 7 -D 50 -Q 30 > $hubbsfq
