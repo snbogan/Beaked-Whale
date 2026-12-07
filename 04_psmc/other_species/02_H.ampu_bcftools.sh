@@ -13,7 +13,6 @@
 module load bcftools/1.21
 
 #define paths 
-
 appufna=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/data/genomes/Hyperoodon_ampullatus_genome_data/Hyperoodon_ampullatus_genome_data/ncbi_dataset/data/GCA_949752795.1/GCA_949752795.1_mHypAmp2.1_genomic.fna
 appubam=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/bamfiles/sorted/appu.sorted.bam
 appufq=/hb/groups/kelley_training/emma/beaked_whale/bwpsmc/consensusfq/appu.fq
